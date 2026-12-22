@@ -1,0 +1,45 @@
+# 🔐 FM Panel — Miadfm Offline Tools
+
+**23 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+
+**Version 5 Final — Bilingual English / Persian**
+
+## Sections
+- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator
+- **🧮 Calculator** — unit, file-size, number-base and Unix-time converters, percentages, date difference & age, Jalali ↔️ Gregorian dates
+- **📝 Text** — text toolbox, text comparison, notes & checklist with local autosave, full backup & restore
+- **🖼️ Image** — resize/compress/convert images, color tools with palettes & contrast check, image ↔️ Base64, offline QR code generator
+
+## Highlights
+- 📦 **Single file** — even the font is embedded; zero network requests
+- 🌐 English (LTR) and Persian (RTL), with the chosen language remembered
+- 🌙 Light/dark themes, 🔎 tool search and ⭐ favorites
+- 🔒 Fully private: your texts and files never leave your device
+
+## Usage
+- **Online:** open the GitHub Pages link of this repository
+- **Offline:** download `index.html` and open it with any browser — no internet needed
+
+---
+
+# 🔐 پنل FM — ابزارهای آفلاین Miadfm
+
+**۲۳ ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+
+**نسخه ۵ فاینال — دوزبانه انگلیسی / فارسی**
+
+## بخش‌ها
+- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS) و تولیدکننده رمز عبور
+- **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد و زمان یونیکس، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی
+- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، یادداشت و چک‌لیست با ذخیره خودکار محلی، پشتیبان‌گیری و بازیابی کامل
+- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR آفلاین
+
+## ویژگی‌ها
+- 📦 **یک فایل تکی** — فونت هم داخل خود فایله؛ هیچ درخواست اینترنتی انجام نمی‌شه
+- 🌐 انگلیسی (چپ‌به‌راست) و فارسی (راست‌به‌چپ) با ذخیره زبان انتخابی
+- 🌙 تم روشن و تاریک، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
+- 🔒 حریم خصوصی کامل: متن‌ها و فایل‌ها هیچ‌جا ارسال نمی‌شن
+
+## استفاده
+- **آنلاین:** از لینک GitHub Pages همین مخزن
+- **آفلاین:** فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن؛ به اینترنت نیازی نیست

@@ -298,6 +298,27 @@
       font-size: 13px;
     }
 
+    .fm-star {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      border: 1px solid var(--primary, #8b5cf6);
+      border-radius: 999px;
+      background: rgba(139, 92, 246, .12);
+      color: var(--text, #e5e7eb);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.9;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .fm-star:hover {
+      transform: translateY(-2px);
+      background: rgba(139, 92, 246, .25);
+    }
+
+    .fm-star:active { transform: scale(.97); }
+
 
     .compare-grid {
       display: grid;
@@ -1483,6 +1504,7 @@
     <footer>
       اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.
       <br /><span style="opacity:.6">FM Panel Offline v5.2 — Miadfm</span>
+      <br /><a class="fm-star" href="https://github.com/Miadfm/FM-panel" target="_blank" rel="noopener noreferrer">⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی</a>
     </footer>
 
   </div>
@@ -4216,6 +4238,7 @@ function miadDecrypt(code, key) {
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
         "FM Panel Offline v5.2 — Miadfm": "FM Panel Offline v5.2 — Miadfm",
+        "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF در یک فایل، جدا کردن صفحه‌ها و دیدن تعداد صفحه‌ها؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge several PDFs into one file, split pages and see page counts; fully offline, on your own device.",
         "انتخاب فایل‌های PDF": "Choose PDF files",

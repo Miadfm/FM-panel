@@ -20,6 +20,9 @@
 - **Online:** open the GitHub Pages link of this repository
 - **Offline:** download `index.html` and open it with any browser — no internet needed
 
+## 📲 Install as an app (PWA)
+Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Install app»** (or your browser menu → **Install app / Add to Home Screen**). It installs on your phone or desktop like a real app. After installing, it works fully offline.
+
 ---
 
 # 🔐 FM Panel Offline v5.2 — ابزارهای آفلاین Miadfm
@@ -43,3 +46,6 @@
 ## استفاده
 - **آنلاین:** از لینک GitHub Pages همین مخزن
 - **آفلاین:** فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن؛ به اینترنت نیازی نیست
+
+## 📲 نصب به‌صورت برنامه (PWA)
+لینک https://miadfm.github.io/FM-panel/ رو باز کن و روی دکمه **«نصب برنامه»** بزن (یا از منوی مرورگر گزینه **نصب برنامه / افزودن به صفحه اصلی** رو انتخاب کن). مثل یه برنامه واقعی روی گوشی یا دسکتاپت نصب می‌شه.

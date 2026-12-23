@@ -8,6 +8,13 @@
   <meta name="description"
     content="FM Panel Offline v5.2 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FM Offline" />
+
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" />
 
@@ -4818,6 +4825,52 @@ function miadDecrypt(code, key) {
       window.FMImgEditTest = { filterString, rotate90, flipH,
         setBase: (w, h, draw) => { base.width = w; base.height = h; draw(base.getContext("2d")); hasImage = true; canvas.hidden = false; render(); },
         size: () => ({ w: base.width, h: base.height }), canvas };
+    })();
+  </script>
+
+  <!-- PWA: install button + service worker (no-op when opened as a local file) -->
+  <style>
+    #fmInstallBtn{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;display:none;
+      align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;
+      font-family:inherit;font-size:15px;font-weight:700;color:#fff;
+      background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 10px 30px rgba(109,40,217,.45);
+      transition:transform .15s ease}
+    #fmInstallBtn:hover{transform:translateY(-2px)}
+    #fmInstallBtn:active{transform:scale(.97)}
+  </style>
+  <button id="fmInstallBtn" type="button">📲 <span id="fmInstallLabel">نصب برنامه</span></button>
+  <script>
+    (function () {
+      var btn = document.getElementById("fmInstallBtn");
+      var label = document.getElementById("fmInstallLabel");
+      var deferred = null;
+      function isEn() {
+        try {
+          var l = localStorage.getItem("fm-language") || localStorage.getItem("fmo-language");
+          if (l) return l === "en";
+        } catch (e) {}
+        return document.documentElement.lang === "en";
+      }
+      function setLabel() { label.textContent = isEn() ? "Install app" : "نصب برنامه"; }
+      setLabel();
+      new MutationObserver(setLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        if (!installed) { setLabel(); btn.style.display = "inline-flex"; }
+      });
+      btn.addEventListener("click", function () {
+        if (!deferred) return;
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; btn.style.display = "none"; });
+      });
+      window.addEventListener("appinstalled", function () { deferred = null; btn.style.display = "none"; });
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
     })();
   </script>
 </body>

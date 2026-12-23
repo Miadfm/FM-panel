@@ -4837,12 +4837,40 @@ function miadDecrypt(code, key) {
       transition:transform .15s ease}
     #fmInstallBtn:hover{transform:translateY(-2px)}
     #fmInstallBtn:active{transform:scale(.97)}
+    #fmInstallOverlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
+      padding:20px;background:rgba(2,6,23,.62);backdrop-filter:blur(4px)}
+    #fmInstallOverlay.fm-open{display:flex}
+    #fmInstallCard{width:min(420px,100%);border-radius:20px;padding:22px;color:#f8fafc;
+      background:linear-gradient(160deg,#1e1b4b,#0f172a);border:1px solid rgba(167,139,250,.45);
+      box-shadow:0 24px 60px rgba(0,0,0,.5);font-family:inherit}
+    #fmInstallCard h3{margin:0 0 6px;font-size:19px}
+    #fmInstallCard p{margin:0 0 14px;font-size:14px;line-height:1.9;color:#cbd5e1}
+    .fm-install-step{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin:0 0 10px;
+      background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.22);font-size:14px;line-height:1.9}
+    .fm-install-step.fm-current{background:rgba(139,92,246,.22);border-color:#8b5cf6}
+    .fm-install-step b{white-space:nowrap}
+    #fmInstallClose{width:100%;margin-top:6px;border:0;border-radius:999px;padding:12px;cursor:pointer;
+      font-family:inherit;font-size:15px;font-weight:700;color:#fff;
+      background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
   </style>
   <button id="fmInstallBtn" type="button">📲 <span id="fmInstallLabel">نصب برنامه</span></button>
+  <div id="fmInstallOverlay" role="dialog" aria-modal="true" aria-labelledby="fmInstallTitle">
+    <div id="fmInstallCard">
+      <h3 id="fmInstallTitle">📲 نصب برنامه</h3>
+      <p id="fmInstallIntro"></p>
+      <div id="fmInstallSteps"></div>
+      <button id="fmInstallClose" type="button">بستن</button>
+    </div>
+  </div>
   <script>
     (function () {
       var btn = document.getElementById("fmInstallBtn");
       var label = document.getElementById("fmInstallLabel");
+      var overlay = document.getElementById("fmInstallOverlay");
+      var title = document.getElementById("fmInstallTitle");
+      var intro = document.getElementById("fmInstallIntro");
+      var stepsBox = document.getElementById("fmInstallSteps");
+      var closeBtn = document.getElementById("fmInstallClose");
       var deferred = null;
       function isEn() {
         try {
@@ -4851,21 +4879,86 @@ function miadDecrypt(code, key) {
         } catch (e) {}
         return document.documentElement.lang === "en";
       }
-      function setLabel() { label.textContent = isEn() ? "Install app" : "نصب برنامه"; }
-      setLabel();
-      new MutationObserver(setLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      function browserKind() {
+        var ua = navigator.userAgent || "";
+        if (/OPR\/|Opera/i.test(ua)) return "opera";
+        if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+        if (/Chrome\/|Chromium\/|Edg\/|SamsungBrowser/i.test(ua)) return "chrome";
+        return "other";
+      }
+      var TEXT = {
+        fa: {
+          label: "نصب برنامه", title: "📲 نصب برنامه", close: "بستن",
+          intro: "مرورگرت دکمه نصب خودکار نداره، ولی دستی هم راحت نصب می‌شه:",
+          steps: {
+            opera: ["اپرا", "منوی مرورگر (⋮ یا O) ← افزودن به صفحه اصلی"],
+            chrome: ["کروم", "منوی ⋮ ← نصب برنامه"],
+            ios: ["سافاری آیفون", "دکمه اشتراک‌گذاری ← Add to Home Screen"],
+            other: ["مرورگرهای دیگه", "منوی مرورگر ← افزودن به صفحه اصلی / نصب برنامه"]
+          }
+        },
+        en: {
+          label: "Install app", title: "📲 Install app", close: "Close",
+          intro: "Your browser has no automatic install prompt, but installing manually is easy:",
+          steps: {
+            opera: ["Opera", "Browser menu (⋮ or O) → Add to Home screen"],
+            chrome: ["Chrome", "Menu ⋮ → Install app"],
+            ios: ["iOS Safari", "Share button → Add to Home Screen"],
+            other: ["Other browsers", "Browser menu → Add to Home screen / Install app"]
+          }
+        }
+      };
+      function renderText() {
+        var t = TEXT[isEn() ? "en" : "fa"];
+        label.textContent = t.label;
+        title.textContent = t.title;
+        intro.textContent = t.intro;
+        closeBtn.textContent = t.close;
+        var kind = browserKind();
+        var order = [kind, "opera", "chrome", "ios", "other"].filter(function (k, i, a) { return a.indexOf(k) === i; });
+        stepsBox.innerHTML = "";
+        order.forEach(function (k) {
+          var row = document.createElement("div");
+          row.className = "fm-install-step" + (k === kind ? " fm-current" : "");
+          row.setAttribute("data-browser", k);
+          var name = document.createElement("b");
+          name.textContent = t.steps[k][0];
+          var desc = document.createElement("span");
+          desc.textContent = t.steps[k][1];
+          row.appendChild(name);
+          row.appendChild(desc);
+          stepsBox.appendChild(row);
+        });
+      }
+      renderText();
+      new MutationObserver(renderText).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      function showBtn() { if (!installed && /^https?:$/.test(location.protocol)) { renderText(); btn.style.display = "inline-flex"; } }
+      showBtn();
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferred = e;
-        if (!installed) { setLabel(); btn.style.display = "inline-flex"; }
+        showBtn();
       });
       btn.addEventListener("click", function () {
-        if (!deferred) return;
-        deferred.prompt();
-        deferred.userChoice.then(function () { deferred = null; btn.style.display = "none"; });
+        if (deferred) {
+          deferred.prompt();
+          deferred.userChoice.then(function (choice) {
+            deferred = null;
+            if (choice && choice.outcome === "accepted") { installed = true; btn.style.display = "none"; }
+          });
+        } else {
+          renderText();
+          overlay.classList.add("fm-open");
+        }
       });
-      window.addEventListener("appinstalled", function () { deferred = null; btn.style.display = "none"; });
+      function closeModal() { overlay.classList.remove("fm-open"); }
+      closeBtn.addEventListener("click", closeModal);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+      window.addEventListener("appinstalled", function () {
+        deferred = null; installed = true; btn.style.display = "none"; closeModal();
+      });
       if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
         window.addEventListener("load", function () {
           navigator.serviceWorker.register("sw.js").catch(function () {});

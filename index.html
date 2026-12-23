@@ -1113,6 +1113,19 @@
               <div id="timeStatus" class="status" aria-live="polite"></div>
             </section>
             <section class="card">
+              <h2>⏱️ مبدل ساعت و دقیقه و ثانیه</h2>
+              <div class="compare-grid">
+                <div><label for="hmsH">ساعت</label><input id="hmsH" type="text" inputmode="decimal" value="1" autocomplete="off" /></div>
+                <div><label for="hmsM">دقیقه</label><input id="hmsM" type="text" inputmode="decimal" value="30" autocomplete="off" /></div>
+                <div><label for="hmsS">ثانیه</label><input id="hmsS" type="text" inputmode="decimal" value="30" autocomplete="off" /></div>
+              </div>
+              <div class="actions">
+                <button type="button" id="hmsBtn">تبدیل کن</button>
+              </div>
+              <div id="hmsResult" class="result-box" hidden></div>
+              <div id="hmsStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card">
               <h2>🎂 اختلاف تاریخ و سن</h2>
               <label for="dateCalendar">تقویم</label>
               <select id="dateCalendar">
@@ -1400,7 +1413,7 @@
 
     <footer>
       اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.
-      <br /><span style="opacity:.6">نسخه ۵ فاینال — Miadfm</span>
+      <br /><span style="opacity:.6">نسخه 5.1 — Miadfm</span>
     </footer>
 
   </div>
@@ -2663,6 +2676,7 @@ function makeQrMatrix(text, forcedMask){
         ["رمز عبور", "رمز عبور پسورد تولید رمز password"],
         ["جعبه‌ابزار متن", "متن کلمه شمارش خط تکراری نیم‌فاصله عدد فارسی text words lines"],
         ["مقایسه دو متن", "مقایسه متن تفاوت diff compare text"],
+        ["مبدل ساعت و دقیقه و ثانیه", "ساعت دقیقه ثانیه تبدیل زمان hours minutes seconds time converter"],
         ["مبدل زمان", "زمان یونیکس تاریخ ساعت مبنا عدد unix time"],
         ["کد کیوآر", "کیوآر qr کد وای‌فای لینک qr code wifi"],
         ["مبدل واحد", "واحد طول وزن دما سرعت متر کیلومتر کیلوگرم unit length weight temperature speed"],
@@ -4061,6 +4075,7 @@ function miadDecrypt(code, key) {
         "مقدار": "Value", "از": "From", "به": "To",
         "جابه‌جایی ⇄": "Swap ⇄", "کپی نتیجه": "Copy result",
         "💯 محاسبه درصد": "💯 Percentage Calculator",
+        "⏱️ مبدل ساعت و دقیقه و ثانیه": "⏱️ Hours / Minutes / Seconds Converter", "ساعت": "Hours", "دقیقه": "Minutes", "ثانیه": "Seconds", "تبدیل کن": "Convert",
         "چند درصد؟": "What percent?", "از چه عددی؟": "Of what number?",
         "از عدد": "From number", "به عدد": "To number", "عدد": "Number",
         "چند درصدِ این عدد است؟": "Is what percent of this number?",
@@ -4129,7 +4144,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "نسخه ۵ فاینال — Miadfm": "Version 5 Final — Miadfm",
+        "نسخه 5.1 — Miadfm": "Version 5.1 — Miadfm",
         "تغییر تم": "Toggle theme",
         "🔎 جستجوی ابزار… مثلاً: تاریخ، رمز، متن، کیوآر": "🔎 Search tools… e.g. date, password, text, QR",
         "جستجوی ابزار": "Search tools", "بخش‌های پنل": "Panel sections",
@@ -4492,6 +4507,31 @@ function miadDecrypt(code, key) {
       let saved = "fa";
       try { saved = localStorage.getItem("fm-language") || "fa"; } catch {}
       applyLanguage(saved === "en" ? "en" : "fa", false);
+    })();
+
+    // --- مبدل ساعت و دقیقه و ثانیه (نسخه 5.1) ---
+    (function hmsConverter() {
+      const btn = document.getElementById("hmsBtn");
+      if (!btn) return;
+      const num = (id) => {
+        const v = document.getElementById(id).value.trim()
+          .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+        return parseFloat(v) || 0;
+      };
+      const fmtEn = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
+      window.FMHmsTest = { convert: (h, m, sec) => ({ hours: h + m / 60 + sec / 3600, minutes: h * 60 + m + sec / 60, seconds: h * 3600 + m * 60 + sec }) };
+      btn.addEventListener("click", () => {
+        const r = window.FMHmsTest.convert(num("hmsH"), num("hmsM"), num("hmsS"));
+        const en = document.documentElement.lang === "en";
+        const box = document.getElementById("hmsResult");
+        box.hidden = false;
+        box.innerHTML =
+          '<div class="result-line"><span>' + (en ? "Total hours" : "مجموع به ساعت") + '</span><span class="v">' + fmtEn(r.hours, 4) + '</span></div>' +
+          '<div class="result-line"><span>' + (en ? "Total minutes" : "مجموع به دقیقه") + '</span><span class="v">' + fmtEn(r.minutes, 4) + '</span></div>' +
+          '<div class="result-line"><span>' + (en ? "Total seconds" : "مجموع به ثانیه") + '</span><span class="v">' + fmtEn(r.seconds, 2) + '</span></div>';
+        document.getElementById("hmsStatus").textContent = "✅";
+      });
     })();
   </script>
 </body>

@@ -8,8 +8,18 @@
   <meta name="description"
     content="FM Panel Offline v5.3 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <script>
+    // PWA manifest/icon only when served over http(s); a downloaded single
+    // file must not try (and fail) to load sibling files.
+    if (/^https?:$/.test(location.protocol)) {
+      var manifest = document.createElement("link");
+      manifest.rel = "manifest"; manifest.href = "manifest.webmanifest";
+      document.head.appendChild(manifest);
+      var touchIcon = document.createElement("link");
+      touchIcon.rel = "apple-touch-icon"; touchIcon.href = "apple-touch-icon.png";
+      document.head.appendChild(touchIcon);
+    }
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -788,6 +798,12 @@
     /* --- ابزارهای نسخه 5.3 --- */
     .fm-scan-video { width: 100%; max-height: 420px; border-radius: 14px; background: #000; margin-top: 14px; }
     .fm-qr-canvas { max-width: min(100%, 320px); height: auto; border-radius: 14px; background: #fff; }
+
+    /* --- بازبینی 5.3: خوانایی و چیدمان --- */
+    body.light label { color: #334155; }
+    @media (max-width: 760px) {
+      .nav-tab { flex: 1 1 0; min-width: 0; padding-inline: 4px; font-size: 14px; }
+    }
   </style>
 </head>
 
@@ -1924,7 +1940,7 @@
       const output = $("#converterOutput");
       const status = $("#converterStatus");
 
-      if (!Number.isFinite(inputValue) || inputValue < 0) {
+      if ($("#sizeInput").value.trim() === "" || !Number.isFinite(inputValue) || inputValue < 0) {
         output.hidden = true;
         setStatus(status, "یه مقدار معتبر و مثبت وارد کن 😅", "error");
         return;
@@ -2276,6 +2292,11 @@
     }
 
     function runCipher(mode) {
+      if (!cipherInput.value) {
+        cipherOutput.value = "";
+        setStatus(cipherStatus, "اول یه متن وارد کن 😅", "error");
+        return;
+      }
       const definition = cipherDefinitions[cipherSelect.value];
       try {
         const output = (mode === "encode" ? definition.encode : definition.decode)(cipherInput.value, cipherKey.value);
@@ -3133,7 +3154,7 @@ function makeQrMatrix(text, forcedMask){
       const aEl = $("#cmpTextA"), bEl = $("#cmpTextB"), result = $("#cmpTextResult"), status = $("#cmpTextStatus");
       function compare() {
         const a = aEl.value.split("\n"), b = bEl.value.split("\n");
-        if (!aEl.value && !bEl.value) { setStatus(status, "اول متن‌ها رو وارد کن 😅", "error"); return; }
+        if (!aEl.value && !bEl.value) { result.replaceChildren(); setStatus(status, "اول متن‌ها رو وارد کن 😅", "error"); return; }
         if (a.length > 600 || b.length > 600) {
           setStatus(status, "برای اینکه گوشی هنگ نکنه، هر متن حداکثر ۶۰۰ خط باشه.", "error");
           return;
@@ -3492,7 +3513,7 @@ function isJalaliLeap(jy) { return jalCal(jy).leap === 0; }
         return value.toLocaleString("fa-IR", {maximumFractionDigits: 10});
       }
       function convert() {
-        const raw = valueEl.value.trim().replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+        const raw = valueEl.value.trim().replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[٬,]/g, "");
         if (raw === "" || Number.isNaN(Number(raw))) {
           resultEl.textContent = "یه مقدار وارد کن تا تبدیل بشه.";
           return;
@@ -3528,7 +3549,7 @@ function isJalaliLeap(jy) { return jalCal(jy).leap === 0; }
     (function percentAndDates() {
       const faNum = (value, digits = 4) => Number(value.toFixed(digits)).toLocaleString("fa-IR", {maximumFractionDigits: digits});
       const readNum = (id) => {
-        const raw = $(id).value.trim().replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+        const raw = $(id).value.trim().replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[٬,]/g, "");
         return raw === "" ? null : Number(raw);
       };
       function updatePercent() {
@@ -4477,6 +4498,12 @@ function miadDecrypt(code, key) {
         "متن دوم رو وارد کن…": "Enter the second text…",
         "هرچی دوست داری اینجا بنویس… روی همین دستگاه ذخیره می‌شه.": "Write anything here… it's saved on this device.",
         "مثلاً خرید نان…": "e.g. buy bread…",
+        "مثلاً ۲۰": "e.g. 20", "مثلاً ۵۰۰": "e.g. 500",
+        "مثلاً ۸۰": "e.g. 80", "مثلاً ۱۰۰": "e.g. 100",
+        "مثلاً ۲۵": "e.g. 25", "مثلاً ۲۰۰": "e.g. 200",
+        "مثلاً 1024": "e.g. 1024",
+        "مثلاً FF یا 1010": "e.g. FF or 1010",
+        "مثلاً 1766296800": "e.g. 1766296800",
         "مثلاً https://example.com یا هر متن دیگه‌ای…": "e.g. https://example.com or any other text…",
         // dynamic messages
         "کپی شد ✓": "Copied ✓", "کپی نشد": "Copy failed", "کپی شد.": "Copied.",
@@ -4701,7 +4728,11 @@ function miadDecrypt(code, key) {
         ["عدد نامعتبر A1Z26:", "Invalid A1Z26 number:"],
         ["تبدیل شد ✅", "Converted ✅"], ["متن", "text"],
         ["نام:", "Name:"], ["حجم:", "Size:"], ["نوع:", "Type:"],
-        ["سن:", "Age:"], ["٪", "%"], ["،", ","]
+        ["سن:", "Age:"], ["٪", "%"], ["،", ","],
+        ["ظرفیت متن مخفی: حدود", "hidden-text capacity: about"],
+        ["ظرفیت متن مخفی:", "hidden-text capacity:"],
+        ["صفحه در مجموع", "pages total"], ["صفحه", "pages"],
+        ["فایل،", "file(s),"], ["بایت", "bytes"]
       ];
       const normalize = (s) => s.trim().replace(/\s+/g, " ")
         .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
@@ -4897,6 +4928,36 @@ function miadDecrypt(code, key) {
           pdfStatus.textContent = pdfDocs.length ? "✅ " + pdfDocs.length + (isEn() ? " file(s), " : " فایل، ") + pdfDocs.reduce((a,d)=>a+d.pages,0) + (isEn() ? " pages total" : " صفحه در مجموع") : "";
         } catch (e) { pdfStatus.textContent = "❌ " + (isEn() ? "Could not read PDF: " : "خواندن PDF نشد: ") + e.message; }
       });
+      function zipStore(files) {
+        // Minimal store-only ZIP writer (no compression), fully offline.
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; table[n] = c >>> 0; }
+        const crc32 = (bytes) => { let c = 0xffffffff; for (const b of bytes) c = table[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+        const enc = new TextEncoder(), chunks = [], central = [];
+        let offset = 0;
+        for (const f of files) {
+          const name = enc.encode(f.name), crc = crc32(f.bytes), size = f.bytes.length;
+          const local = new DataView(new ArrayBuffer(30));
+          local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true);
+          local.setUint16(6, 0x0800, true); // UTF-8 filename flag
+          local.setUint32(14, crc, true); local.setUint32(18, size, true); local.setUint32(22, size, true);
+          local.setUint16(26, name.length, true);
+          chunks.push(new Uint8Array(local.buffer), name, f.bytes);
+          const cen = new DataView(new ArrayBuffer(46));
+          cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
+          cen.setUint16(8, 0x0800, true);
+          cen.setUint32(16, crc, true); cen.setUint32(20, size, true); cen.setUint32(24, size, true);
+          cen.setUint16(28, name.length, true); cen.setUint32(42, offset, true);
+          central.push(new Uint8Array(cen.buffer), name);
+          offset += 30 + name.length + size;
+        }
+        const centralSize = central.reduce((a, c) => a + c.length, 0);
+        const end = new DataView(new ArrayBuffer(22));
+        end.setUint32(0, 0x06054b50, true);
+        end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+        end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+        return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: "application/zip" });
+      }
       async function mergePdfs(list) {
         const out = await PDFLib.PDFDocument.create();
         for (const item of list) {
@@ -4943,12 +5004,19 @@ function miadDecrypt(code, key) {
         try {
           if (!pdfDocs.length) await loadPdfs();
           if (!pdfDocs.length) { pdfStatus.textContent = isEn() ? "Choose a PDF first." : "اول یه PDF انتخاب کن."; return; }
-          for (let i = 0; i < pdfDocs[0].pages; i++) {
-            const bytes = await extractPages(pdfDocs[0], [i]);
-            download(new Blob([bytes], { type: "application/pdf" }), "page-" + (i + 1) + ".pdf");
-            await new Promise((r) => setTimeout(r, 350));
+          const parts = [];
+          for (let i = 0; i < pdfDocs[0].pages; i++)
+            parts.push({ name: "page-" + (i + 1) + ".pdf", bytes: await extractPages(pdfDocs[0], [i]) });
+          if (parts.length === 1) {
+            download(new Blob([parts[0].bytes], { type: "application/pdf" }), parts[0].name);
+          } else {
+            // One ZIP instead of many downloads: browsers block automatic
+            // multi-downloads, so later pages would silently go missing.
+            download(zipStore(parts), "pages.zip");
           }
-          pdfStatus.textContent = "✅ " + pdfDocs[0].pages + (isEn() ? " files downloaded." : " فایل دانلود شد.");
+          pdfStatus.textContent = "✅ " + pdfDocs[0].pages +
+            (isEn() ? " page(s) downloaded" + (parts.length > 1 ? " as pages.zip." : ".")
+                    : " صفحه دانلود شد" + (parts.length > 1 ? " (داخل pages.zip)." : "."));
         } catch (e) { pdfStatus.textContent = "❌ " + e.message; }
       });
 

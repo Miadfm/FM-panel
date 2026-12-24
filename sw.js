@@ -1,7 +1,8 @@
 // FM Panel Offline — service worker (PWA app shell)
-const CACHE = "fm-panel-offline-v5.3-pwa4";
+const CACHE = "fm-panel-offline-v5.3-pwa5";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
-  "./icon.svg", "./icon.svg", "./icon.svg", "./icon.svg"];
+  "./icon.svg", "./icon-192.png", "./icon-512.png",
+  "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v5.4 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v5.5 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v5.4 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v5.5 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -805,6 +805,17 @@
       .nav-tab { flex: 1 1 0; min-width: 0; padding-inline: 4px; font-size: 14px; }
     }
   </style>
+
+  <style>
+    .fm-emoji-cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .fm-emoji-cats button{padding:6px 12px;font-size:13px;border-radius:999px}
+    .fm-emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:320px;overflow:auto;padding:4px}
+    .fm-emoji-grid button{font-size:24px;line-height:1.4;padding:6px 0;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.22);border-radius:12px;cursor:pointer}
+    .fm-emoji-grid button:hover{background:rgba(139,92,246,.25)}
+    .fm-progress{height:10px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin:10px 0;display:none}
+    .fm-progress.show{display:block}
+    .fm-progress>div{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#6d28d9);transition:width .25s ease}
+  </style>
 </head>
 
 <body>
@@ -1416,6 +1427,54 @@
               <div id="pdfStatus" class="status" aria-live="polite"></div>
             </section>
 
+
+            <section class="card full">
+              <h2>😀 ایموجی‌پیکر</h2>
+              <p class="hint" style="margin-top:0">روی هر ایموجی بزن تا کپی بشه؛ با جستجو یا دسته‌ها پیداش کن.</p>
+              <label for="emojiSearch">جستجوی ایموجی</label>
+              <input id="emojiSearch" type="search" dir="auto" placeholder="مثلاً: خنده، قلب، گربه، smile…" autocomplete="off" />
+              <div class="fm-emoji-cats" id="emojiCats"></div>
+              <div class="fm-emoji-grid" id="emojiGrid"></div>
+              <div id="emojiStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full">
+              <h2>📋 مرتب‌کننده لیست</h2>
+              <p class="hint" style="margin-top:0">هر خط یک مورد؛ لیست رو مرتب، برعکس یا به‌هم‌ریخته کن و تکراری‌ها و خط‌های خالی رو پاک کن.</p>
+              <label for="listInput">لیست ورودی</label>
+              <textarea id="listInput" class="auto-dir" dir="auto" placeholder="هر مورد در یک خط…"></textarea>
+              <div class="actions">
+                <button type="button" id="listSortAscBtn">مرتب صعودی</button>
+                <button type="button" class="secondary" id="listSortDescBtn">مرتب نزولی</button>
+                <button type="button" class="secondary" id="listReverseBtn">برعکس‌کردن</button>
+                <button type="button" class="secondary" id="listShuffleBtn">به‌هم‌ریختن 🎲</button>
+                <button type="button" class="secondary" id="listDedupeBtn">حذف تکراری و خالی</button>
+                <button type="button" class="secondary" id="listClearBtn">پاک‌کردن</button>
+              </div>
+              <label for="listOutput">خروجی</label>
+              <textarea id="listOutput" class="auto-dir" dir="auto" readonly placeholder="نتیجه اینجا نمایش داده می‌شه…"></textarea>
+              <div class="actions">
+                <button type="button" class="success" id="listCopyBtn">کپی خروجی</button>
+              </div>
+              <div id="listStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full">
+              <h2>↩️ برعکس‌کننده متن</h2>
+              <p class="hint" style="margin-top:0">متن رو حرف‌به‌حرف، کلمه‌به‌کلمه یا خط‌به‌خط برعکس می‌کنه؛ ایموجی‌ها سالم می‌مونن.</p>
+              <label for="revInput">متن ورودی</label>
+              <textarea id="revInput" class="auto-dir" dir="auto" placeholder="متن رو اینجا وارد کن…"></textarea>
+              <div class="actions">
+                <button type="button" id="revCharsBtn">برعکس حرف‌به‌حرف</button>
+                <button type="button" class="secondary" id="revWordsBtn">برعکس کلمه‌به‌کلمه</button>
+                <button type="button" class="secondary" id="revLinesBtn">برعکس خط‌به‌خط</button>
+                <button type="button" class="secondary" id="revClearBtn">پاک‌کردن</button>
+              </div>
+              <label for="revOutput">خروجی</label>
+              <textarea id="revOutput" class="auto-dir" dir="auto" readonly placeholder="نتیجه اینجا نمایش داده می‌شه…"></textarea>
+              <div class="actions">
+                <button type="button" class="success" id="revCopyBtn">کپی خروجی</button>
+              </div>
+              <div id="revStatus" class="status" aria-live="polite"></div>
+            </section>
           </div>
         </section>
 
@@ -1708,6 +1767,21 @@
               </div>
               <div class="hint">⚠️ اگه عکس خروجی دوباره فشرده یا به JPG تبدیل بشه، متن مخفی خراب می‌شه. فایل PNG رو دست‌نخورده نگه دار.</div>
               <div id="stegStatus" class="status" aria-live="polite"></div>
+            </section>
+
+            <section class="card full">
+              <h2>🎬 مبدل ویدیو به صدا</h2>
+              <p class="hint" style="margin-top:0">صدای ویدیو رو کامل روی دستگاه خودت جدا می‌کنه و فایل صوتی WAV تحویل می‌ده؛ هیچ آپلودی در کار نیست.</p>
+              <label for="vidFile">انتخاب ویدیو</label>
+              <input id="vidFile" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" />
+              <div id="vidInfo" class="hint"></div>
+              <div class="fm-progress" id="vidProgress"><div id="vidProgressBar"></div></div>
+              <div class="actions">
+                <button type="button" id="vidConvertBtn">تبدیل به صدا و دانلود WAV</button>
+                <button type="button" class="secondary" id="vidClearBtn">پاک‌کردن</button>
+              </div>
+              <div class="hint">خروجی همیشه WAV ـه تا روی همه دستگاه‌ها بدون دردسر کار کنه. قالب‌های ورودی به پشتیبانی مرورگرت بستگی داره؛ MP4 و MOV و WebM معمولاً کار می‌کنن، ولی بعضی MKVها ممکنه رمزگشایی نشن. ویدیوهای خیلی طولانی فایل WAV بزرگی می‌سازن.</div>
+              <div id="vidStatus" class="status" aria-live="polite"></div>
             </section>
           </div>
         </section>
@@ -2975,6 +3049,10 @@ function makeQrMatrix(text, forcedMask){
       const pages = [...document.querySelectorAll("#pagesTrack .tool-page")];
       const pageNames = ["امنیت", "محاسبه", "متن", "تصویر"];
       const keywordMap = [
+        ["مبدل ویدیو به صدا", "ویدیو صدا تبدیل استخراج mp3 wav فیلم video audio convert extract sound"],
+        ["ایموجی‌پیکر", "ایموجی شکلک کپی emoji picker copy"],
+        ["مرتب‌کننده لیست", "مرتب لیست صعودی نزولی به‌هم‌ریختن تکراری sort list shuffle dedupe"],
+        ["برعکس‌کننده متن", "برعکس متن وارونه reverse text backwards"],
         ["اسکن کد کیوآر", "اسکن کیوآر دوربین خواندن کد scan qr camera barcode"],
         ["QR وای‌فای", "وای‌فای وای فای کارت تماس مخاطب wifi vcard contact qr"],
         ["پاک‌کن متادیتا", "متادیتا exif موقعیت gps حریم خصوصی پاک کردن اطلاعات عکس metadata clean privacy"],
@@ -4348,6 +4426,27 @@ function miadDecrypt(code, key) {
     // --- دو زبانه: فارسی / English ---
     (function bilingual() {
       const DICT = {
+        "🎬 مبدل ویدیو به صدا": "🎬 Video to Audio Converter",
+        "صدای ویدیو رو کامل روی دستگاه خودت جدا می‌کنه و فایل صوتی WAV تحویل می‌ده؛ هیچ آپلودی در کار نیست.": "Extracts the audio from your video entirely on your own device and gives you a WAV audio file; nothing is uploaded.",
+        "انتخاب ویدیو": "Choose a video",
+        "تبدیل به صدا و دانلود WAV": "Convert to audio and download WAV",
+        "خروجی همیشه WAV ـه تا روی همه دستگاه‌ها بدون دردسر کار کنه. قالب‌های ورودی به پشتیبانی مرورگرت بستگی داره؛ MP4 و MOV و WebM معمولاً کار می‌کنن، ولی بعضی MKVها ممکنه رمزگشایی نشن. ویدیوهای خیلی طولانی فایل WAV بزرگی می‌سازن.": "The output is always WAV so it works everywhere without hassle. Supported input formats depend on your browser; MP4, MOV and WebM usually work, but some MKV files may not decode. Very long videos produce large WAV files.",
+        "😀 ایموجی‌پیکر": "😀 Emoji Picker",
+        "روی هر ایموجی بزن تا کپی بشه؛ با جستجو یا دسته‌ها پیداش کن.": "Tap any emoji to copy it; find it with search or categories.",
+        "جستجوی ایموجی": "Search emojis",
+        "مثلاً: خنده، قلب، گربه، smile…": "e.g. laugh, heart, cat, smile…",
+        "📋 مرتب‌کننده لیست": "📋 List Sorter",
+        "هر خط یک مورد؛ لیست رو مرتب، برعکس یا به‌هم‌ریخته کن و تکراری‌ها و خط‌های خالی رو پاک کن.": "One item per line; sort, reverse or shuffle the list and remove duplicates and empty lines.",
+        "لیست ورودی": "Input list",
+        "هر مورد در یک خط…": "One item per line…",
+        "مرتب صعودی": "Sort ascending", "مرتب نزولی": "Sort descending",
+        "برعکس‌کردن": "Reverse", "به‌هم‌ریختن 🎲": "Shuffle 🎲",
+        "حذف تکراری و خالی": "Remove duplicates and empty",
+        "↩️ برعکس‌کننده متن": "↩️ Text Reverser",
+        "متن رو حرف‌به‌حرف، کلمه‌به‌کلمه یا خط‌به‌خط برعکس می‌کنه؛ ایموجی‌ها سالم می‌مونن.": "Reverses text character by character, word by word or line by line; emojis stay intact.",
+        "برعکس حرف‌به‌حرف": "Reverse characters",
+        "برعکس کلمه‌به‌کلمه": "Reverse words",
+        "برعکس خط‌به‌خط": "Reverse lines",
         "🕊️ مخدوش‌گر — متن به کلمات فارسی": "🕊️ FM Obfuscator — Text to Persian Words",
         "متن، لینک یا کانفیگ رو به کلمات فارسی خوانا و ایموجی تبدیل می‌کنه تا توی چت و پیامک شبیه یه متن عادی دیده بشه و بعد با همین ابزار برگرده. کلید اختیاریه؛ با کلید، رمزنگاری واقعی AES-GCM هم بهش اضافه می‌شه.": "Turns text, links or configs into readable Persian words and emojis, so they look like an ordinary message in chat or SMS, and converts them back with this same tool. The key is optional; with a key, real AES-GCM encryption is added too.",
         "متن یا متن مخدوش‌شده": "Text or obfuscated text",
@@ -4362,7 +4461,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v5.4 — پنل آفلاین Miadfm": "FM Panel Offline v5.4 — Miadfm Offline Panel",
+        "FM Panel Offline v5.5 — پنل آفلاین Miadfm": "FM Panel Offline v5.5 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -4474,7 +4573,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v5.4 — Miadfm": "FM Panel Offline v5.4 — Miadfm",
+        "FM Panel Offline v5.5 — Miadfm": "FM Panel Offline v5.5 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -4889,7 +4988,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v5.4 — Miadfm Offline Panel" : "FM Panel Offline v5.4 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v5.5 — Miadfm Offline Panel" : "FM Panel Offline v5.5 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -5247,8 +5346,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.4</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>32</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.5</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>36</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -6434,6 +6533,216 @@ function miadDecrypt(code, key) {
         resultEl.hidden = true; resultEl.innerHTML = ""; status("");
       });
     })();
+</script>
+<script>
+// --- نسخه 5.5: مبدل ویدیو به صدا، ایموجی‌پیکر، مرتب‌کننده لیست، برعکس‌کننده متن ---
+(function fm55Tools() {
+  "use strict";
+  const $id = (id) => document.getElementById(id);
+  const isEn = () => document.documentElement.lang === "en";
+  const T = (fa, en) => (isEn() ? en : fa);
+  const setStatus = (id, msg, type) => { const el = $id(id); if (el) { el.textContent = msg || ""; el.className = "status" + (type ? " " + type : ""); } };
+  async function copyOut(text, statusId) {
+    if (!text) { setStatus(statusId, T("اول یه خروجی بساز 😅", "Create an output first 😅"), "error"); return; }
+    try { await navigator.clipboard.writeText(text); setStatus(statusId, T("کپی شد ✓", "Copied ✓"), "success"); }
+    catch { setStatus(statusId, T("کپی نشد؛ دستی انتخابش کن", "Copy failed; select it manually"), "error"); }
+  }
+
+  /* ---------- برعکس‌کننده متن ---------- */
+  function graphemes(str) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      return [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(str)].map(s => s.segment);
+    }
+    return [...str];
+  }
+  const reverseChars = (t) => graphemes(t).reverse().join("");
+  const reverseWords = (t) => t.split("\n").map(line => line.split(/(\s+)/).filter((_, i) => i % 2 === 0).reverse().join(" ")).join("\n");
+  const reverseLines = (t) => t.split("\n").reverse().join("\n");
+  function runReverse(fn) {
+    const v = $id("revInput").value;
+    if (!v) { setStatus("revStatus", T("اول یه متن وارد کن 😅", "Enter some text first 😅"), "error"); return; }
+    $id("revOutput").value = fn(v);
+    setStatus("revStatus", T("برعکس شد ✅", "Reversed ✅"), "success");
+  }
+  if ($id("revCharsBtn")) {
+    $id("revCharsBtn").addEventListener("click", () => runReverse(reverseChars));
+    $id("revWordsBtn").addEventListener("click", () => runReverse(reverseWords));
+    $id("revLinesBtn").addEventListener("click", () => runReverse(reverseLines));
+    $id("revCopyBtn").addEventListener("click", () => copyOut($id("revOutput").value, "revStatus"));
+    $id("revClearBtn").addEventListener("click", () => { $id("revInput").value = ""; $id("revOutput").value = ""; setStatus("revStatus", ""); });
+  }
+
+  /* ---------- مرتب‌کننده لیست ---------- */
+  const collator = new Intl.Collator(["fa", "en"], { numeric: true, sensitivity: "base" });
+  function listLines() { return $id("listInput").value.split("\n"); }
+  function runList(fn, msgFa, msgEn) {
+    const lines = listLines();
+    if (!lines.some(l => l.trim())) { setStatus("listStatus", T("اول لیست رو وارد کن 😅", "Enter a list first 😅"), "error"); return; }
+    const out = fn(lines);
+    $id("listOutput").value = out.join("\n");
+    setStatus("listStatus", T(msgFa, msgEn) + " (" + out.length + ")", "success");
+  }
+  if ($id("listSortAscBtn")) {
+    $id("listSortAscBtn").addEventListener("click", () => runList(l => l.filter(x => x.trim()).sort(collator.compare), "مرتب شد ✅", "Sorted ✅"));
+    $id("listSortDescBtn").addEventListener("click", () => runList(l => l.filter(x => x.trim()).sort((a, b) => collator.compare(b, a)), "مرتب شد ✅", "Sorted ✅"));
+    $id("listReverseBtn").addEventListener("click", () => runList(l => l.slice().reverse(), "برعکس شد ✅", "Reversed ✅"));
+    $id("listShuffleBtn").addEventListener("click", () => runList(l => {
+      const a = l.filter(x => x.trim());
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }, "به‌هم ریخت 🎲", "Shuffled 🎲"));
+    $id("listDedupeBtn").addEventListener("click", () => runList(l => [...new Set(l.map(x => x.trim()).filter(Boolean))], "تمیز شد ✅", "Cleaned ✅"));
+    $id("listCopyBtn").addEventListener("click", () => copyOut($id("listOutput").value, "listStatus"));
+    $id("listClearBtn").addEventListener("click", () => { $id("listInput").value = ""; $id("listOutput").value = ""; setStatus("listStatus", ""); });
+  }
+
+  /* ---------- ایموجی‌پیکر ---------- */
+  // قالب داده: ایموجی + کلیدواژه فارسی و انگلیسی، جدا با |
+  const EMOJI_CATS = [
+    ["😀 صورت‌ها", "😀 Faces", "😀 خنده لبخند شادی grin smile happy|😁 خنده دندان grin|😂 خنده اشک joy laugh tears|🤣 خنده غلت rolling laugh|😊 لبخند خجالت blush smile|😍 عاشق قلب چشم love heart eyes|😘 بوس kiss|😎 عینک آفتابی خفن cool sunglasses|🤔 فکر کردن thinking|😐 بی‌حس neutral|😴 خواب sleepy|🤯 انفجار ذهن mind blown|🥳 جشن party|😢 گریه ناراحت cry sad|😭 گریه زیاد sob cry|😡 عصبانی angry mad|🥺 التماس pleading cute|😱 ترس جیغ scream fear|🤗 بغل hug|🙄 چشم چرخاندن eye roll|😏 پوزخند smirk|🤩 ستاره چشم star struck|😇 فرشته angel|🤠 کابوی cowboy|🥸 مبدل disguise|🤖 ربات robot|👻 روح ghost|💀 جمجمه skull|🎃 کدو هالووین pumpkin halloween|😺 گربه خنده cat smile|🙈 میمون نبین monkey see no evil"],
+    ["👋 آدم‌ها و دست‌ها", "👋 People & Hands", "👋 سلام دست تکان wave hello|👍 تأیید خوب like thumbs up|👎 بد dislike thumbs down|👏 دست زدن تشویق clap|🙏 دعا خواهش please pray thanks|💪 عضله قدرت muscle strong|✌️ پیروزی peace victory|🤞 شانس fingers crossed luck|👌 اوکی عالی ok perfect|🤝 دست دادن توافق handshake deal|👀 چشم نگاه eyes look|🧠 مغز فکر brain|❤️ قلب عشق red heart love|🧡 قلب نارنجی orange heart|💛 قلب زرد yellow heart|💚 قلب سبز green heart|💙 قلب آبی blue heart|💜 قلب بنفش purple heart|🖤 قلب سیاه black heart|💔 قلب شکسته broken heart|🔥 آتش داغ fire hot|⭐ ستاره star|✨ برق درخشش sparkles|🎉 جشن تولد party celebration|🎁 هدیه کادو gift present|🏆 جام قهرمانی trophy winner|🥇 مدال طلا gold medal|⚽ فوتبال soccer football|🏀 بسکتبال basketball|🎮 بازی گیم game controller|🎲 تاس شانس dice"],
+    ["🐶 حیوانات و طبیعت", "🐶 Animals & Nature", "🐶 سگ dog|🐱 گربه cat|🐭 موش mouse|🐰 خرگوش rabbit bunny|🦊 روباه fox|🐻 خرس bear|🐼 پاندا panda|🐨 کوالا koala|🦁 شیر lion|🐯 ببر tiger|🐸 قورباغه frog|🐵 میمون monkey|🐔 مرغ chicken|🐧 پنگوئن penguin|🦉 جغد owl|🦋 پروانه butterfly|🐝 زنبور bee|🌸 شکوفه گیلاس cherry blossom flower|🌹 رز گل rose flower|🌻 آفتابگردان sunflower|🌳 درخت tree|🍀 شبدر شانس clover luck|🌙 ماه moon|☀️ خورشید آفتاب sun|⛈️ رعد طوفان thunder storm|❄️ برف snowflake snow|🌊 موج دریا wave ocean|🌈 رنگین‌کمان rainbow"],
+    ["🍕 غذا", "🍕 Food", "🍎 سیب apple|🍌 موز banana|🍇 انگور grapes|🍓 توت‌فرنگی strawberry|🍉 هندوانه watermelon|🍕 پیتزا pizza|🍔 برگر همبرگر burger|🍟 سیب‌زمینی سرخ‌کرده fries|🌭 هات‌داگ hot dog|🍿 پاپ‌کورن popcorn|🍩 دونات donut|🍰 کیک cake|🎂 کیک تولد birthday cake|🍫 شکلات chocolate|🍦 بستنی ice cream|☕ قهوه چای coffee tea|🍵 چای سبز tea|🥤 نوشابه آبمیوه soda drink|🍺 آبجو beer|🍯 عسل honey"],
+    ["✈️ سفر و مکان", "✈️ Travel & Places", "🚗 ماشین خودرو car|🚕 تاکسی taxi|🚌 اتوبوس bus|🚲 دوچرخه bicycle bike|🏍️ موتور motorcycle|✈️ هواپیما پرواز airplane flight|🚀 موشک فضا rocket space|🚁 هلیکوپتر helicopter|⛵ قایق بادبانی sailboat|🏠 خانه home house|🏢 ساختمان اداره building office|🏥 بیمارستان hospital|🏫 مدرسه school|🌍 زمین جهان earth world|🗺️ نقشه map|🧭 قطب‌نما compass|🏖️ ساحل دریا beach|⛰️ کوه mountain|🏕️ کمپ چادر camping tent"],
+    ["💡 اشیا", "💡 Objects", "📱 گوشی موبایل phone mobile|💻 لپ‌تاپ کامپیوتر laptop computer|⌨️ کیبورد keyboard|🖱️ موس mouse|📷 دوربین عکس camera photo|🎧 هدفون موسیقی headphones music|🎵 نت موسیقی آهنگ music note song|🎬 فیلم سینما movie film clapper|📚 کتاب مطالعه books read|✏️ مداد نوشتن pencil write|📝 یادداشت note memo|💡 ایده لامپ idea bulb|🔑 کلید key|🔒 قفل امنیت lock security|🔓 باز unlock|💰 پول کیسه money bag|💵 دلار پول dollar money|⏰ ساعت زنگ alarm clock time|📅 تقویم calendar date|✉️ نامه ایمیل mail email|📦 بسته جعبه package box|✂️ قیچی scissors|🔧 آچار تعمیر wrench fix|🧲 آهنربا magnet"],
+    ["✅ نمادها", "✅ Symbols", "✅ تیک درست check correct done|❌ ضربدر غلط cross wrong|⚠️ هشدار warning|❓ سؤال question|❗ تعجب exclamation|💯 صد کامل perfect hundred|🔴 دایره قرمز red circle|🟢 دایره سبز green circle|🟡 دایره زرد yellow circle|🔵 دایره آبی blue circle|⬆️ بالا up arrow|⬇️ پایین down arrow|➡️ راست right arrow|⬅️ چپ left arrow|♻️ بازیافت recycle|🚫 ممنوع prohibited no|🔞 هجده eighteen|🆕 جدید new|🆓 رایگان free|💤 خواب zzz sleep"]
+  ];
+  const emojiData = [];
+  EMOJI_CATS.forEach((cat, ci) => {
+    cat[2].split("|").forEach(item => {
+      const sp = item.indexOf(" ");
+      emojiData.push({ e: item.slice(0, sp), kw: item.slice(sp + 1).toLowerCase(), cat: ci });
+    });
+  });
+  let emojiCat = -1;
+  function renderEmojiCats() {
+    const box = $id("emojiCats"); if (!box) return;
+    box.innerHTML = "";
+    const all = document.createElement("button");
+    all.type = "button"; all.className = emojiCat === -1 ? "" : "secondary";
+    all.textContent = T("همه", "All");
+    all.addEventListener("click", () => { emojiCat = -1; renderEmojiCats(); renderEmojis(); });
+    box.appendChild(all);
+    EMOJI_CATS.forEach((cat, ci) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = emojiCat === ci ? "" : "secondary";
+      b.textContent = isEn() ? cat[1] : cat[0];
+      b.addEventListener("click", () => { emojiCat = ci; renderEmojiCats(); renderEmojis(); });
+      box.appendChild(b);
+    });
+  }
+  function renderEmojis() {
+    const grid = $id("emojiGrid"); if (!grid) return;
+    const q = ($id("emojiSearch").value || "").trim().toLowerCase();
+    const list = emojiData.filter(x => (emojiCat === -1 || x.cat === emojiCat) && (!q || x.kw.includes(q) || x.e === q));
+    grid.innerHTML = "";
+    list.forEach(x => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = x.e; b.title = x.kw;
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(x.e); setStatus("emojiStatus", x.e + " " + T("کپی شد ✓", "copied ✓"), "success"); }
+        catch { setStatus("emojiStatus", T("کپی نشد", "Copy failed"), "error"); }
+      });
+      grid.appendChild(b);
+    });
+    if (!list.length) setStatus("emojiStatus", T("ایموجی‌ای پیدا نشد 😅", "No emoji found 😅"), "error");
+    else if (!q) setStatus("emojiStatus", "");
+  }
+  if ($id("emojiGrid")) {
+    renderEmojiCats(); renderEmojis();
+    $id("emojiSearch").addEventListener("input", renderEmojis);
+    new MutationObserver(() => { renderEmojiCats(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
+  /* ---------- مبدل ویدیو به صدا ---------- */
+  function encodeWav(buffer) {
+    const ch = Math.min(2, buffer.numberOfChannels);
+    const rate = buffer.sampleRate, len = buffer.length;
+    const bytes = 44 + len * ch * 2;
+    const ab = new ArrayBuffer(bytes), v = new DataView(ab);
+    const wstr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    wstr(0, "RIFF"); v.setUint32(4, bytes - 8, true); wstr(8, "WAVEfmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * ch * 2, true);
+    v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true);
+    wstr(36, "data"); v.setUint32(40, len * ch * 2, true);
+    const chans = [];
+    for (let c = 0; c < ch; c++) chans.push(buffer.getChannelData(c));
+    let off = 44;
+    for (let i = 0; i < len; i++) for (let c = 0; c < ch; c++) {
+      const s = Math.max(-1, Math.min(1, chans[c][i]));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+    }
+    return new Blob([ab], { type: "audio/wav" });
+  }
+  const fmtMB = (n) => (n / 1048576).toFixed(1) + " MB";
+  function vidProgress(pct) {
+    const wrap = $id("vidProgress"), bar = $id("vidProgressBar");
+    if (!wrap) return;
+    if (pct == null) { wrap.classList.remove("show"); bar.style.width = "0"; }
+    else { wrap.classList.add("show"); bar.style.width = pct + "%"; }
+  }
+  if ($id("vidFile")) {
+    $id("vidFile").addEventListener("change", () => {
+      const f = $id("vidFile").files[0];
+      $id("vidInfo").textContent = f ? f.name + " — " + fmtMB(f.size) : "";
+      setStatus("vidStatus", "");
+    });
+    $id("vidClearBtn").addEventListener("click", () => {
+      $id("vidFile").value = ""; $id("vidInfo").textContent = ""; vidProgress(null); setStatus("vidStatus", "");
+    });
+    $id("vidConvertBtn").addEventListener("click", async () => {
+      const f = $id("vidFile").files[0];
+      if (!f) { setStatus("vidStatus", T("اول یه ویدیو انتخاب کن 😅", "Choose a video first 😅"), "error"); return; }
+      const btn = $id("vidConvertBtn"); btn.disabled = true;
+      try {
+        vidProgress(15);
+        setStatus("vidStatus", T("درحال خواندن فایل…", "Reading the file…"));
+        const raw = await f.arrayBuffer();
+        vidProgress(40);
+        setStatus("vidStatus", T("درحال جدا کردن صدا…", "Extracting the audio…"));
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error("no-webaudio");
+        const ctx = new AC();
+        let audio;
+        try { audio = await ctx.decodeAudioData(raw); }
+        finally { if (ctx.close) ctx.close().catch(() => {}); }
+        if (!audio || !audio.length || !audio.duration) throw new Error("no-audio");
+        // سکوت کامل یعنی احتمالاً ویدیو صدا ندارد
+        let peak = 0;
+        const d0 = audio.getChannelData(0);
+        const step = Math.max(1, Math.floor(d0.length / 200000));
+        for (let i = 0; i < d0.length; i += step) { const a = Math.abs(d0[i]); if (a > peak) peak = a; }
+        if (peak === 0) throw new Error("silent");
+        vidProgress(75);
+        setStatus("vidStatus", T("درحال ساخت فایل WAV…", "Building the WAV file…"));
+        await new Promise(r => setTimeout(r, 30));
+        const blob = encodeWav(audio);
+        window.__fmLastAudio = blob;
+        const name = f.name.replace(/\.[^.]+$/, "") + ".wav";
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        vidProgress(100);
+        setStatus("vidStatus", T("تمام شد ✅ ", "Done ✅ ") + name + " — " + fmtMB(blob.size) + " — " + audio.duration.toFixed(1) + "s", "success");
+        setTimeout(() => vidProgress(null), 1500);
+      } catch (e) {
+        vidProgress(null);
+        const msg = e && e.message === "silent"
+          ? T("این ویدیو صدایی نداره یا صداهاش کاملاً ساکته 😅", "This video has no audio track, or it is completely silent 😅")
+          : e && e.message === "no-webaudio"
+          ? T("مرورگرت Web Audio رو پشتیبانی نمی‌کنه 😅", "Your browser does not support Web Audio 😅")
+          : T("این فایل رمزگشایی نشد؛ یا ویدیو نیست یا قالبش رو مرورگرت پشتیبانی نمی‌کنه 😅", "Could not decode this file; it may not be a video, or your browser may not support its format 😅");
+        setStatus("vidStatus", msg, "error");
+      } finally { btn.disabled = false; }
+    });
+  }
+
+  window.FM55 = { reverseChars, reverseWords, reverseLines, encodeWav, emojiCount: emojiData.length };
+})();
+
 </script>
 </body>
 

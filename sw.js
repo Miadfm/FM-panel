@@ -1,5 +1,5 @@
 // FM Panel Offline — service worker (PWA app shell)
-const CACHE = "fm-panel-offline-v5.4-pwa6";
+const CACHE = "fm-panel-offline-v5.5-pwa7";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon.svg", "./icon-192.png", "./icon-512.png",
   "./icon-maskable-512.png", "./apple-touch-icon.png"];

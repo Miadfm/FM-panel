@@ -1,19 +1,20 @@
-# 🔐 FM Panel Offline v5.2 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v5.3 — Miadfm Offline Tools
 
-**26 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**30 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 5.2 — Bilingual English / Persian**
+**Version 5.3 — Bilingual English / Persian**
 
 ## Sections
 - **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator
 - **🧮 Calculator** — unit, file-size, number-base, Unix-time and hours/minutes/seconds converters, percentages, date difference & age, Jalali ↔️ Gregorian dates
-- **📝 Text** — text toolbox, text comparison, notes & checklist with local autosave, PDF merge/split tools, full backup & restore
-- **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, image ↔️ Base64, offline QR code generator
+- **📝 Text** — text toolbox, text comparison, notes & checklist with local autosave, PDF tools (merge, split, rotate & delete pages, images to PDF), full backup & restore
+- **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, image ↔️ Base64, QR code generator (incl. Wi-Fi & contact-card QR), QR scanner with camera or image, photo metadata cleaner, hide text inside an image
 
 ## Highlights
 - 📦 **Single file** — even the font is embedded; zero network requests
 - 🌐 English (LTR) and Persian (RTL), with the chosen language remembered
 - 🌙 Light/dark themes, 🔎 tool search and ⭐ favorites
+- ℹ️ **About menu** at the top — version, star & repository links
 - 🔒 Fully private: your texts and files never leave your device
 
 ## Usage
@@ -27,22 +28,23 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v5.2 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v5.3 — ابزارهای آفلاین Miadfm
 
-**26 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**30 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 5.2 — دوزبانه انگلیسی / فارسی**
+**نسخه 5.3 — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
 - **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS) و تولیدکننده رمز عبور
 - **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد، زمان یونیکس و ساعت/دقیقه/ثانیه، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی
-- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، یادداشت و چک‌لیست با ذخیره خودکار محلی، ابزار PDF برای ترکیب و جدا کردن صفحات، پشتیبان‌گیری و بازیابی کامل
-- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR آفلاین
+- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، یادداشت و چک‌لیست با ذخیره خودکار محلی، ابزار PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، تبدیل عکس به PDF)، پشتیبان‌گیری و بازیابی کامل
+- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR (از جمله وای‌فای و کارت تماس)، اسکن QR با دوربین یا عکس، پاک‌کن متادیتای عکس و مخفی‌کردن متن داخل عکس
 
 ## ویژگی‌ها
 - 📦 **یک فایل تکی** — فونت هم داخل خود فایله؛ هیچ درخواست اینترنتی انجام نمی‌شه
 - 🌐 انگلیسی (چپ‌به‌راست) و فارسی (راست‌به‌چپ) با ذخیره زبان انتخابی
 - 🌙 تم روشن و تاریک، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
+- ℹ️ **منوی About** بالای صفحه — نسخه، استار و لینک مخزن
 - 🔒 حریم خصوصی کامل: متن‌ها و فایل‌ها هیچ‌جا ارسال نمی‌شن
 
 ## استفاده

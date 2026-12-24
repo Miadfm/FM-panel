@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v5.2 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v5.3 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v5.2 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v5.3 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -771,6 +771,10 @@
     .tool-page .card:nth-child(7) { animation-delay: .24s; }
     .tool-page .card:nth-child(n+8) { animation-delay: .28s; }
     img { max-width: 100%; }
+
+    /* --- ابزارهای نسخه 5.3 --- */
+    .fm-scan-video { width: 100%; max-height: 420px; border-radius: 14px; background: #000; margin-top: 14px; }
+    .fm-qr-canvas { max-width: min(100%, 320px); height: auto; border-radius: 14px; background: #fff; }
   </style>
 </head>
 
@@ -1295,7 +1299,7 @@
             </section>
             <section class="card full">
               <h2>📑 ابزار PDF</h2>
-              <p class="hint" style="margin-top:0">ترکیب چند PDF در یک فایل، جدا کردن صفحه‌ها و دیدن تعداد صفحه‌ها؛ کاملاً آفلاین و روی دستگاه خودت.</p>
+              <p class="hint" style="margin-top:0">ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.</p>
               <label for="pdfFiles">انتخاب فایل‌های PDF</label>
               <input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple />
               <div id="pdfInfo" class="hint"></div>
@@ -1311,6 +1315,26 @@
                 <button type="button" class="secondary" id="pdfSplitEachBtn">جدا کردن هر صفحه</button>
               </div>
               <div class="hint">برای جدا کردن، اولین فایل انتخاب‌شده استفاده می‌شه. شماره صفحه‌ها از 1 شروع می‌شن.</div>
+              <label for="pdfImgFiles">انتخاب عکس‌ها برای تبدیل به PDF</label>
+              <input id="pdfImgFiles" type="file" accept="image/*" multiple />
+              <div class="actions">
+                <button type="button" class="secondary" id="pdfImagesBtn">عکس‌ها را به PDF تبدیل کن</button>
+              </div>
+              <div class="compare-grid">
+                <div><label for="pdfPageList">صفحه‌های موردنظر (برای چرخش و حذف)</label><input id="pdfPageList" type="text" dir="ltr" placeholder="مثلاً 1,3,5-7 — خالی یعنی همه صفحه‌ها" /></div>
+                <div><label for="pdfRotateDeg">زاویه چرخش</label>
+                  <select id="pdfRotateDeg">
+                    <option value="90">90 درجه</option>
+                    <option value="180">180 درجه</option>
+                    <option value="270">270 درجه</option>
+                  </select>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" class="secondary" id="pdfRotateBtn">چرخش صفحه‌ها</button>
+                <button type="button" class="danger" id="pdfDeleteBtn">حذف صفحه‌ها</button>
+              </div>
+              <div class="hint">برای چرخش و حذف، اولین فایل PDF انتخاب‌شده استفاده می‌شه. فهرست صفحه‌ها رو مثل 1,3,5-7 بنویس؛ برای چرخش اگه خالی بذاری همه صفحه‌ها می‌چرخن.</div>
               <div id="pdfStatus" class="status" aria-live="polite"></div>
             </section>
 
@@ -1495,6 +1519,118 @@
               <div class="hint">کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.</div>
               <div id="qrStatus" class="status" aria-live="polite"></div>
             </section>
+
+            <section class="card full">
+              <h2>📷 اسکن کد کیوآر</h2>
+              <p class="hint" style="margin-top:0">با دوربین یا از روی عکس، کد کیوآر رو بخون. همه‌چیز روی دستگاه خودت انجام می‌شه.</p>
+              <div class="actions">
+                <button type="button" id="scanCamBtn">شروع اسکن با دوربین</button>
+                <button type="button" class="danger" id="scanStopBtn" hidden>توقف دوربین</button>
+              </div>
+              <video id="scanVideo" class="fm-scan-video" playsinline muted hidden></video>
+              <label for="scanFile">یا انتخاب عکس کد</label>
+              <input id="scanFile" type="file" accept="image/*" />
+              <label for="scanResultText">نتیجه اسکن</label>
+              <textarea id="scanResultText" class="auto-dir" dir="auto" style="min-height:70px" placeholder="نتیجه اینجا میاد…" readonly></textarea>
+              <div class="actions">
+                <button type="button" class="secondary" id="scanCopyBtn" hidden>کپی نتیجه</button>
+                <button type="button" class="success" id="scanOpenBtn" hidden>باز کردن لینک</button>
+              </div>
+              <div id="scanStatus" class="status" aria-live="polite"></div>
+            </section>
+
+            <section class="card full">
+              <h2>📶 QR وای‌فای و کارت تماس</h2>
+              <p class="hint" style="margin-top:0">فرم رو پر کن تا QR آمادهٔ اسکن ساخته بشه؛ برای مهمون‌ها و اشتراک‌گذاری سریع.</p>
+              <div class="compare-grid">
+                <div><label for="wifiSsid">نام شبکه (SSID)</label><input id="wifiSsid" type="text" dir="auto" placeholder="MyWiFi" /></div>
+                <div><label for="wifiPass">رمز وای‌فای</label><input id="wifiPass" type="text" dir="auto" placeholder="رمز شبکه" /></div>
+              </div>
+              <div class="compare-grid">
+                <div><label for="wifiSecurity">نوع امنیت</label>
+                  <select id="wifiSecurity">
+                    <option value="WPA">WPA / WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">بدون رمز</option>
+                  </select>
+                </div>
+                <div class="hint" style="align-self:end">
+                  <label style="margin:0"><input type="checkbox" id="wifiHidden" style="width:auto" /> شبکه مخفی است</label>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="wifiQrBtn">ساخت QR وای‌فای</button>
+              </div>
+              <div class="qr-wrap">
+                <canvas id="wifiQrCanvas" class="fm-qr-canvas" hidden></canvas>
+                <div class="actions" style="justify-content:center">
+                  <a id="wifiQrDownload" download="wifi-qr.png" hidden style="text-decoration:none">
+                    <button type="button" class="success">دانلود QR وای‌فای</button>
+                  </a>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <div><label for="vcardName">نام و نام خانوادگی</label><input id="vcardName" type="text" dir="auto" placeholder="مثلاً علی رضایی" /></div>
+                <div><label for="vcardPhone">شماره تلفن</label><input id="vcardPhone" type="tel" dir="ltr" placeholder="09123456789" /></div>
+              </div>
+              <div class="compare-grid">
+                <div><label for="vcardEmail">ایمیل</label><input id="vcardEmail" type="email" dir="ltr" placeholder="name@example.com" /></div>
+                <div><label for="vcardOrg">سازمان یا شرکت</label><input id="vcardOrg" type="text" dir="auto" placeholder="اختیاری" /></div>
+              </div>
+              <div class="actions">
+                <button type="button" id="vcardQrBtn">ساخت QR کارت تماس</button>
+              </div>
+              <div class="qr-wrap">
+                <canvas id="vcardQrCanvas" class="fm-qr-canvas" hidden></canvas>
+                <div class="actions" style="justify-content:center">
+                  <a id="vcardQrDownload" download="contact-qr.png" hidden style="text-decoration:none">
+                    <button type="button" class="success">دانلود QR کارت تماس</button>
+                  </a>
+                </div>
+              </div>
+              <div id="qrFormStatus" class="status" aria-live="polite"></div>
+            </section>
+
+            <section class="card full">
+              <h2>🧹 پاک‌کن متادیتای عکس</h2>
+              <p class="hint" style="margin-top:0">اطلاعات پنهان عکس مثل موقعیت GPS، مدل دوربین و تاریخ رو با بازنویسی عکس پاک می‌کنه. قبل از فرستادن عکس برای بقیه به درد می‌خوره.</p>
+              <label for="metaFile">انتخاب عکس</label>
+              <input id="metaFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+              <div id="metaInfo" class="hint"></div>
+              <div class="compare-grid">
+                <div><label for="metaFormat">قالب خروجی</label>
+                  <select id="metaFormat">
+                    <option value="same">همان قالب اصلی</option>
+                    <option value="image/jpeg">JPG — حجم کمتر</option>
+                    <option value="image/png">PNG — کیفیت کامل</option>
+                    <option value="image/webp">WebP — فشرده و باکیفیت</option>
+                  </select>
+                </div>
+                <div><label for="metaQuality">کیفیت خروجی: <span id="metaQualityVal">92</span>٪</label>
+                  <input id="metaQuality" type="range" min="50" max="100" value="92" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="metaCleanBtn">پاک‌کردن متادیتا و دانلود</button>
+              </div>
+              <div id="metaStatus" class="status" aria-live="polite"></div>
+            </section>
+
+            <section class="card full">
+              <h2>🔏 مخفی‌کردن متن در عکس</h2>
+              <p class="hint" style="margin-top:0">یه متن رو داخل پیکسل‌های عکس مخفی می‌کنه و خروجی PNG می‌ده؛ با همین ابزار هم می‌تونی متنش رو بیرون بکشی.</p>
+              <label for="stegFile">انتخاب عکس</label>
+              <input id="stegFile" type="file" accept="image/*" />
+              <div id="stegCapacity" class="hint"></div>
+              <label for="stegText">متن مخفی</label>
+              <textarea id="stegText" class="auto-dir" dir="auto" style="min-height:90px" placeholder="متنی که می‌خوای مخفی کنی…"></textarea>
+              <div class="actions">
+                <button type="button" id="stegHideBtn">مخفی کن و دانلود PNG</button>
+                <button type="button" class="secondary" id="stegExtractBtn">استخراج متن از عکس</button>
+              </div>
+              <div class="hint">⚠️ اگه عکس خروجی دوباره فشرده یا به JPG تبدیل بشه، متن مخفی خراب می‌شه. فایل PNG رو دست‌نخورده نگه دار.</div>
+              <div id="stegStatus" class="status" aria-live="polite"></div>
+            </section>
           </div>
         </section>
 
@@ -1503,8 +1639,6 @@
 
     <footer>
       اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.
-      <br /><span style="opacity:.6">FM Panel Offline v5.2 — Miadfm</span>
-      <br /><a class="fm-star" href="https://github.com/Miadfm/FM-panel" target="_blank" rel="noopener noreferrer">⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی</a>
     </footer>
 
   </div>
@@ -2758,6 +2892,11 @@ function makeQrMatrix(text, forcedMask){
       const pages = [...document.querySelectorAll("#pagesTrack .tool-page")];
       const pageNames = ["امنیت", "محاسبه", "متن", "تصویر"];
       const keywordMap = [
+        ["اسکن کد کیوآر", "اسکن کیوآر دوربین خواندن کد scan qr camera barcode"],
+        ["QR وای‌فای", "وای‌فای وای فای کارت تماس مخاطب wifi vcard contact qr"],
+        ["پاک‌کن متادیتا", "متادیتا exif موقعیت gps حریم خصوصی پاک کردن اطلاعات عکس metadata clean privacy"],
+        ["مخفی‌کردن متن در عکس", "مخفی متن عکس استگانوگرافی پیام پنهان stego hidden text image"],
+        ["ابزار PDF", "pdf پی‌دی‌اف ترکیب جدا صفحه چرخش حذف عکس به merge split rotate delete pages images document"],
         ["هش‌ساز متن", "هش متن sha hash"],
         ["هش‌ساز فایل", "هش فایل بررسی فایل sha hash file"],
         ["مقایسه دو هش", "مقایسه هش بررسی compare hash"],
@@ -2773,7 +2912,6 @@ function makeQrMatrix(text, forcedMask){
         ["مبدل واحد", "واحد طول وزن دما سرعت متر کیلومتر کیلوگرم unit length weight temperature speed"],
         ["محاسبه درصد", "درصد تخفیف افزایش کاهش percent discount"],
         ["اختلاف تاریخ", "سن تاریخ تولد اختلاف روز شمسی میلادی age birthday date difference"],
-        ["ابزار PDF", "pdf پی‌دی‌اف ترکیب جدا صفحه merge split pages document"],
         ["ویرایشگر پیشرفته تصویر", "ویرایش عکس برش چرخش فیلتر روشنایی کنتراست crop rotate flip filter brightness contrast editor"],
         ["تغییر اندازه", "تصویر عکس فشرده‌سازی تبدیل قالب اندازه image resize compress convert"],
         ["تصویر", "تصویر عکس base64 image"],
@@ -4125,7 +4263,7 @@ function miadDecrypt(code, key) {
     // --- دو زبانه: فارسی / English ---
     (function bilingual() {
       const DICT = {
-        "FM Panel Offline v5.2 — پنل آفلاین Miadfm": "FM Panel Offline v5.2 — Miadfm Offline Panel",
+        "FM Panel Offline v5.3 — پنل آفلاین Miadfm": "FM Panel Offline v5.3 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -4237,16 +4375,65 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v5.2 — Miadfm": "FM Panel Offline v5.2 — Miadfm",
+        "FM Panel Offline v5.3 — Miadfm": "FM Panel Offline v5.3 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
-        "ترکیب چند PDF در یک فایل، جدا کردن صفحه‌ها و دیدن تعداد صفحه‌ها؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge several PDFs into one file, split pages and see page counts; fully offline, on your own device.",
+        "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
         "انتخاب فایل‌های PDF": "Choose PDF files",
         "ترکیب PDFها": "Merge PDFs",
         "از صفحه": "From page", "تا صفحه": "To page",
         "جدا کردن بازه صفحه‌ها": "Extract page range",
         "جدا کردن هر صفحه": "Split every page",
         "برای جدا کردن، اولین فایل انتخاب‌شده استفاده می‌شه. شماره صفحه‌ها از 1 شروع می‌شن.": "Splitting uses the first selected file. Page numbers start at 1.",
+        "انتخاب عکس‌ها برای تبدیل به PDF": "Choose images to turn into a PDF",
+        "عکس‌ها را به PDF تبدیل کن": "Turn images into a PDF",
+        "صفحه‌های موردنظر (برای چرخش و حذف)": "Pages (for rotate & delete)",
+        "مثلاً 1,3,5-7 — خالی یعنی همه صفحه‌ها": "e.g. 1,3,5-7 — empty means all pages",
+        "زاویه چرخش": "Rotation angle",
+        "90 درجه": "90°", "180 درجه": "180°", "270 درجه": "270°",
+        "چرخش صفحه‌ها": "Rotate pages",
+        "حذف صفحه‌ها": "Delete pages",
+        "برای چرخش و حذف، اولین فایل PDF انتخاب‌شده استفاده می‌شه. فهرست صفحه‌ها رو مثل 1,3,5-7 بنویس؛ برای چرخش اگه خالی بذاری همه صفحه‌ها می‌چرخن.": "Rotate and delete use the first selected PDF. Write pages like 1,3,5-7; leave empty to rotate all pages.",
+        "📷 اسکن کد کیوآر": "📷 QR Code Scanner",
+        "با دوربین یا از روی عکس، کد کیوآر رو بخون. همه‌چیز روی دستگاه خودت انجام می‌شه.": "Read a QR code with the camera or from an image. Everything happens on your device.",
+        "شروع اسکن با دوربین": "Start camera scan",
+        "توقف دوربین": "Stop camera",
+        "یا انتخاب عکس کد": "Or choose a code image",
+        "نتیجه اسکن": "Scan result",
+        "نتیجه اینجا میاد…": "The result appears here…",
+        "کپی نتیجه": "Copy result",
+        "باز کردن لینک": "Open link",
+        "📶 QR وای‌فای و کارت تماس": "📶 Wi-Fi & Contact QR",
+        "فرم رو پر کن تا QR آمادهٔ اسکن ساخته بشه؛ برای مهمون‌ها و اشتراک‌گذاری سریع.": "Fill the form to get a scannable QR; handy for guests and quick sharing.",
+        "نام شبکه (SSID)": "Network name (SSID)",
+        "رمز وای‌فای": "Wi-Fi password",
+        "رمز شبکه": "Network password",
+        "نوع امنیت": "Security type",
+        "بدون رمز": "No password",
+        "شبکه مخفی است": "Hidden network",
+        "ساخت QR وای‌فای": "Create Wi-Fi QR",
+        "دانلود QR وای‌فای": "Download Wi-Fi QR",
+        "نام و نام خانوادگی": "Full name",
+        "مثلاً علی رضایی": "e.g. Ali Rezaei",
+        "شماره تلفن": "Phone number",
+        "ایمیل": "Email",
+        "سازمان یا شرکت": "Organization or company",
+        "اختیاری": "Optional",
+        "ساخت QR کارت تماس": "Create contact QR",
+        "دانلود QR کارت تماس": "Download contact QR",
+        "🧹 پاک‌کن متادیتای عکس": "🧹 Photo Metadata Cleaner",
+        "اطلاعات پنهان عکس مثل موقعیت GPS، مدل دوربین و تاریخ رو با بازنویسی عکس پاک می‌کنه. قبل از فرستادن عکس برای بقیه به درد می‌خوره.": "Removes hidden photo info like GPS location, camera model and date by rewriting the image. Handy before sharing a photo.",
+        "انتخاب عکس": "Choose a photo",
+        "همان قالب اصلی": "Same as original",
+        "کیفیت خروجی:": "Output quality:",
+        "پاک‌کردن متادیتا و دانلود": "Clean metadata & download",
+        "🔏 مخفی‌کردن متن در عکس": "🔏 Hide Text in a Photo",
+        "یه متن رو داخل پیکسل‌های عکس مخفی می‌کنه و خروجی PNG می‌ده؛ با همین ابزار هم می‌تونی متنش رو بیرون بکشی.": "Hides a text inside the photo pixels and gives a PNG; the same tool can extract it back.",
+        "متن مخفی": "Hidden text",
+        "متنی که می‌خوای مخفی کنی…": "The text you want to hide…",
+        "مخفی کن و دانلود PNG": "Hide & download PNG",
+        "استخراج متن از عکس": "Extract text from photo",
+        "⚠️ اگه عکس خروجی دوباره فشرده یا به JPG تبدیل بشه، متن مخفی خراب می‌شه. فایل PNG رو دست‌نخورده نگه دار.": "⚠️ If the output photo is recompressed or converted to JPG, the hidden text breaks. Keep the PNG untouched.",
         "🎛️ ویرایشگر پیشرفته تصویر": "🎛️ Advanced Image Editor",
         "انتخاب تصویر برای ویرایش": "Choose an image to edit",
         "برای برش، روی تصویر بکش و محدوده رو انتخاب کن؛ یا عددهای زیر رو وارد کن.": "Drag on the image to select a crop area, or enter the numbers below.",
@@ -4593,7 +4780,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v5.2 — Miadfm Offline Panel" : "FM Panel Offline v5.2 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v5.3 — Miadfm Offline Panel" : "FM Panel Offline v5.3 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -4851,6 +5038,98 @@ function miadDecrypt(code, key) {
     })();
   </script>
 
+
+  <!-- About menu: version, star, repo (bilingual, follows panel language) -->
+  <style>
+    #fmAboutBtn{position:fixed;top:16px;left:120px;z-index:60;width:42px;height:42px;padding:0;
+      border-radius:50%;background:var(--panel-2,#1e293b);border:1px solid var(--border,#334155);
+      color:var(--text,#e5e7eb);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      transition:transform .15s ease,background .15s ease}
+    #fmAboutBtn:hover{background:var(--primary,#8b5cf6);color:#fff;transform:scale(1.06)}
+    #fmAboutBtn:active{transform:scale(.96)}
+    #fmAboutCard{position:fixed;top:66px;left:16px;z-index:60;width:min(320px,calc(100vw - 32px));
+      background:var(--panel,#172033);border:1px solid var(--border,#334155);border-radius:18px;
+      padding:18px;color:var(--text,#e5e7eb);box-shadow:0 24px 60px rgba(0,0,0,.45);
+      opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+      transition:opacity .18s ease,transform .18s ease;font-family:inherit}
+    #fmAboutCard.fm-open{opacity:1;transform:none;pointer-events:auto}
+    #fmAboutCard h3{margin:0 0 4px;font-size:17px}
+    #fmAboutCard .fm-about-sub{margin:0 0 12px;color:var(--muted,#94a3b8);font-size:13px;line-height:1.9}
+    #fmAboutCard .fm-about-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+      border-top:1px solid var(--border,#334155);font-size:13.5px}
+    #fmAboutCard .fm-about-row span:first-child{color:var(--muted,#94a3b8)}
+    #fmAboutCard .fm-about-links{display:grid;gap:8px;margin-top:14px}
+    #fmAboutCard .fm-about-links a{display:block;text-align:center;padding:10px 14px;border-radius:999px;
+      border:1px solid var(--primary,#8b5cf6);background:rgba(139,92,246,.12);color:var(--text,#e5e7eb);
+      text-decoration:none;font-size:13.5px;line-height:1.9;transition:transform .15s ease,background .15s ease}
+    #fmAboutCard .fm-about-links a:hover{background:rgba(139,92,246,.25);transform:translateY(-1px)}
+    #fmAboutCard .fm-about-links a.fm-about-star{background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+      color:#fff;font-weight:700;border:0}
+    [dir="ltr"] #fmAboutBtn{left:auto;right:120px}
+    [dir="ltr"] #fmAboutCard{left:auto;right:16px}
+    @media (prefers-reduced-motion:reduce){#fmAboutBtn,#fmAboutCard{transition:none}}
+  </style>
+  <button id="fmAboutBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="About">ℹ️</button>
+  <div id="fmAboutCard" role="dialog" aria-label="About"></div>
+  <script>
+    (function () {
+      var btn = document.getElementById("fmAboutBtn");
+      var card = document.getElementById("fmAboutCard");
+      if (!btn || !card) return;
+      var TEXT = {
+        fa: {
+          label: "درباره پنل", title: "🔐 FM Panel Offline",
+          sub: "مجموعه ابزارهای آفلاین در یک فایل HTML؛ همه‌چیز روی دستگاه خودت انجام می‌شه و هیچ داده‌ای به سرور نمی‌ره.",
+          version: "نسخه", tools: "ابزارها", author: "سازنده",
+          star: "⭐ استار در گیت‌هاب", repo: "📦 مخزن پروژه در گیت‌هاب",
+          sister: "🌐 پنل آنلاین FM"
+        },
+        en: {
+          label: "About this panel", title: "🔐 FM Panel Offline",
+          sub: "Offline tools in a single HTML file; everything runs on your own device and no data is sent to any server.",
+          version: "Version", tools: "Tools", author: "Made by",
+          star: "⭐ Star on GitHub", repo: "📦 Project repository on GitHub",
+          sister: "🌐 FM Panel Online"
+        }
+      };
+      function isEn() { return document.documentElement.lang === "en"; }
+      function render() {
+        var t = TEXT[isEn() ? "en" : "fa"];
+        btn.setAttribute("aria-label", t.label);
+        card.setAttribute("aria-label", t.label);
+        card.innerHTML =
+          "<h3>" + t.title + "</h3>" +
+          "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.3</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>30</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
+          "<div class=\"fm-about-links\">" +
+          "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
+          "<a href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.repo + "</a>" +
+          "<a href=\"https://miadfm.github.io/FM-Online/\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.sister + "</a>" +
+          "</div>";
+      }
+      function setOpen(open) {
+        card.classList.toggle("fm-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        render();
+        setOpen(!card.classList.contains("fm-open"));
+      });
+      card.addEventListener("click", function (e) { e.stopPropagation(); });
+      document.addEventListener("click", function () { setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+      try {
+        new MutationObserver(render)
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      } catch (e) {}
+      render();
+    })();
+  </script>
+
   <!-- PWA: install button + service worker (no-op when opened as a local file) -->
   <style>
     #fmInstallBtn{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;display:none;
@@ -4885,6 +5164,505 @@ function miadDecrypt(code, key) {
       <button id="fmInstallClose" type="button">بستن</button>
     </div>
   </div>
+  <script>
+    // --- ابزارهای نسخه 5.3: اسکن QR، QR وای‌فای/کارت تماس، پاک‌کن متادیتا، مخفی‌سازی متن، گسترش PDF ---
+    (function fm53Tools() {
+      "use strict";
+      const $id = (id) => document.getElementById(id);
+      const isEn = () => document.documentElement.lang === "en";
+      const T = (fa, en) => (isEn() ? en : fa);
+      const on = (id, event, fn) => { const el = $id(id); if (el) el.addEventListener(event, fn); return el; };
+      const download = (blob, name) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      };
+      const fmtSize = (bytes) => bytes < 1024 ? bytes + " B"
+        : bytes < 1024 * 1024 ? (bytes / 1024).toFixed(1) + " KB"
+        : (bytes / 1024 / 1024).toFixed(2) + " MB";
+      const baseName = (name) => String(name || "image").replace(/\.[^.]+$/, "") || "image";
+
+      async function loadBitmap(file) {
+        if (typeof createImageBitmap === "function") {
+          try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { /* fall through */ }
+          try { return await createImageBitmap(file); } catch (e) { /* fall through */ }
+        }
+        return await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error(T("خواندن عکس نشد.", "Could not read the image.")));
+          img.src = URL.createObjectURL(file);
+        });
+      }
+      const bmpSize = (bmp) => ({ w: bmp.naturalWidth || bmp.width, h: bmp.naturalHeight || bmp.height });
+      const canvasToBlob = (canvas, type, quality) => new Promise((resolve, reject) =>
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(T("ساخت فایل خروجی نشد.", "Could not create the output file."))), type, quality));
+
+      // ---------- pure helpers ----------
+      const escapeWifi = (value) => String(value == null ? "" : value).replace(/([\\;,:"])/g, "\\$1");
+      function wifiPayload(opts) {
+        const ssid = escapeWifi(opts.ssid || "");
+        const security = opts.security || "WPA";
+        let out = "WIFI:T:" + security + ";S:" + ssid + ";";
+        if (security !== "nopass") out += "P:" + escapeWifi(opts.password || "") + ";";
+        if (opts.hidden) out += "H:true;";
+        return out + ";";
+      }
+      const escapeVcard = (value) => String(value == null ? "" : value)
+        .replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
+      function vcardPayload(opts) {
+        const lines = ["BEGIN:VCARD", "VERSION:3.0"];
+        if (opts.name) lines.push("FN:" + escapeVcard(opts.name));
+        if (opts.phone) lines.push("TEL;TYPE=CELL:" + escapeVcard(opts.phone));
+        if (opts.email) lines.push("EMAIL:" + escapeVcard(opts.email));
+        if (opts.org) lines.push("ORG:" + escapeVcard(opts.org));
+        lines.push("END:VCARD");
+        return lines.join("\n");
+      }
+      function parsePageList(text, total) {
+        const raw = String(text || "").trim();
+        if (!raw) return null; // empty = all pages
+        const pages = new Set();
+        for (const part of raw.split(",")) {
+          const piece = part.trim();
+          if (!piece) continue;
+          const range = piece.match(/^(\d+)\s*-\s*(\d+)$/);
+          const single = piece.match(/^(\d+)$/);
+          let from, to;
+          if (range) { from = +range[1]; to = +range[2]; }
+          else if (single) { from = to = +single[1]; }
+          else throw new Error(T("فهرست صفحه‌ها درست نیست؛ مثل 1,3,5-7 بنویس.", "Invalid page list; write it like 1,3,5-7."));
+          if (from > to) [from, to] = [to, from];
+          if (from < 1 || to > total)
+            throw new Error(T("شماره صفحه باید بین 1 تا " + total + " باشه.", "Page numbers must be between 1 and " + total + "."));
+          for (let p = from; p <= to; p++) pages.add(p - 1);
+        }
+        if (!pages.size) throw new Error(T("فهرست صفحه‌ها درست نیست؛ مثل 1,3,5-7 بنویس.", "Invalid page list; write it like 1,3,5-7."));
+        return [...pages].sort((a, b) => a - b);
+      }
+
+      // ---------- steganography (LSB, RGB channels) ----------
+      const STEG_MAGIC = [0x46, 0x4d, 0x53, 0x54, 0x31]; // "FMST1"
+      const STEG_HEADER = STEG_MAGIC.length + 4;
+      const stegCapacity = (w, h) => Math.floor(w * h * 3 / 8) - STEG_HEADER;
+      function stegEncode(pixels, w, h, textBytes) {
+        const capacity = stegCapacity(w, h);
+        if (textBytes.length > capacity)
+          throw new Error(T("متن برای این عکس طولانیه؛ حداکثر " + capacity + " بایت جا می‌شه.",
+                            "Text is too long for this photo; it holds at most " + capacity + " bytes."));
+        const payload = new Uint8Array(STEG_HEADER + textBytes.length);
+        payload.set(STEG_MAGIC, 0);
+        new DataView(payload.buffer).setUint32(STEG_MAGIC.length, textBytes.length, false);
+        payload.set(textBytes, STEG_HEADER);
+        let bit = 0;
+        const totalBits = payload.length * 8;
+        for (let i = 0; i < pixels.length && bit < totalBits; i++) {
+          if (i % 4 === 3) continue; // skip alpha
+          const byte = payload[bit >> 3];
+          pixels[i] = (pixels[i] & 0xfe) | ((byte >> (7 - (bit & 7))) & 1);
+          bit++;
+        }
+        return pixels;
+      }
+      function stegDecode(pixels, w, h) {
+        const capacity = Math.floor(w * h * 3 / 8);
+        const readBytes = (count) => {
+          const out = new Uint8Array(count);
+          let bit = 0;
+          const totalBits = count * 8;
+          for (let i = 0; i < pixels.length && bit < totalBits; i++) {
+            if (i % 4 === 3) continue;
+            out[bit >> 3] = (out[bit >> 3] << 1) | (pixels[i] & 1);
+            bit++;
+          }
+          return out;
+        };
+        if (capacity < STEG_HEADER)
+          throw new Error(T("این عکس خیلی کوچیکه.", "This photo is too small."));
+        const header = readBytes(STEG_HEADER);
+        for (let i = 0; i < STEG_MAGIC.length; i++)
+          if (header[i] !== STEG_MAGIC[i])
+            throw new Error(T("متنی داخل این عکس پیدا نشد؛ مطمئن شو همون PNG دست‌نخورده‌ست.",
+                              "No hidden text found in this photo; make sure it is the untouched PNG."));
+        const length = new DataView(header.buffer, header.byteOffset).getUint32(STEG_MAGIC.length, false);
+        if (length > capacity - STEG_HEADER)
+          throw new Error(T("متن مخفی خراب شده؛ احتمالاً عکس دوباره فشرده شده.",
+                            "The hidden text is damaged; the photo was probably recompressed."));
+        const all = readBytes(STEG_HEADER + length);
+        return new TextDecoder("utf-8", { fatal: true }).decode(all.subarray(STEG_HEADER));
+      }
+
+      // ---------- PDF extension ----------
+      async function rotatePdfBytes(bytes, indices, deg) {
+        const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        const targets = indices || doc.getPageIndices();
+        for (const i of targets) {
+          const page = doc.getPage(i);
+          const current = page.getRotation().angle || 0;
+          page.setRotation(PDFLib.degrees(((current + deg) % 360 + 360) % 360));
+        }
+        return doc.save();
+      }
+      async function deletePdfBytes(bytes, indices) {
+        const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        if (indices.length >= doc.getPageCount())
+          throw new Error(T("نمی‌تونی همه صفحه‌ها رو حذف کنی.", "You cannot delete every page."));
+        [...indices].sort((a, b) => b - a).forEach((i) => doc.removePage(i));
+        return doc.save();
+      }
+      async function imagesToPdfBytes(items) {
+        const doc = await PDFLib.PDFDocument.create();
+        for (const item of items) {
+          const image = item.type === "image/jpeg"
+            ? await doc.embedJpg(item.bytes)
+            : await doc.embedPng(item.bytes);
+          const scale = Math.min(595 / image.width, 842 / image.height, 1);
+          const w = Math.round(image.width * scale), h = Math.round(image.height * scale);
+          const page = doc.addPage([w, h]);
+          page.drawImage(image, { x: 0, y: 0, width: w, height: h });
+        }
+        return doc.save();
+      }
+
+      globalThis.FM53Test = { escapeWifi, wifiPayload, vcardPayload, parsePageList,
+        stegCapacity, stegEncode, stegDecode, rotatePdfBytes, deletePdfBytes, imagesToPdfBytes };
+
+      // ---------- QR drawing (reuses the panel QR engine) ----------
+      function drawQr(canvas, downloadEl, text) {
+        const result = makeQrMatrix(text);
+        const matrix = result.matrix;
+        const quiet = 4, modules = matrix.length + quiet * 2;
+        const scale = Math.max(4, Math.floor(720 / modules));
+        canvas.width = canvas.height = modules * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#000000";
+        for (let y = 0; y < matrix.length; y++)
+          for (let x = 0; x < matrix.length; x++)
+            if (matrix[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+        canvas.hidden = false;
+        if (downloadEl) { downloadEl.href = canvas.toDataURL("image/png"); downloadEl.hidden = false; }
+      }
+      const qrError = (error) => isEn()
+        ? "Could not create the QR. It may be too long (about 213 bytes max)."
+        : error.message;
+
+      // ---------- Wi-Fi / vCard QR ----------
+      on("wifiQrBtn", "click", () => {
+        const status = $id("qrFormStatus");
+        try {
+          const ssid = $id("wifiSsid").value.trim();
+          if (!ssid) throw new Error(T("اول نام شبکه رو وارد کن.", "Enter the network name first."));
+          const security = $id("wifiSecurity").value;
+          if (security !== "nopass" && !$id("wifiPass").value)
+            throw new Error(T("رمز وای‌فای رو وارد کن یا نوع امنیت رو «بدون رمز» بذار.",
+                              "Enter the Wi-Fi password or choose \"No password\"."));
+          drawQr($id("wifiQrCanvas"), $id("wifiQrDownload"), wifiPayload({
+            ssid, password: $id("wifiPass").value, security, hidden: $id("wifiHidden").checked }));
+          status.textContent = "✅ " + T("QR وای‌فای ساخته شد؛ مهمون اسکنش کنه و وصل بشه.",
+                                         "Wi-Fi QR created; guests can scan it to connect.");
+        } catch (error) { status.textContent = "❌ " + qrError(error); }
+      });
+      on("vcardQrBtn", "click", () => {
+        const status = $id("qrFormStatus");
+        try {
+          const name = $id("vcardName").value.trim();
+          if (!name) throw new Error(T("اول نام رو وارد کن.", "Enter the name first."));
+          drawQr($id("vcardQrCanvas"), $id("vcardQrDownload"), vcardPayload({
+            name, phone: $id("vcardPhone").value.trim(),
+            email: $id("vcardEmail").value.trim(), org: $id("vcardOrg").value.trim() }));
+          status.textContent = "✅ " + T("QR کارت تماس ساخته شد.", "Contact QR created.");
+        } catch (error) { status.textContent = "❌ " + qrError(error); }
+      });
+
+      // ---------- QR scanner ----------
+      (function qrScanner() {
+        const camBtn = $id("scanCamBtn");
+        if (!camBtn) return;
+        const stopBtn = $id("scanStopBtn"), video = $id("scanVideo");
+        const status = $id("scanStatus"), resultText = $id("scanResultText");
+        const copyBtn = $id("scanCopyBtn"), openBtn = $id("scanOpenBtn");
+        let supported = typeof window !== "undefined" && "BarcodeDetector" in window;
+        let stream = null, timer = null, busy = false;
+        const unsupportedMsg = () => T(
+          "مرورگرت اسکن QR رو پشتیبانی نمی‌کنه؛ با کروم یا اج روی اندروید و دسکتاپ امتحان کن.",
+          "Your browser does not support QR scanning; try Chrome or Edge on Android or desktop.");
+        async function checkSupport() {
+          if (supported && typeof BarcodeDetector.getSupportedFormats === "function") {
+            try {
+              const formats = await BarcodeDetector.getSupportedFormats();
+              if (!Array.isArray(formats) || !formats.includes("qr_code")) supported = false;
+            } catch (e) { supported = false; }
+          }
+          if (!supported) status.textContent = "⚠️ " + unsupportedMsg();
+          return supported;
+        }
+        checkSupport();
+        function makeDetector() {
+          try { return new BarcodeDetector({ formats: ["qr_code"] }); }
+          catch (e) { return new BarcodeDetector(); }
+        }
+        function showResult(value) {
+          resultText.value = value;
+          copyBtn.hidden = false;
+          openBtn.hidden = !/^https?:\/\/\S+$/i.test(value.trim());
+          status.textContent = "✅ " + T("کد خوانده شد.", "Code scanned.");
+        }
+        function stopCamera() {
+          if (timer) { clearInterval(timer); timer = null; }
+          if (stream) { stream.getTracks().forEach((track) => track.stop()); stream = null; }
+          video.srcObject = null;
+          video.hidden = true;
+          stopBtn.hidden = true;
+          camBtn.hidden = false;
+        }
+        camBtn.addEventListener("click", async () => {
+          if (!(await checkSupport())) { status.textContent = "❌ " + unsupportedMsg(); return; }
+          try {
+            status.textContent = T("در حال روشن‌کردن دوربین…", "Starting the camera…");
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: "environment" }, audio: false });
+            video.srcObject = stream;
+            video.hidden = false;
+            camBtn.hidden = true;
+            stopBtn.hidden = false;
+            await video.play();
+            status.textContent = T("دوربین رو روبه‌روی کد بگیر…", "Point the camera at the code…");
+            const detector = makeDetector();
+            timer = setInterval(async () => {
+              if (busy || !stream) return;
+              busy = true;
+              try {
+                const codes = await detector.detect(video);
+                if (codes.length && codes[0].rawValue) { stopCamera(); showResult(codes[0].rawValue); }
+              } catch (e) {
+                if (e && e.name === "NotSupportedError") {
+                  supported = false; stopCamera();
+                  status.textContent = "❌ " + unsupportedMsg();
+                }
+              }
+              busy = false;
+            }, 300);
+          } catch (error) {
+            stopCamera();
+            status.textContent = "❌ " + T("دسترسی به دوربین نشد؛ اجازه دوربین رو بررسی کن.",
+                                           "Camera access failed; check the camera permission.");
+          }
+        });
+        stopBtn.addEventListener("click", () => {
+          stopCamera();
+          status.textContent = T("دوربین خاموش شد.", "Camera stopped.");
+        });
+        window.addEventListener("pagehide", stopCamera);
+        on("scanFile", "change", async () => {
+          const file = $id("scanFile").files[0];
+          if (!file) return;
+          if (!(await checkSupport())) { status.textContent = "❌ " + unsupportedMsg(); return; }
+          try {
+            status.textContent = T("در حال خواندن عکس…", "Reading the image…");
+            const bitmap = await loadBitmap(file);
+            const codes = await makeDetector().detect(bitmap);
+            if (bitmap.close) bitmap.close();
+            if (codes.length && codes[0].rawValue) showResult(codes[0].rawValue);
+            else status.textContent = "❌ " + T("کد کیوآری توی این عکس پیدا نشد.",
+                                                "No QR code found in this image.");
+          } catch (error) {
+            if (error && error.name === "NotSupportedError") {
+              supported = false;
+              status.textContent = "❌ " + unsupportedMsg();
+            } else {
+              status.textContent = "❌ " + T("خواندن کد از عکس نشد.", "Could not read a code from the image.");
+            }
+          }
+        });
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(resultText.value);
+            status.textContent = "✅ " + T("کپی شد.", "Copied.");
+          } catch (e) {
+            resultText.select();
+            document.execCommand("copy");
+            status.textContent = "✅ " + T("کپی شد.", "Copied.");
+          }
+        });
+        openBtn.addEventListener("click", () => {
+          const url = resultText.value.trim();
+          if (/^https?:\/\/\S+$/i.test(url)) window.open(url, "_blank", "noopener");
+        });
+      })();
+
+      // ---------- metadata cleaner ----------
+      (function metadataCleaner() {
+        const fileInput = $id("metaFile");
+        if (!fileInput) return;
+        const info = $id("metaInfo"), status = $id("metaStatus");
+        on("metaQuality", "input", () => { $id("metaQualityVal").textContent = $id("metaQuality").value; });
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files[0];
+          if (!file) { info.textContent = ""; return; }
+          try {
+            const bitmap = await loadBitmap(file);
+            const { w, h } = bmpSize(bitmap);
+            if (bitmap.close) bitmap.close();
+            info.textContent = file.name + " — " + w + " × " + h + " px — " + fmtSize(file.size);
+          } catch (e) { info.textContent = file.name + " — " + fmtSize(file.size); }
+        });
+        on("metaCleanBtn", "click", async () => {
+          const file = fileInput.files[0];
+          if (!file) { status.textContent = "❌ " + T("اول یه عکس انتخاب کن.", "Choose a photo first."); return; }
+          const known = ["image/jpeg", "image/png", "image/webp"];
+          if (!known.includes(file.type)) {
+            status.textContent = "❌ " + T("فقط عکس JPG، PNG یا WebP پشتیبانی می‌شه.",
+                                           "Only JPG, PNG or WebP photos are supported.");
+            return;
+          }
+          try {
+            status.textContent = T("در حال پاک‌کردن متادیتا…", "Cleaning metadata…");
+            const bitmap = await loadBitmap(file);
+            const { w, h } = bmpSize(bitmap);
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            const choice = $id("metaFormat").value;
+            const outType = choice === "same" ? file.type : choice;
+            if (outType === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+            ctx.drawImage(bitmap, 0, 0);
+            if (bitmap.close) bitmap.close();
+            const quality = (+$id("metaQuality").value || 92) / 100;
+            const blob = await canvasToBlob(canvas, outType, quality);
+            const ext = outType === "image/jpeg" ? "jpg" : outType === "image/png" ? "png" : "webp";
+            download(blob, "cleaned-" + baseName(file.name) + "." + ext);
+            info.textContent = file.name + " — " + w + " × " + h + " px — " +
+              fmtSize(file.size) + " ← " + fmtSize(blob.size);
+            status.textContent = "✅ " + T("متادیتا پاک شد و فایل تمیز دانلود شد.",
+                                           "Metadata removed; the clean file was downloaded.");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+      })();
+
+      // ---------- hide text in photo ----------
+      (function stegoTool() {
+        const fileInput = $id("stegFile");
+        if (!fileInput) return;
+        const capacityEl = $id("stegCapacity"), status = $id("stegStatus"), textEl = $id("stegText");
+        async function readPixels(whiteBackground) {
+          const file = fileInput.files[0];
+          if (!file) throw new Error(T("اول یه عکس انتخاب کن.", "Choose a photo first."));
+          const bitmap = await loadBitmap(file);
+          const { w, h } = bmpSize(bitmap);
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          if (whiteBackground) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(bitmap, 0, 0);
+          if (bitmap.close) bitmap.close();
+          return { file, canvas, ctx, w, h };
+        }
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files[0];
+          if (!file) { capacityEl.textContent = ""; return; }
+          try {
+            const bitmap = await loadBitmap(file);
+            const { w, h } = bmpSize(bitmap);
+            if (bitmap.close) bitmap.close();
+            const cap = Math.max(0, stegCapacity(w, h));
+            capacityEl.textContent = w + " × " + h + " px — " +
+              T("ظرفیت متن مخفی: حدود " + cap.toLocaleString("en-US") + " بایت",
+                "Hidden-text capacity: about " + cap.toLocaleString("en-US") + " bytes");
+          } catch (e) { capacityEl.textContent = ""; }
+        });
+        on("stegHideBtn", "click", async () => {
+          try {
+            const text = textEl.value;
+            if (!text) throw new Error(T("اول متن مخفی رو بنویس.", "Write the hidden text first."));
+            const { file, canvas, ctx, w, h } = await readPixels(true);
+            const imageData = ctx.getImageData(0, 0, w, h);
+            stegEncode(imageData.data, w, h, new TextEncoder().encode(text));
+            ctx.putImageData(imageData, 0, 0);
+            const blob = await canvasToBlob(canvas, "image/png");
+            download(blob, "hidden-" + baseName(file.name) + ".png");
+            status.textContent = "✅ " + T("متن مخفی شد؛ فایل PNG رو دست‌نخورده نگه دار.",
+                                           "Text hidden; keep the PNG untouched.");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+        on("stegExtractBtn", "click", async () => {
+          try {
+            const { ctx, w, h } = await readPixels(false);
+            const imageData = ctx.getImageData(0, 0, w, h);
+            textEl.value = stegDecode(imageData.data, w, h);
+            status.textContent = "✅ " + T("متن مخفی بیرون کشیده شد.", "Hidden text extracted.");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+      })();
+
+      // ---------- PDF extension UI ----------
+      (function pdfExtension() {
+        const status = $id("pdfStatus");
+        if (!status) return;
+        async function firstPdf() {
+          const input = $id("pdfFiles");
+          const file = input && input.files[0];
+          if (!file) throw new Error(T("اول یه PDF انتخاب کن.", "Choose a PDF first."));
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+          return { file, bytes, pages: doc.getPageCount() };
+        }
+        on("pdfRotateBtn", "click", async () => {
+          try {
+            const { file, bytes, pages } = await firstPdf();
+            const indices = parsePageList($id("pdfPageList").value, pages);
+            const deg = parseInt($id("pdfRotateDeg").value, 10) || 90;
+            const out = await rotatePdfBytes(bytes, indices, deg);
+            download(new Blob([out], { type: "application/pdf" }), "rotated-" + file.name);
+            status.textContent = "✅ " + (indices ? indices.length : pages) +
+              T(" صفحه چرخید.", " page(s) rotated.");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+        on("pdfDeleteBtn", "click", async () => {
+          try {
+            const { file, bytes, pages } = await firstPdf();
+            const indices = parsePageList($id("pdfPageList").value, pages);
+            if (!indices) throw new Error(T("صفحه‌هایی که می‌خوای حذف کنی رو بنویس؛ مثل 2,4-5.",
+                                             "Write the pages to delete, like 2,4-5."));
+            const out = await deletePdfBytes(bytes, indices);
+            download(new Blob([out], { type: "application/pdf" }), "trimmed-" + file.name);
+            status.textContent = "✅ " + indices.length + T(" صفحه حذف شد.", " page(s) deleted.");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+        on("pdfImagesBtn", "click", async () => {
+          try {
+            const input = $id("pdfImgFiles");
+            const files = input ? [...input.files] : [];
+            if (!files.length) throw new Error(T("اول عکس‌ها رو انتخاب کن.", "Choose the images first."));
+            status.textContent = T("در حال ساخت PDF…", "Building the PDF…");
+            const items = [];
+            for (const file of files) {
+              if (file.type === "image/jpeg" || file.type === "image/png") {
+                items.push({ bytes: new Uint8Array(await file.arrayBuffer()), type: file.type });
+              } else {
+                const bitmap = await loadBitmap(file);
+                const { w, h } = bmpSize(bitmap);
+                const canvas = document.createElement("canvas");
+                canvas.width = w; canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(bitmap, 0, 0);
+                if (bitmap.close) bitmap.close();
+                const blob = await canvasToBlob(canvas, "image/png");
+                items.push({ bytes: new Uint8Array(await blob.arrayBuffer()), type: "image/png" });
+              }
+            }
+            const out = await imagesToPdfBytes(items);
+            download(new Blob([out], { type: "application/pdf" }), "images.pdf");
+            status.textContent = "✅ " + items.length +
+              T(" عکس به PDF تبدیل شد: images.pdf", " image(s) turned into images.pdf");
+          } catch (error) { status.textContent = "❌ " + error.message; }
+        });
+      })();
+    })();
+  </script>
   <script>
     (function () {
       var btn = document.getElementById("fmInstallBtn");
@@ -4957,6 +5735,10 @@ function miadDecrypt(code, key) {
       new MutationObserver(renderText).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       function showBtn() { if (!installed && /^https?:$/.test(location.protocol)) { renderText(); btn.style.display = "inline-flex"; } }
+      try {
+        new MutationObserver(function () { renderText(); })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      } catch (e) {}
       showBtn();
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();

@@ -1,14 +1,15 @@
-# 🔐 FM Panel Offline v5.5 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v5.6 — Miadfm Offline Tools
 
-**36 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**37 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 5.5 — Bilingual English / Persian**
+**Version 5.6 — Bilingual English / Persian**
 
 ## Sections
-- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator, FM Obfuscator (text/config ↔ readable Persian words & emoji, optional key)
+- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator, FM Obfuscator (text/config ↔ readable Persian words & emoji, optional key), UUID generator (single & bulk, upper/lowercase, with or without dashes)
 - **🧮 Calculator** — unit, file-size, number-base, Unix-time and hours/minutes/seconds converters, percentages, date difference & age, Jalali ↔️ Gregorian dates, BMI calculator with healthy weight range
-- **📝 Text** — text toolbox, text comparison, emoji picker with Persian/English search, list sorter (sort, reverse, shuffle, dedupe), text reverser, notes & checklist with local autosave, PDF tools (merge, split, rotate & delete pages, images to PDF), full backup & restore
-- **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, image ↔️ Base64, QR code generator (incl. Wi-Fi & contact-card QR), QR scanner with camera or image, photo metadata cleaner, hide text inside an image, video-to-audio converter (fully in-browser, WAV output)
+- **📝 Text** — text toolbox, text comparison, emoji picker with Persian/English search, list sorter (sort, reverse, shuffle, dedupe), text reverser, notes & checklist with local autosave, full backup & restore
+- **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, image ↔️ Base64, QR code generator (incl. Wi-Fi & contact-card QR), QR scanner with camera or image, photo metadata cleaner, hide text inside an image
+- **🎬 Media** — PDF tools (merge, split, rotate & delete pages, images to PDF), video-to-audio converter (fully in-browser, no uploads, WAV & MP3 output with bitrate choice)
 
 ## Highlights
 - 📦 **Single file** — even the font is embedded; zero network requests
@@ -28,17 +29,18 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v5.5 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v5.6 — ابزارهای آفلاین Miadfm
 
-**36 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**37 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 5.5 — دوزبانه انگلیسی / فارسی**
+**نسخه 5.6 — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
-- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS)، تولیدکننده رمز عبور و مخدوش‌گر FM (متن/کانفیگ ↔ کلمات فارسی خوانا و ایموجی، با کلید اختیاری)
+- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS)، تولیدکننده رمز عبور، مخدوش‌گر FM (متن/کانفیگ ↔ کلمات فارسی خوانا و ایموجی، با کلید اختیاری) و مولد UUID (تکی و چندتایی، حروف بزرگ و کوچک، با و بدون خط تیره)
 - **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد، زمان یونیکس و ساعت/دقیقه/ثانیه، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی و محاسبه BMI با محدوده وزن سالم
-- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، ایموجی‌پیکر با جستجوی فارسی و انگلیسی، مرتب‌کننده لیست (مرتب، برعکس، به‌هم‌ریختن و حذف تکراری)، برعکس‌کننده متن، یادداشت و چک‌لیست با ذخیره خودکار محلی، ابزار PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، تبدیل عکس به PDF)، پشتیبان‌گیری و بازیابی کامل
-- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR (از جمله وای‌فای و کارت تماس)، اسکن QR با دوربین یا عکس، پاک‌کن متادیتای عکس، مخفی‌کردن متن داخل عکس و مبدل ویدیو به صدا (کامل داخل مرورگر، خروجی WAV)
+- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، ایموجی‌پیکر با جستجوی فارسی و انگلیسی، مرتب‌کننده لیست (مرتب، برعکس، به‌هم‌ریختن و حذف تکراری)، برعکس‌کننده متن، یادداشت و چک‌لیست با ذخیره خودکار محلی و پشتیبان‌گیری و بازیابی کامل
+- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR (از جمله وای‌فای و کارت تماس)، اسکن QR با دوربین یا عکس، پاک‌کن متادیتای عکس و مخفی‌کردن متن داخل عکس
+- **🎬 مدیا** — ابزار PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، تبدیل عکس به PDF) و مبدل ویدیو به صدا (کامل داخل مرورگر، بدون آپلود، خروجی WAV و MP3 با انتخاب بیت‌ریت)
 
 ## ویژگی‌ها
 - 📦 **یک فایل تکی** — فونت هم داخل خود فایله؛ هیچ درخواست اینترنتی انجام نمی‌شه

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v5.3 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v5.4 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v5.3 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v5.4 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -939,6 +939,32 @@
               <div id="miadStatus" class="status" aria-live="polite"></div>
             </section>
 
+
+            <section class="card full">
+              <h2>🕊️ مخدوش‌گر — متن به کلمات فارسی</h2>
+              <p class="hint" style="margin-top:0">متن، لینک یا کانفیگ رو به کلمات فارسی خوانا و ایموجی تبدیل می‌کنه تا توی چت و پیامک شبیه یه متن عادی دیده بشه و بعد با همین ابزار برگرده. کلید اختیاریه؛ با کلید، رمزنگاری واقعی AES-GCM هم بهش اضافه می‌شه.</p>
+              <label for="encodifyInput">متن یا متن مخدوش‌شده</label>
+              <textarea id="encodifyInput" class="auto-dir" dir="auto" placeholder="برای مخدوش‌کردن: متن اصلی رو اینجا بذار. برای برگردوندن: متن مخدوش‌شده رو همینجا بچسبون…"></textarea>
+              <label for="encodifyKey">کلید (اختیاری)</label>
+              <div class="add-row">
+                <input id="encodifyKey" type="password" dir="auto" placeholder="اگه کلید داره، اینجا واردش کن…" autocomplete="off" />
+                <button type="button" class="secondary" id="encodifyKeyToggle">👁 نمایش</button>
+              </div>
+              <div class="actions">
+                <button type="button" id="encodifyEncBtn">🔒 مخدوش کن</button>
+                <button type="button" class="secondary" id="encodifyDecBtn">🔓 برگردون</button>
+                <button type="button" class="secondary" id="encodifySwapBtn">🔁 جابجایی</button>
+                <button type="button" class="secondary" id="encodifyClearBtn">پاک‌کردن</button>
+              </div>
+              <label for="encodifyOutput">خروجی</label>
+              <textarea id="encodifyOutput" class="auto-dir" dir="auto" readonly placeholder="نتیجه اینجا نمایش داده می‌شه…"></textarea>
+              <div class="actions">
+                <button type="button" class="success" id="encodifyCopyBtn">کپی خروجی</button>
+              </div>
+              <div class="hint">بدون کلید فقط مخدوش‌سازیه، نه رمزنگاری امن؛ برای داده حساس حتماً کلید بذار و کلید رو از یه راه جدا برسون.</div>
+              <div id="encodifyStatus" class="status" aria-live="polite"></div>
+            </section>
+
             <section class="card full">
               <h2>🛡️ رمزنگاری واقعی متن و فایل</h2>
               <p class="hint" style="margin-top:0">قفل واقعی با رمز عبور خودت و روش استاندارد AES-GCM؛ متن یا فایل فقط با همون رمز باز می‌شه و رمز اشتباه هیچ خروجی‌ای نمی‌ده. همه‌چیز روی دستگاه خودت انجام می‌شه.</p>
@@ -1236,6 +1262,29 @@
                 <div id="dateOut" class="result-box" hidden></div>
                 <div id="dateStatus" class="status" aria-live="polite"></div>
               </section>
+            <section class="card full">
+              <h2>⚖️ محاسبه BMI — شاخص توده بدنی</h2>
+              <p class="hint" style="margin-top:0">شاخص توده بدنی رو از قد و وزن حساب می‌کنه و وضعیت وزنی رو نشون می‌ده؛ برای بچه‌ها و سالمندان پیام جدا داره.</p>
+              <div class="compare-grid">
+                <div>
+                  <label for="bmiHeight">قد (سانتی‌متر)</label>
+                  <input id="bmiHeight" type="text" inputmode="decimal" placeholder="مثلاً 175" autocomplete="off" />
+                </div>
+                <div>
+                  <label for="bmiWeight">وزن (کیلوگرم)</label>
+                  <input id="bmiWeight" type="text" inputmode="decimal" placeholder="مثلاً 70" autocomplete="off" />
+                </div>
+              </div>
+              <label for="bmiAge">سن (سال)</label>
+              <input id="bmiAge" type="text" inputmode="numeric" placeholder="مثلاً 25" autocomplete="off" />
+              <div class="actions">
+                <button type="button" id="bmiBtn">محاسبه BMI</button>
+                <button type="button" class="secondary" id="bmiClearBtn">پاک‌کردن</button>
+              </div>
+              <div id="bmiResult" class="compare-result" hidden></div>
+              <div class="hint">دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.</div>
+              <div id="bmiStatus" class="status" aria-live="polite"></div>
+            </section>
           </div>
         </section>
 
@@ -2954,7 +3003,9 @@ function makeQrMatrix(text, forcedMask){
         ["رمزنگاری واقعی", "قفل فایل متن رمز عبور aes encryption lock file password"],
         ["ابزار رنگ", "رنگ پالت کنتراست color palette contrast hex rgb hsl"],
         ["پشتیبان‌گیری", "پشتیبان بازیابی خروجی backup restore export import"],
-        ["کانفیگ اسپوف", "اسپوف کانفیگ تلگرام vless trojan vmess spoof config"]
+        ["کانفیگ اسپوف", "اسپوف کانفیگ تلگرام vless trojan vmess spoof config"],
+        ["مخدوش‌گر", "مخدوش مخدوشگر کلمات فارسی ایموجی کانفیگ پیامک شنود encodify obfuscate persian words emoji config sms"],
+        ["BMI", "bmi شاخص توده بدنی قد وزن سن چاقی لاغری سلامت body mass index height weight age health"]
       ];
       const normalize = (value) => String(value)
         .replace(/ي/g, "ی").replace(/ك/g, "ک")
@@ -4297,7 +4348,21 @@ function miadDecrypt(code, key) {
     // --- دو زبانه: فارسی / English ---
     (function bilingual() {
       const DICT = {
-        "FM Panel Offline v5.3 — پنل آفلاین Miadfm": "FM Panel Offline v5.3 — Miadfm Offline Panel",
+        "🕊️ مخدوش‌گر — متن به کلمات فارسی": "🕊️ FM Obfuscator — Text to Persian Words",
+        "متن، لینک یا کانفیگ رو به کلمات فارسی خوانا و ایموجی تبدیل می‌کنه تا توی چت و پیامک شبیه یه متن عادی دیده بشه و بعد با همین ابزار برگرده. کلید اختیاریه؛ با کلید، رمزنگاری واقعی AES-GCM هم بهش اضافه می‌شه.": "Turns text, links or configs into readable Persian words and emojis, so they look like an ordinary message in chat or SMS, and converts them back with this same tool. The key is optional; with a key, real AES-GCM encryption is added too.",
+        "متن یا متن مخدوش‌شده": "Text or obfuscated text",
+        "برای مخدوش‌کردن: متن اصلی رو اینجا بذار. برای برگردوندن: متن مخدوش‌شده رو همینجا بچسبون…": "To obfuscate: put the original text here. To restore: paste the obfuscated text here…",
+        "کلید (اختیاری)": "Key (optional)",
+        "اگه کلید داره، اینجا واردش کن…": "If it has a key, enter it here…",
+        "🔒 مخدوش کن": "🔒 Obfuscate", "🔓 برگردون": "🔓 Restore", "🔁 جابجایی": "🔁 Swap",
+        "بدون کلید فقط مخدوش‌سازیه، نه رمزنگاری امن؛ برای داده حساس حتماً کلید بذار و کلید رو از یه راه جدا برسون.": "Without a key this is only obfuscation, not secure encryption; for sensitive data always set a key and share it through a separate channel.",
+        "⚖️ محاسبه BMI — شاخص توده بدنی": "⚖️ BMI Calculator — Body Mass Index",
+        "شاخص توده بدنی رو از قد و وزن حساب می‌کنه و وضعیت وزنی رو نشون می‌ده؛ برای بچه‌ها و سالمندان پیام جدا داره.": "Calculates body mass index from height and weight and shows your weight status, with separate messages for children and older adults.",
+        "قد (سانتی‌متر)": "Height (cm)", "وزن (کیلوگرم)": "Weight (kg)", "سن (سال)": "Age (years)",
+        "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
+        "محاسبه BMI": "Calculate BMI",
+        "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
+        "FM Panel Offline v5.4 — پنل آفلاین Miadfm": "FM Panel Offline v5.4 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -4409,7 +4474,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v5.3 — Miadfm": "FM Panel Offline v5.3 — Miadfm",
+        "FM Panel Offline v5.4 — Miadfm": "FM Panel Offline v5.4 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -4824,7 +4889,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v5.3 — Miadfm Offline Panel" : "FM Panel Offline v5.3 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v5.4 — Miadfm Offline Panel" : "FM Panel Offline v5.4 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -5182,8 +5247,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.3</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>30</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.4</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>32</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -5851,7 +5916,525 @@ function miadDecrypt(code, key) {
         });
       }
     })();
-  </script>
+  
+    // --- نسخه 5.4: مخدوش‌گر FM و محاسبه BMI ---
+    (function encodifyTool() {
+      const $id = (id) => document.getElementById(id);
+      const input = $id("encodifyInput"), keyEl = $id("encodifyKey"),
+            output = $id("encodifyOutput"), statusEl = $id("encodifyStatus");
+      if (!input) return;
+      const isEn = () => document.documentElement.lang === "en";
+      const status = (msg, type = "") => { statusEl.textContent = msg; statusEl.className = "status" + (type ? " " + type : ""); };
+      const WORDS_64 = [
+  "آب",
+  "آسمان",
+  "آتش",
+  "ابر",
+  "امید",
+  "انسان",
+  "ایران",
+  "باد",
+  "باران",
+  "باغ",
+  "برف",
+  "بهار",
+  "پرواز",
+  "پنجره",
+  "پیام",
+  "تلاش",
+  "توسعه",
+  "جاده",
+  "جهان",
+  "حقیقت",
+  "خورشید",
+  "دریا",
+  "درخت",
+  "دل",
+  "دوست",
+  "راه",
+  "رود",
+  "رویا",
+  "روز",
+  "زمان",
+  "زمین",
+  "زیبا",
+  "سفر",
+  "سلام",
+  "سنگ",
+  "سکوت",
+  "شادی",
+  "شب",
+  "صبح",
+  "صدا",
+  "طبیعت",
+  "طلوع",
+  "عشق",
+  "علم",
+  "فردا",
+  "فرصت",
+  "فصل",
+  "فکر",
+  "قلم",
+  "قلب",
+  "کار",
+  "کتاب",
+  "کوه",
+  "کودک",
+  "گل",
+  "لبخند",
+  "لحظه",
+  "مردم",
+  "مهر",
+  "مهتاب",
+  "موج",
+  "نور",
+  "نگاه",
+  "هدف",
+  "هوا",
+  "یاد",
+];
+      const WORDS_POOL = [
+  "زندگی",
+  "آرامش",
+  "محبت",
+  "مهربانی",
+  "دوستی",
+  "امروز",
+  "اکنون",
+  "آینده",
+  "باور",
+  "شوق",
+  "انگیزه",
+  "توان",
+  "حرکت",
+  "رشد",
+  "پیشرفت",
+  "اندیشه",
+  "خرد",
+  "دانش",
+  "آگاهی",
+  "پیروزی",
+  "تجربه",
+  "تمرین",
+  "توجه",
+  "امتحان",
+  "پایداری",
+  "یاری",
+  "همراه",
+  "همسفر",
+  "رهایی",
+  "آغاز",
+  "پایان",
+  "خاطره",
+  "داستان",
+  "تصویر",
+  "نقش",
+  "راز",
+  "حس",
+  "احساس",
+  "دیدار",
+  "گفتگو",
+  "پرسش",
+  "پاسخ",
+  "آواز",
+  "ترانه",
+  "نغمه",
+  "رنگ",
+  "عطر",
+  "خانه",
+  "خانواده",
+  "دوام",
+  "مسیر",
+  "قدم",
+  "گام",
+  "ساحل",
+  "افق",
+  "سپیده",
+  "پرتو",
+  "روشنایی",
+  "گرما",
+  "نسیم",
+  "سایه",
+  "پناه",
+  "سپاس",
+  "لب",
+  "چشم",
+  "دست",
+  "خنده",
+  "لبخند",
+  "یادگار",
+  "بیداری",
+  "بخشش",
+  "امانت",
+  "شکوفه",
+  "آبی",
+  "زرین",
+  "سپید",
+  "سبز",
+  "سرخ",
+  "نقره",
+  "بلور",
+  "چشمه",
+  "جوی",
+  "آبشار",
+  "دشت",
+  "کشتزار",
+  "پرنده",
+  "آهو",
+  "ماه",
+  "ستاره",
+  "خورشید",
+  "صبحگاه",
+  "شامگاه",
+  "بارقه",
+  "آذرخش",
+  "رعد",
+  "برق",
+];
+      const EMOJI_POOL = [
+  "😀",
+  "😃",
+  "😄",
+  "😁",
+  "😆",
+  "😅",
+  "😂",
+  "🤣",
+  "🙂",
+  "😉",
+  "😊",
+  "😇",
+  "😍",
+  "😘",
+  "😗",
+  "😙",
+  "😚",
+  "😋",
+  "😛",
+  "😜",
+  "😝",
+  "😎",
+  "🤓",
+  "🧐",
+  "🤗",
+  "🤔",
+  "😐",
+  "😑",
+  "🙄",
+  "😬",
+  "😌",
+  "😔",
+  "😪",
+  "😴",
+  "🥳",
+  "💛",
+  "💚",
+  "💙",
+  "💜",
+  "🧡",
+  "🤍",
+  "🖤",
+  "💘",
+  "💝",
+  "💖",
+  "💗",
+  "💓",
+  "💞",
+  "💕",
+  "💟",
+  "❣",
+  "💯",
+  "✨",
+  "🌟",
+  "⭐",
+  "⚡",
+  "🔥",
+  "💧",
+  "🌈",
+  "🌙",
+  "🌍",
+  "🌎",
+  "🌏",
+  "🌸",
+  "🌼",
+  "🌻",
+  "🌺",
+  "🌷",
+  "🌹",
+  "🥀",
+  "🌿",
+  "🍀",
+  "🌱",
+  "🌳",
+  "🌲",
+  "🌴",
+  "🌵",
+  "🍁",
+  "🍂",
+  "🍃",
+  "🌊",
+  "⛰",
+  "🏔",
+  "🏕",
+  "🎈",
+  "🎉",
+  "🎊",
+  "🎁",
+  "🏆",
+  "🎯",
+  "🎵",
+  "🎶",
+  "📌",
+  "📍",
+  "🧭",
+  "⏰",
+  "📅",
+  "📝",
+  "📚",
+  "📖",
+  "✏",
+  "🧠",
+  "🔑",
+  "🔒",
+  "🔓",
+  "🛡",
+  "⚙",
+  "🔧",
+  "🔨",
+  "🧰",
+  "🔬",
+  "💡",
+  "🔦",
+  "📷",
+  "🎥",
+  "📱",
+  "💻",
+  "🖥",
+  "🛰",
+  "🚀",
+  "✈",
+  "🚗",
+  "🚲",
+  "🚶",
+  "🏃",
+  "🧘",
+  "🤝",
+  "👏",
+  "🙌",
+  "🙏",
+  "🌞",
+  "☀",
+  "☁",
+  "🌧",
+  "❄",
+  "🌨",
+  "⛅",
+  "⛈",
+  "🌦",
+  "🌤",
+];
+      const isSafeWord = (w) => /^[\u0600-\u06FF]+$/.test(w);
+      const isSafeEmoji = (e) => !e.includes("\u200D") && !e.includes("\uFE0F") && !/\s/.test(e);
+      function pickUnique(list, n, predicate) {
+        const out = [], seen = new Set();
+        for (const x of list) {
+          if (predicate && !predicate(x)) continue;
+          if (seen.has(x)) continue;
+          seen.add(x); out.push(x);
+          if (out.length === n) break;
+        }
+        return out;
+      }
+      const WORDS = pickUnique([...WORDS_64, ...WORDS_POOL], 128, isSafeWord);
+      const EMOJIS = pickUnique(EMOJI_POOL, 128, isSafeEmoji);
+      const TOKENS = [...WORDS, ...EMOJIS];
+      const TOKEN_TO_INDEX = new Map(TOKENS.map((t, i) => [t, i]));
+      const te = new TextEncoder(), td = new TextDecoder();
+      function bytesToTokens(bytes) {
+        const len = bytes.length >>> 0;
+        const data = new Uint8Array(4 + len);
+        data[0] = (len >>> 24) & 255; data[1] = (len >>> 16) & 255;
+        data[2] = (len >>> 8) & 255; data[3] = len & 255;
+        data.set(bytes, 4);
+        const out = [];
+        for (const b of data) out.push(TOKENS[b]);
+        return out.join(" ");
+      }
+      function tokensToBytes(text) {
+        const tokens = text.trim().split(/\s+/).filter(Boolean);
+        if (!tokens.length) throw new Error(isEn() ? "Input is empty." : "ورودی خالیه.");
+        const out = new Uint8Array(tokens.length);
+        for (let i = 0; i < tokens.length; i++) {
+          const idx = TOKEN_TO_INDEX.get(tokens[i]);
+          if (idx === undefined) throw new Error((isEn() ? "Invalid token: " : "توکن نامعتبر: ") + tokens[i]);
+          out[i] = idx;
+        }
+        if (out.length < 4) throw new Error(isEn() ? "Not enough data." : "داده کافی نیست.");
+        const len = ((out[0] << 24) | (out[1] << 16) | (out[2] << 8) | out[3]) >>> 0;
+        const payload = out.slice(4);
+        if (payload.length < len) throw new Error(isEn() ? "Data is incomplete or tampered with." : "داده ناقصه یا دستکاری شده.");
+        return payload.slice(0, len);
+      }
+      async function gzipCompress(u8) {
+        if (!("CompressionStream" in window)) return u8;
+        const stream = new Blob([u8]).stream().pipeThrough(new CompressionStream("gzip"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+      async function gzipDecompress(u8) {
+        if (!("DecompressionStream" in window)) return u8;
+        const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+      async function deriveKey(pass, salt) {
+        const baseKey = await crypto.subtle.importKey("raw", te.encode(pass), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          {name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256"},
+          baseKey, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+      }
+      async function packText(text, pass) {
+        const raw = te.encode(text);
+        const gz = await gzipCompress(raw);
+        const useGzip = gz.length < raw.length;
+        const payload = useGzip ? gz : raw;
+        const flags = (pass ? 1 : 0) | (useGzip ? 2 : 0);
+        if (!pass) {
+          const out = new Uint8Array(2 + payload.length);
+          out[0] = 1; out[1] = flags; out.set(payload, 2);
+          return out;
+        }
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveKey(pass, salt);
+        const cipher = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, key, payload));
+        const out = new Uint8Array(2 + 16 + 12 + cipher.length);
+        out[0] = 1; out[1] = flags; out.set(salt, 2); out.set(iv, 18); out.set(cipher, 30);
+        return out;
+      }
+      async function unpackToText(bytes, pass) {
+        if (bytes.length < 2) throw new Error(isEn() ? "Corrupted data." : "داده خرابه.");
+        if (bytes[0] !== 1) throw new Error(isEn() ? "Unsupported version." : "این نسخه پشتیبانی نمی‌شه.");
+        const encrypted = (bytes[1] & 1) === 1, compressed = (bytes[1] & 2) === 2;
+        let payload;
+        if (!encrypted) {
+          payload = bytes.slice(2);
+        } else {
+          if (!pass) throw new Error(isEn() ? "A key is required." : "کلید لازمه.");
+          if (bytes.length < 31) throw new Error(isEn() ? "Incomplete data." : "داده ناقصه.");
+          const key = await deriveKey(pass, bytes.slice(2, 18));
+          try {
+            payload = new Uint8Array(await crypto.subtle.decrypt(
+              {name: "AES-GCM", iv: bytes.slice(18, 30)}, key, bytes.slice(30)));
+          } catch {
+            throw new Error(isEn() ? "Wrong key, or the data was tampered with." : "کلید اشتباهه یا داده دستکاری شده.");
+          }
+        }
+        const raw = compressed ? await gzipDecompress(payload) : payload;
+        return td.decode(raw);
+      }
+      $id("encodifyEncBtn").addEventListener("click", async () => {
+        if (!input.value.trim()) { output.value = ""; status(isEn() ? "Input is empty." : "ورودی خالیه.", "error"); return; }
+        try {
+          output.value = bytesToTokens(await packText(input.value, keyEl.value.trim()));
+          status(isEn() ? "Done ✅" : "انجام شد ✅", "success");
+        } catch (e) { status("❌ " + e.message, "error"); }
+      });
+      $id("encodifyDecBtn").addEventListener("click", async () => {
+        if (!input.value.trim()) { output.value = ""; status(isEn() ? "Input is empty." : "ورودی خالیه.", "error"); return; }
+        try {
+          output.value = await unpackToText(tokensToBytes(input.value), keyEl.value.trim());
+          status(isEn() ? "Done ✅" : "انجام شد ✅", "success");
+        } catch (e) { status("❌ " + e.message, "error"); }
+      });
+      $id("encodifySwapBtn").addEventListener("click", () => {
+        [input.value, output.value] = [output.value, input.value];
+        status(isEn() ? "Swapped 🔁" : "جابجا شد 🔁", "success");
+      });
+      $id("encodifyCopyBtn").addEventListener("click", async () => {
+        if (!output.value.trim()) { status(isEn() ? "Nothing to copy." : "چیزی برای کپی نیست.", "error"); return; }
+        try { await navigator.clipboard.writeText(output.value); status(isEn() ? "Copied ✅" : "کپی شد ✅", "success"); }
+        catch { output.select(); status(isEn() ? "Output selected; copy it manually." : "خروجی انتخاب شد؛ دستی کپی‌اش کن.", "error"); }
+      });
+      $id("encodifyClearBtn").addEventListener("click", () => {
+        input.value = ""; output.value = ""; keyEl.value = ""; status("");
+      });
+      $id("encodifyKeyToggle").addEventListener("click", (e) => {
+        const show = keyEl.type === "password";
+        keyEl.type = show ? "text" : "password";
+        e.currentTarget.textContent = show ? "🙈 پنهان" : "👁 نمایش";
+      });
+    })();
+
+    (function bmiTool() {
+      const $id = (id) => document.getElementById(id);
+      const heightEl = $id("bmiHeight"), weightEl = $id("bmiWeight"), ageEl = $id("bmiAge"),
+            resultEl = $id("bmiResult"), statusEl = $id("bmiStatus");
+      if (!heightEl) return;
+      const isEn = () => document.documentElement.lang === "en";
+      const status = (msg, type = "") => { statusEl.textContent = msg; statusEl.className = "status" + (type ? " " + type : ""); };
+      const parseNum = (v) => {
+        const t = String(v).trim()
+          .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[٫,]/g, ".").replace(/\s+/g, "");
+        return t === "" ? NaN : Number(t);
+      };
+      $id("bmiBtn").addEventListener("click", () => {
+        const en = isEn();
+        const heightCm = parseNum(heightEl.value), weight = parseNum(weightEl.value), age = parseNum(ageEl.value);
+        resultEl.hidden = true; resultEl.innerHTML = "";
+        if (!isFinite(heightCm) || !isFinite(weight) || !isFinite(age)) {
+          status(en ? "Fill in height, weight and age with numbers." : "قد و وزن و سن رو با عدد کامل وارد کن.", "error"); return;
+        }
+        if (heightCm < 50 || heightCm > 250 || weight < 10 || weight > 300 || age < 1 || age > 120) {
+          status(en ? "Enter valid values: height 50–250 cm, weight 10–300 kg, age 1–120." : "مقادیر معتبر وارد کن: قد 50 تا 250 سانتی‌متر، وزن 10 تا 300 کیلوگرم، سن 1 تا 120.", "error"); return;
+        }
+        const heightM = heightCm / 100;
+        const bmi = weight / (heightM * heightM);
+        const bmiText = bmi.toFixed(2);
+        let statusText, message;
+        if (age < 18) {
+          statusText = en ? "Child" : "کودک";
+          message = en ? "Hey little champion! Your BMI is " + bmiText + ". A kind doctor can tell you how your body is doing!"
+                       : "هی قهرمان کوچولو! BMI تو " + bmiText + " هست. یه دکتر مهربون می‌تونه بگه بدنت چطوره!";
+        } else if (age > 65) {
+          statusText = en ? "Older adult" : "بزرگسال مسن";
+          message = en ? "Your BMI is " + bmiText + ". Check in with a doctor to stay in great shape!"
+                       : "استاد بزرگ! BMI تو " + bmiText + " هست. با یه پزشک مشورت کن تا همیشه سرحال باشی!";
+        } else if (bmi < 18.5) {
+          statusText = en ? "Underweight" : "کمبود وزن";
+          message = en ? "Oops! The wind might carry you away! Your BMI is " + bmiText + ". Eat some tasty food!"
+                       : "اوپس! انگار باد می‌تونه تو رو ببره! BMI تو " + bmiText + " هست. یه کم غذای خوشمزه بخور!";
+        } else if (bmi < 25) {
+          statusText = en ? "Normal weight" : "وزن نرمال";
+          message = en ? "Well done! Your BMI is " + bmiText + ". Your body runs like a fine machine!"
+                       : "آفرین! BMI تو " + bmiText + " هست. انگار بدنت مثل یه ماشین خوش‌تیپ کار می‌کنه!";
+        } else if (bmi < 30) {
+          statusText = en ? "Overweight" : "اضافه وزن";
+          message = en ? "Oh! Your BMI is " + bmiText + ". Get some exercise, don't make gravity jealous!"
+                       : "اووه! BMI تو " + bmiText + " هست. یه کم ورزش کن، نذار جاذبه زمین حسادت کنه!";
+        } else {
+          statusText = en ? "Obesity" : "چاقی";
+          message = en ? "Oh no! Your BMI is " + bmiText + ". Start a fun diet and some exercise!"
+                       : "ای وای! BMI تو " + bmiText + " هست. یه رژیم باحال و ورزش شروع کن!";
+        }
+        const healthyLow = (18.5 * heightM * heightM).toFixed(1);
+        const healthyHigh = (24.9 * heightM * heightM).toFixed(1);
+        resultEl.innerHTML =
+          (en ? "Age: " : "سن: ") + "<b>" + age + "</b><br>" +
+          "BMI: <b>" + bmiText + "</b><br>" +
+          (en ? "Status: " : "وضعیت: ") + "<b>" + statusText + "</b><br>" +
+          (en ? "Healthy weight range for your height: " : "محدوده وزن سالم برای قدت: ") +
+          "<b>" + healthyLow + " – " + healthyHigh + (en ? " kg" : " کیلوگرم") + "</b><br>" +
+          "<span>" + message + "</span>";
+        resultEl.hidden = false;
+        status(en ? "Calculated ✅" : "محاسبه شد ✅", "success");
+      });
+      $id("bmiClearBtn").addEventListener("click", () => {
+        heightEl.value = ""; weightEl.value = ""; ageEl.value = "";
+        resultEl.hidden = true; resultEl.innerHTML = ""; status("");
+      });
+    })();
+</script>
 </body>
 
 </html>

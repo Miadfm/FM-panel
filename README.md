@@ -1,12 +1,12 @@
-# 🔐 FM Panel Offline v5.3 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v5.4 — Miadfm Offline Tools
 
-**30 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**32 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 5.3 — Bilingual English / Persian**
+**Version 5.4 — Bilingual English / Persian**
 
 ## Sections
-- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator
-- **🧮 Calculator** — unit, file-size, number-base, Unix-time and hours/minutes/seconds converters, percentages, date difference & age, Jalali ↔️ Gregorian dates
+- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator, FM Obfuscator (text/config ↔ readable Persian words & emoji, optional key)
+- **🧮 Calculator** — unit, file-size, number-base, Unix-time and hours/minutes/seconds converters, percentages, date difference & age, Jalali ↔️ Gregorian dates, BMI calculator with healthy weight range
 - **📝 Text** — text toolbox, text comparison, notes & checklist with local autosave, PDF tools (merge, split, rotate & delete pages, images to PDF), full backup & restore
 - **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, image ↔️ Base64, QR code generator (incl. Wi-Fi & contact-card QR), QR scanner with camera or image, photo metadata cleaner, hide text inside an image
 
@@ -28,15 +28,15 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v5.3 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v5.4 — ابزارهای آفلاین Miadfm
 
-**30 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**32 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 5.3 — دوزبانه انگلیسی / فارسی**
+**نسخه 5.4 — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
-- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS) و تولیدکننده رمز عبور
-- **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد، زمان یونیکس و ساعت/دقیقه/ثانیه، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی
+- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS)، تولیدکننده رمز عبور و مخدوش‌گر FM (متن/کانفیگ ↔ کلمات فارسی خوانا و ایموجی، با کلید اختیاری)
+- **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد، زمان یونیکس و ساعت/دقیقه/ثانیه، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی و محاسبه BMI با محدوده وزن سالم
 - **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، یادداشت و چک‌لیست با ذخیره خودکار محلی، ابزار PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، تبدیل عکس به PDF)، پشتیبان‌گیری و بازیابی کامل
 - **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، تبدیل تصویر ↔️ Base64 و ساخت کد QR (از جمله وای‌فای و کارت تماس)، اسکن QR با دوربین یا عکس، پاک‌کن متادیتای عکس و مخفی‌کردن متن داخل عکس
 

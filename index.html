@@ -268,9 +268,22 @@
     .result-line {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 6px 16px;
       padding: 8px 0;
       border-bottom: 1px solid #263449;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .result-line > span:first-child {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .result-line span:last-child {
+      flex: 1 1 180px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .result-line:last-child {

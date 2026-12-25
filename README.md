@@ -1,6 +1,6 @@
 # 🔐 FM Panel Offline v5.8 — Miadfm Offline Tools
 
-**43 offline tools in a single HTML file.** No install, no dependencies, no tracking — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**43 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
 **Version 5.8 — Bilingual English / Persian**
 
@@ -39,13 +39,13 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 🌐 **Sister panel:** [FM Panel Online](https://github.com/Miadfm/FM-Online) — the online tools (network, prices, weather…) live there, at https://miadfm.github.io/FM-Online/
 
 ## License
-[MIT](LICENSE) © Miadfm
+[MIT](LICENSE) © 2026 Miadfm
 
 ---
 
 # 🔐 FM Panel Offline v5.8 — ابزارهای آفلاین Miadfm
 
-**43 ابزار آفلاین در یک فایل HTML تکی.** بدون نصب، بدون وابستگی و بدون ردیابی؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**43 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
 **نسخه 5.8 — دوزبانه انگلیسی / فارسی**
 
@@ -76,4 +76,4 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 🌐 **پنل خواهر:** [FM Panel Online](https://github.com/Miadfm/FM-Online) — ابزارهای آنلاین (شبکه، قیمت‌ها، آب‌وهوا…) اونجا هستن: https://miadfm.github.io/FM-Online/
 
 ## مجوز
-[MIT](LICENSE) © Miadfm
+[MIT](LICENSE) © 2026 Miadfm

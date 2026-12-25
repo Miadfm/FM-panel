@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v5.7 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v5.8 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v5.7 — پنل ابزارهای آفلاین: هش‌ساز، رمزنگاری، جعبه‌ابزار متن، مبدل واحد، ویرایش تصویر، استخراج متن از PDF، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v5.8 — 43 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن از PDF، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#0f172a" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1548,6 +1548,46 @@
               </div>
               <div id="typeBest" class="hint"></div>
               <div id="typeStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full">
+              <h2>⌨️ درست‌کردن متن با کیبورد اشتباه</h2>
+              <p class="hint" style="margin-top:0">اگه متن رو با کیبورد اشتباه تایپ کردی (مثلاً sghl به‌جای سلام)، اینجا بچسبون تا خودکار درستش کنه؛ هر دو جهت فارسی و انگلیسی کار می‌کنه.</p>
+              <label for="kbInput">متن ورودی</label>
+              <textarea id="kbInput" class="auto-dir" dir="auto" placeholder="مثلاً: sghl یا سلام…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+              <div class="actions">
+                <button type="button" id="kbAutoBtn">تبدیل خودکار</button>
+                <button type="button" class="secondary" id="kbFaBtn">فارسی کن</button>
+                <button type="button" class="secondary" id="kbEnBtn">انگلیسی کن</button>
+                <button type="button" class="secondary" id="kbSwapBtn">🔁 جابجایی</button>
+                <button type="button" class="secondary" id="kbClearBtn">پاک‌کردن</button>
+              </div>
+              <label for="kbOutput">خروجی</label>
+              <textarea id="kbOutput" class="auto-dir" dir="auto" readonly placeholder="نتیجه اینجا نمایش داده می‌شه…"></textarea>
+              <div class="actions">
+                <button type="button" class="success" id="kbCopyBtn">کپی خروجی</button>
+              </div>
+              <div id="kbStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full">
+              <h2>✍️ اصلاح نیم‌فاصله و ی/ک عربی</h2>
+              <p class="hint" style="margin-top:0">ی و ک عربی رو فارسی می‌کنه، نیم‌فاصله‌های رایج (می‌، نمی‌، ها، های، تر، ترین…) رو درست می‌کنه و فاصله‌های اضافه و علائم نگارشی رو مرتب می‌کنه.</p>
+              <label for="faFixInput">متن ورودی</label>
+              <textarea id="faFixInput" class="auto-dir" dir="auto" placeholder="متن فارسی رو اینجا بچسبون…"></textarea>
+              <div class="hint" style="display:flex;flex-wrap:wrap;gap:6px 18px">
+                <label style="margin:0"><input type="checkbox" id="faFixArabic" checked style="width:auto" /> ی/ک عربی به فارسی</label>
+                <label style="margin:0"><input type="checkbox" id="faFixZwnj" checked style="width:auto" /> نیم‌فاصله‌ها</label>
+                <label style="margin:0"><input type="checkbox" id="faFixSpace" checked style="width:auto" /> فاصله و علائم نگارشی</label>
+              </div>
+              <div class="actions">
+                <button type="button" id="faFixBtn">اصلاح کن</button>
+                <button type="button" class="secondary" id="faFixClearBtn">پاک‌کردن</button>
+              </div>
+              <label for="faFixOutput">خروجی</label>
+              <textarea id="faFixOutput" class="auto-dir" dir="auto" readonly placeholder="نتیجه اینجا نمایش داده می‌شه…"></textarea>
+              <div class="actions">
+                <button type="button" class="success" id="faFixCopyBtn">کپی خروجی</button>
+              </div>
+              <div id="faFixStatus" class="status" aria-live="polite"></div>
             </section>
           </div>
         </section>
@@ -3223,6 +3263,8 @@ function makeQrMatrix(text, forcedMask){
       const pages = [...document.querySelectorAll("#pagesTrack .tool-page")];
       const pageNames = ["امنیت", "محاسبه", "متن", "تصویر", "مدیا"];
       const keywordMap = [
+        ["کیبورد اشتباه", "کیبورد اشتباه چیدمان فارسی انگلیسی سلام sghl تبدیل متن keyboard layout wrong persian english fix convert"],
+        ["اصلاح نیم‌فاصله", "نیم فاصله نیم‌فاصله اصلاح متن ی ک عربی فاصله علائم نگارشی ویرایش zwnj persian text cleanup fix arabic ye kaf spacing punctuation"],
         ["استخراج متن از PDF", "استخراج متن پی‌دی‌اف خواندن سند txt کپی دانلود media pdf text extract copy download document scanned اسکن"],
         ["تبدیل عدد به حروف", "عدد حروف فارسی چک رسید تومان ریال مبلغ نوشتن number words persian cheque amount toman rial"],
         ["پالت و قطره‌چکان", "پالت رنگ عکس قطره چکان قطره‌چکان کد رنگ هگز palette color picker eyedropper image hex rgb photo"],
@@ -4605,6 +4647,20 @@ function miadDecrypt(code, key) {
     // --- دو زبانه: فارسی / English ---
     (function bilingual() {
       const DICT = {
+        "⌨️ درست‌کردن متن با کیبورد اشتباه": "⌨️ Wrong-Keyboard Text Fixer",
+        "اگه متن رو با کیبورد اشتباه تایپ کردی (مثلاً sghl به‌جای سلام)، اینجا بچسبون تا خودکار درستش کنه؛ هر دو جهت فارسی و انگلیسی کار می‌کنه.": "Typed with the wrong keyboard layout (like sghl instead of سلام)? Paste it here and it fixes itself automatically; works in both directions, Persian and English.",
+        "مثلاً: sghl یا سلام…": "e.g. sghl or سلام…",
+        "تبدیل خودکار": "Auto convert",
+        "فارسی کن": "Make Persian",
+        "انگلیسی کن": "Make English",
+        "🔁 جابجایی": "🔁 Swap",
+        "✍️ اصلاح نیم‌فاصله و ی/ک عربی": "✍️ Persian Text Cleanup (ZWNJ & Arabic ی/ک)",
+        "ی و ک عربی رو فارسی می‌کنه، نیم‌فاصله‌های رایج (می‌، نمی‌، ها، های، تر، ترین…) رو درست می‌کنه و فاصله‌های اضافه و علائم نگارشی رو مرتب می‌کنه.": "Turns Arabic ي and ك into Persian ی and ک, fixes common half-spaces (می‌، نمی‌، ها، های، تر، ترین…) and tidies extra spaces and punctuation.",
+        "متن فارسی رو اینجا بچسبون…": "Paste your Persian text here…",
+        "ی/ک عربی به فارسی": "Arabic ي/ك to Persian",
+        "نیم‌فاصله‌ها": "Half-spaces (ZWNJ)",
+        "فاصله و علائم نگارشی": "Spaces & punctuation",
+        "اصلاح کن": "Clean up",
         "🧾 تبدیل عدد به حروف فارسی": "🧾 Number to Persian Words",
         "عدد رو به حروف فارسی می‌نویسه؛ برای چک و رسید. ارقام فارسی و انگلیسی، جداکننده‌ی هزارگان و اعشار رو می‌فهمه.": "Writes a number in Persian words; handy for cheques and receipts. Understands Persian and English digits, thousands separators and decimals.",
         "واحد پول (اختیاری)": "Currency unit (optional)",
@@ -4683,7 +4739,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v5.7 — پنل آفلاین Miadfm": "FM Panel Offline v5.7 — Miadfm Offline Panel",
+        "FM Panel Offline v5.8 — پنل آفلاین Miadfm": "FM Panel Offline v5.8 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -4795,7 +4851,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v5.7 — Miadfm": "FM Panel Offline v5.7 — Miadfm",
+        "FM Panel Offline v5.8 — Miadfm": "FM Panel Offline v5.8 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5210,7 +5266,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v5.7 — Miadfm Offline Panel" : "FM Panel Offline v5.7 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v5.8 — Miadfm Offline Panel" : "FM Panel Offline v5.8 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -5568,8 +5624,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.7</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>41</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v5.8</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>43</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -6231,9 +6287,68 @@ function miadDecrypt(code, key) {
       window.addEventListener("appinstalled", function () {
         deferred = null; installed = true; btn.style.display = "none"; closeModal();
       });
+      // --- نسخه 5.8: پیام «نسخه جدید اومد» وقتی سرویس‌ورکر تازه فعال می‌شه ---
+      var fmUpdateToast = null;
+      function fmShowUpdateToast() {
+        if (fmUpdateToast) return;
+        var style = document.createElement("style");
+        style.textContent =
+          "#fmUpdateToast{position:fixed;inset-inline:16px;bottom:16px;z-index:10001;" +
+          "max-width:460px;margin-inline:auto;display:flex;align-items:center;gap:12px;" +
+          "padding:12px 16px;border-radius:16px;color:#f8fafc;font-family:inherit;font-size:14.5px;" +
+          "background:linear-gradient(160deg,#1e1b4b,#0f172a);border:1px solid rgba(167,139,250,.55);" +
+          "box-shadow:0 18px 44px rgba(0,0,0,.5)}" +
+          "#fmUpdateToast span{flex:1;line-height:1.8}" +
+          "#fmUpdateToast button{border:0;border-radius:999px;padding:9px 16px;cursor:pointer;" +
+          "font-family:inherit;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;" +
+          "background:linear-gradient(135deg,#8b5cf6,#6d28d9)}" +
+          "#fmUpdateClose{background:transparent!important;padding:6px 8px!important;font-size:16px!important}";
+        document.head.appendChild(style);
+        var box = document.createElement("div");
+        box.id = "fmUpdateToast";
+        box.setAttribute("role", "status");
+        var msg = document.createElement("span");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "fmUpdateBtn";
+        var close = document.createElement("button");
+        close.type = "button";
+        close.id = "fmUpdateClose";
+        close.textContent = "✕";
+        function render() {
+          var en = isEn();
+          msg.textContent = en ? "🎉 A new version is ready!" : "🎉 نسخه جدید اومد!";
+          btn.textContent = en ? "Update" : "به‌روزرسانی";
+          close.setAttribute("aria-label", en ? "Close" : "بستن");
+        }
+        render();
+        try {
+          new MutationObserver(render).observe(document.documentElement,
+            { attributes: true, attributeFilter: ["lang"] });
+        } catch (e) {}
+        btn.addEventListener("click", function () { location.reload(); });
+        close.addEventListener("click", function () {
+          box.remove(); fmUpdateToast = null;
+        });
+        box.appendChild(msg); box.appendChild(btn); box.appendChild(close);
+        document.body.appendChild(box);
+        fmUpdateToast = box;
+      }
+      window.FMUpdateToast = { show: fmShowUpdateToast };
       if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").catch(function () {});
+          var hadController = !!navigator.serviceWorker.controller;
+          navigator.serviceWorker.register("sw.js").then(function (reg) {
+            if (!reg) return;
+            reg.addEventListener("updatefound", function () {
+              var worker = reg.installing;
+              if (!worker) return;
+              worker.addEventListener("statechange", function () {
+                if (worker.state === "installed" && hadController) fmShowUpdateToast();
+              });
+            });
+            if (reg.update) reg.update().catch(function () {});
+          }).catch(function () {});
         });
       }
     })();
@@ -8080,6 +8195,171 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   window.FM57 = { numberToWords, parseNumberInput, rgbToHex, TYPE_TEXTS };
 })();
 
+  </script>
+
+  <script>
+  // --- نسخه 5.8: درست‌کردن متن با کیبورد اشتباه + اصلاح نیم‌فاصله و ی/ک عربی ---
+  (function fm58Tools() {
+    "use strict";
+    const $id = (id) => document.getElementById(id);
+    const isEn = () => document.documentElement.lang === "en";
+    const T = (fa, en) => (isEn() ? en : fa);
+    const setStatus = (id, msg, type) => {
+      const el = $id(id);
+      if (el) { el.textContent = msg || ""; el.className = "status" + (type ? " " + type : ""); }
+    };
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback below */ }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    /* ---------- کیبورد اشتباه: چیدمان فارسی ↔ انگلیسی ---------- */
+    // Standard Persian layout: each English key and the Persian letter on it.
+    const EN_KEYS = "`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
+    const FA_KEYS = "÷۱۲۳۴۵۶۷۸۹۰-=ضصثقفغعهخحجچ\\شسیبلاتنمکگظطزرذدپو./";
+    const EN2FA = {}, FA2EN = {};
+    [...EN_KEYS].forEach((k, i) => { EN2FA[k] = FA_KEYS[i]; });
+    [...FA_KEYS].forEach((k, i) => { if (!(k in FA2EN)) FA2EN[k] = EN_KEYS[i]; });
+    // Shifted keys people actually hit by accident.
+    Object.assign(EN2FA, { "H": "آ", "C": "ژ", "?": "؟", "<": "«", ">": "»",
+      "{": "«", "}": "»", "|": "\\", "_": "ـ" });
+    Object.assign(FA2EN, { "آ": "H", "ژ": "C", "؟": "?", "«": "<", "»": ">",
+      "،": ",", "؛": ";", "٪": "%" });
+    for (const k of "QWERTYUIOPASDFGJKLZXVBNM") {
+      if (!(k in EN2FA)) EN2FA[k] = EN2FA[k.toLowerCase()];
+    }
+    const mapText = (text, map) => [...String(text)].map((ch) => map[ch] || ch).join("");
+    const enToFa = (text) => mapText(text, EN2FA);
+    const faToEn = (text) => mapText(text, FA2EN);
+    function detectDirection(text) {
+      const fa = (String(text).match(/[\u0600-\u06FF]/g) || []).length;
+      const en = (String(text).match(/[A-Za-z]/g) || []).length;
+      return fa > en ? "fa2en" : "en2fa";
+    }
+    const kbConvert = (text, dir) =>
+      (dir || detectDirection(text)) === "fa2en" ? faToEn(text) : enToFa(text);
+
+    const kbInput = $id("kbInput"), kbOutput = $id("kbOutput");
+    if (kbInput && kbOutput) {
+      let kbMode = "auto"; // auto | en2fa | fa2en
+      const runKb = () => {
+        const text = kbInput.value;
+        if (!text) { kbOutput.value = ""; setStatus("kbStatus", ""); return; }
+        const dir = kbMode === "auto" ? detectDirection(text) : kbMode;
+        kbOutput.value = kbConvert(text, dir);
+        setStatus("kbStatus", dir === "en2fa"
+          ? T("انگلیسی بود، فارسی شد ✅", "Was English layout, converted to Persian ✅")
+          : T("فارسی بود، انگلیسی شد ✅", "Was Persian layout, converted to English ✅"), "success");
+      };
+      kbInput.addEventListener("input", () => { kbMode = "auto"; runKb(); });
+      $id("kbAutoBtn").addEventListener("click", () => { kbMode = "auto"; runKb(); });
+      $id("kbFaBtn").addEventListener("click", () => { kbMode = "en2fa"; runKb(); });
+      $id("kbEnBtn").addEventListener("click", () => { kbMode = "fa2en"; runKb(); });
+      $id("kbSwapBtn").addEventListener("click", () => {
+        if (!kbOutput.value) return;
+        kbInput.value = kbOutput.value;
+        kbMode = "auto";
+        runKb();
+      });
+      $id("kbClearBtn").addEventListener("click", () => {
+        kbInput.value = ""; kbOutput.value = ""; kbMode = "auto";
+        setStatus("kbStatus", ""); kbInput.focus();
+      });
+      $id("kbCopyBtn").addEventListener("click", async () => {
+        if (!kbOutput.value) { setStatus("kbStatus", T("اول یه متن وارد کن 🙂", "Enter some text first 🙂"), "error"); return; }
+        const ok = await copyText(kbOutput.value);
+        setStatus("kbStatus", ok ? T("کپی شد ✅", "Copied ✅") : T("کپی نشد؛ دستی انتخابش کن", "Copy failed; select it manually"), ok ? "success" : "error");
+      });
+    }
+
+    /* ---------- اصلاح نیم‌فاصله و ی/ک عربی ---------- */
+    const ZWNJ = "\u200c";
+    function cleanupPersian(text, opts) {
+      const o = Object.assign({ arabic: true, zwnj: true, spacing: true }, opts || {});
+      let changes = 0;
+      const sub = (re, fn) => {
+        t = t.replace(re, (...args) => {
+          const out = typeof fn === "function" ? fn(...args) : fn;
+          if (out !== args[0]) changes++;
+          return out;
+        });
+      };
+      let t = String(text);
+      if (o.arabic) {
+        sub(/ي/g, "ی"); sub(/ك/g, "ک"); sub(/ى/g, "ی"); sub(/ة/g, "ه");
+        sub(/[إأ]/g, "ا"); sub(/ـ/g, "");
+      }
+      if (o.zwnj) {
+        // spaces around an existing ZWNJ, and doubled ZWNJ
+        sub(/[ \t]*\u200c[ \t]*/g, ZWNJ);
+        sub(/\u200c{2,}/g, ZWNJ);
+        // prefixes: می‌ نمی‌ بی‌
+        sub(/(^|[\s(«"'])(نمی|می|بی)[ \t]+(?=[\u0600-\u06FF])/g,
+          (m, pre, w) => pre + w + ZWNJ);
+        // suffixes: هایی های ها ترین تری تر (longest first)
+        sub(/([\u0600-\u06FF])[ \t]+(هایی|های|ها|ترین|تری|تر)(?=$|[\s.,،؛:؟!؟»)"'])/g,
+          (m, pre, suf) => pre + ZWNJ + suf);
+      }
+      if (o.spacing) {
+        const hasFa = /[\u0600-\u06FF]/.test(t);
+        if (hasFa) {
+          sub(/([\u0600-\u06FF]),/g, (m, g) => g + "،");
+          sub(/([\u0600-\u06FF]);/g, (m, g) => g + "؛");
+          sub(/([\u0600-\u06FF])\?/g, (m, g) => g + "؟");
+        }
+        sub(/[ \t]+([،؛:؟!.,»)\]])/g, (m, g) => g);       // no space before punctuation
+        sub(/([(«\[])[ \t]+/g, (m, g) => g);              // no space after opening bracket
+        sub(/([،؛؟!])(?=[\u0600-\u06FFA-Za-z])/g, (m, g) => g + " "); // space after ،؛؟!
+        sub(/(\.)(?=[\u0600-\u06FF])/g, (m, g) => g + " ");     // space after . before Persian
+        sub(/(:)(?=[\u0600-\u06FF])/g, (m, g) => g + " ");      // space after : before Persian
+        sub(/[ \t]{2,}/g, " ");
+        sub(/[ \t]+$/gm, "");
+        sub(/\n{3,}/g, "\n\n");
+      }
+      return { text: t, changes };
+    }
+
+    const faInput = $id("faFixInput"), faOutput = $id("faFixOutput");
+    if (faInput && faOutput) {
+      const runFa = () => {
+        const text = faInput.value;
+        if (!text) { faOutput.value = ""; setStatus("faFixStatus", ""); return; }
+        const r = cleanupPersian(text, {
+          arabic: $id("faFixArabic").checked,
+          zwnj: $id("faFixZwnj").checked,
+          spacing: $id("faFixSpace").checked
+        });
+        faOutput.value = r.text;
+        setStatus("faFixStatus", r.changes
+          ? T("اصلاح شد ✅ (" + r.changes + " تغییر)", "Cleaned up ✅ (" + r.changes + " changes)")
+          : T("متنت از اول تمیز بود ✅", "Your text was already clean ✅"), "success");
+      };
+      faInput.addEventListener("input", runFa);
+      ["faFixArabic", "faFixZwnj", "faFixSpace"].forEach((id) =>
+        $id(id).addEventListener("change", runFa));
+      $id("faFixBtn").addEventListener("click", runFa);
+      $id("faFixClearBtn").addEventListener("click", () => {
+        faInput.value = ""; faOutput.value = "";
+        setStatus("faFixStatus", ""); faInput.focus();
+      });
+      $id("faFixCopyBtn").addEventListener("click", async () => {
+        if (!faOutput.value) { setStatus("faFixStatus", T("اول یه متن وارد کن 🙂", "Enter some text first 🙂"), "error"); return; }
+        const ok = await copyText(faOutput.value);
+        setStatus("faFixStatus", ok ? T("کپی شد ✅", "Copied ✅") : T("کپی نشد؛ دستی انتخابش کن", "Copy failed; select it manually"), ok ? "success" : "error");
+      });
+    }
+
+    window.FM58 = { enToFa, faToEn, kbConvert, detectDirection, cleanupPersian };
+  })();
   </script>
 </body>
 

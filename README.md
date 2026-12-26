@@ -1,8 +1,8 @@
-# 🔐 FM Panel Offline v5.9 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v6 — Miadfm Offline Tools
 
-**44 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**46 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 5.9 — Bilingual English / Persian**
+**Version 6 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -12,17 +12,30 @@
 | --- | --- |
 | <img src="screenshots/mobile-dark.png" alt="FM Panel Offline on mobile, dark theme" width="300" /> | <img src="screenshots/mobile-light.png" alt="FM Panel Offline on mobile, light theme" width="300" /> |
 
+## What's new in v6
+- 🎨 **Full redesign** — floating glass card, gradient glow, circular FM logo, status badge, pill chips, sunken inputs, separate output boxes and toast messages; two-column grid on desktop, single column on mobile
+- 💎 **5 jewel themes in Settings** — Royal Purple, Sapphire Blue, Onyx Black, Wine Red and Emerald Green, saved on your device
+- 🧭 **Double rail navigation** — main sections on the first rail, subcategories on the second; no scrolling through dozens of cards
+- 📦 **Tidy packages** — related tools share one card with tabs: text/file hashing, unit & file-size conversion, Unix time & clock conversion, a 4-tab text editor, color tools, a 3-tab QR package and a 3-tab PDF package
+- 🔤 **Role-based fonts, all embedded** — Persian headings in Estedad and body in IRANYekan, English headings in Sora and body in Inter, hashes & configs in JetBrains Mono
+- 🎛️ **Semantic button colors & explicit labels** — download/confirm green, delete wine red, warning amber, info sapphire; directions written in full, e.g. "Persian to English"
+- 📝 **A short note under every tool** — what it is and what you should know, in both languages
+- 🎬 **Video frame extractor** — pick a range of up to two seconds and download exactly every frame in that range as one ZIP, with a **frame-rate detector** that measures the video before you extract
+- 🎵 **Subtitles & lyrics** — shift SRT/LRC timing forward or back with centisecond precision and convert SRT ↔ LRC, with copy and file download
+- 💾 **Full-panel backup in Settings** — theme, language, notes, checklist, favorites and typing record in one file, plus a separate notes-only backup
+- 📋 Copy buttons fixed everywhere, including on local `file://` pages; the QR scanner now explains clearly that the camera needs a secure link or the installed app, while scanning from an image works anywhere
+
 ## Sections
-- **🔐 Security** — text/file hashing (SHA family + MD5/CRC32), hash comparison, ciphers & encoding, the personal *Miad Cipher* for secret messages between friends, real AES-GCM text & file encryption, spoof config converter (VLESS/Trojan/VMESS), password generator, FM Obfuscator (text/config ↔ readable Persian words & emoji, optional key), UUID generator (single & bulk, upper/lowercase, with or without dashes)
-- **🧮 Calculator** — unit, file-size, number-base, Unix-time and hours/minutes/seconds converters, percentages, date difference & age, Jalali ↔️ Gregorian dates, BMI calculator with healthy weight range, number to Persian words (for cheques & receipts)
-- **📝 Text** — text toolbox, text comparison, emoji picker with Persian/English search, list sorter (sort, reverse, shuffle, dedupe), text reverser, wrong-keyboard text fixer (Persian ↔ English layout, auto-detect), Persian text cleanup (half-spaces/ZWNJ, Arabic ي/ك, spacing & punctuation), Persian/English typing speed test with personal texts & best record, notes & checklist with local autosave, full backup & restore
-- **🖼️ Image** — resize/compress/convert images, advanced image editor (crop, rotate, filters), color tools with palettes & contrast check, photo color palette & eyedropper, image ↔️ Base64, QR code generator (incl. Wi-Fi & contact-card QR), QR scanner with camera or image, photo metadata cleaner, hide text inside an image
-- **🎬 Media** — PDF tools (merge, split, rotate & delete pages, images to PDF), PDF text extractor (copy or download TXT), PDF to images (PNG/JPG, three quality levels, per-page download or all pages as ZIP), video-to-audio converter (fully in-browser, no uploads, WAV & MP3 output with bitrate choice)
+- **🔐 Security** — Hashing (text & file in one card, hash comparison), Encryption (ciphers & encoding, the personal *Miad Cipher*, FM Obfuscator, real AES-GCM text & file encryption), Password & ID (password generator, UUID generator), Config (spoof config converter for VLESS/Trojan/VMESS)
+- **🧮 Calculator** — Converters (unit, file size, number base, number to Persian words), Time & date (Unix time, hours/minutes/seconds, date difference & age, Jalali ↔️ Gregorian), Health & percent (percentages, BMI with healthy weight range)
+- **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (emoji picker, Persian/English typing speed test)
+- **🖼️ Image** — Photo editing (resize/compress/convert, advanced editor), Color (color tools, palette & eyedropper from a photo), QR (generate, scan, Wi-Fi & contact-card QR), Photo privacy (metadata cleaner, hide text in an image, image ↔️ Base64)
+- **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion)
 
 ## Highlights
-- 📦 **Single file** — even the font is embedded; zero network requests
+- 📦 **Single file** — even the fonts are embedded; zero network requests
 - 🌐 English (LTR) and Persian (RTL), with the chosen language remembered
-- 🌙 Light/dark themes, 🔎 tool search and ⭐ favorites
+- 🌙 Light/dark themes, 5 jewel color themes, 🔎 tool search and ⭐ favorites
 - ℹ️ **About menu** at the top — version, star & repository links
 - 🔔 **Update notice** — the installed PWA tells you when a new version is ready, with a one-tap refresh
 - 🔒 Fully private: your texts and files never leave your device
@@ -43,23 +56,36 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v5.9 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v6 — ابزارهای آفلاین Miadfm
 
-**44 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**46 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 5.9 — دوزبانه انگلیسی / فارسی**
+**نسخه 6 — دوزبانه انگلیسی / فارسی**
+
+## تازه‌های نسخه 6
+- 🎨 **بازطراحی کامل** — کارت شناور شیشه‌ای، هاله و گرادیان، لوگوی دایره‌ای FM، بج وضعیت، چیپ‌های قرصی، ورودی‌های فرورفته، باکس خروجی جدا و تست شناور؛ دسکتاپ گرید دو ستونه و موبایل تک‌ستونه
+- 💎 **۵ تم جواهری در تنظیمات** — بنفش سلطنتی، آبی یاقوتی، مشکی اونیکس، قرمز شرابی و سبز زمردی، با ذخیره انتخاب روی دستگاه
+- 🧭 **ریل دوتایی** — ریل اول بخش‌های اصلی و ریل دوم زیر‌دسته‌ها؛ بدون اسکرول وسط ده‌ها کارت
+- 📦 **پکیج‌های خلوت** — ابزارهای نزدیک در یک کادر با تب: هش متن و فایل، مبدل واحد و حجم فایل، مبدل یونیکس و ساعت، ویرایشگر متن چهارتبی، رنگ، QR سه‌تبی و PDF سه‌تبی
+- 🔤 **فونت‌های نقش‌محور داخل خود فایل** — فارسی عنوان استعداد و متن ایران‌یکان، انگلیسی عنوان Sora و متن Inter، هش و کانفیگ JetBrains Mono
+- 🎛️ **دکمه‌های معنایی و برچسب صریح** — دانلود و تأیید سبز، پاک‌کردن قرمز شرابی، هشدار کهربایی و اطلاعات آبی؛ جهت‌ها با متن کامل، مثل «فارسی به انگلیسی»
+- 📝 **پی‌نوشت کوتاه زیر هر ابزار** — این ابزار چیه و چه نکته‌ای رو باید بدونی، در هر دو زبان
+- 🎬 **استخراج فریم ویدیو** — بازه حداکثر دو ثانیه رو انتخاب کن و دقیقاً همه فریم‌های همون بازه رو در یک زیپ بگیر، همراه **تشخیص نرخ فریم** پیش از استخراج
+- 🎵 **زیرنویس و لیریک** — جابه‌جایی زمان SRT و LRC جلو و عقب با دقت صدم ثانیه و تبدیل SRT و LRC به هم، با کپی و دانلود فایل
+- 💾 **پشتیبان کامل پنل در تنظیمات** — تم، زبان، یادداشت، چک‌لیست، علاقه‌مندی‌ها و رکورد تایپ در یک فایل، و پشتیبان فقط یادداشت‌ها جدا
+- 📋 دکمه‌های کپی همه‌جا درست شدن، حتی روی فایل محلی `file://`؛ اسکن QR هم شفاف می‌گه دوربین به لینک امن یا برنامه نصب‌شده نیاز داره و اسکن از روی عکس همه‌جا کار می‌کنه
 
 ## بخش‌ها
-- **🔐 امنیت** — هش‌ساز متن و فایل (خانواده SHA + MD5 و CRC32)، مقایسه دو هش، مجموعه رمزنگاری و کدگذاری، **رمز میعاد** برای پیام مخفی بین دوست‌ها، رمزنگاری واقعی متن و فایل با AES-GCM، مبدل کانفیگ اسپوف (VLESS و Trojan و VMESS)، تولیدکننده رمز عبور، مخدوش‌گر FM (متن/کانفیگ ↔ کلمات فارسی خوانا و ایموجی، با کلید اختیاری) و مولد UUID (تکی و چندتایی، حروف بزرگ و کوچک، با و بدون خط تیره)
-- **🧮 محاسبه** — مبدل واحد، حجم فایل، مبنای عدد، زمان یونیکس و ساعت/دقیقه/ثانیه، محاسبه درصد، اختلاف تاریخ و سن، مبدل تاریخ شمسی ↔️ میلادی، محاسبه BMI با محدوده وزن سالم و تبدیل عدد به حروف فارسی (برای چک و رسید)
-- **📝 متن** — جعبه‌ابزار متن، مقایسه دو متن، ایموجی‌پیکر با جستجوی فارسی و انگلیسی، مرتب‌کننده لیست (مرتب، برعکس، به‌هم‌ریختن و حذف تکراری)، برعکس‌کننده متن، درست‌کردن متن با کیبورد اشتباه (فارسی ↔ انگلیسی با تشخیص خودکار)، اصلاح نیم‌فاصله و ی/ک عربی و فاصله و علائم، تست سرعت تایپ فارسی و انگلیسی با متن شخصی و رکورد بهترین، یادداشت و چک‌لیست با ذخیره خودکار محلی و پشتیبان‌گیری و بازیابی کامل
-- **🖼️ تصویر** — تغییر اندازه، فشرده‌سازی و تبدیل تصویر، ویرایشگر پیشرفته تصویر (برش، چرخش و فیلتر)، ابزار رنگ با پالت و سنجش خوانایی، پالت و قطره‌چکان رنگ از روی عکس، تبدیل تصویر ↔️ Base64 و ساخت کد QR (از جمله وای‌فای و کارت تماس)، اسکن QR با دوربین یا عکس، پاک‌کن متادیتای عکس و مخفی‌کردن متن داخل عکس
-- **🎬 مدیا** — ابزار PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، تبدیل عکس به PDF)، استخراج متن از PDF (کپی یا دانلود TXT)، تبدیل PDF به عکس (PNG و JPG با سه کیفیت، دانلود تکی هر صفحه یا همه صفحه‌ها در یک زیپ) و مبدل ویدیو به صدا (کامل داخل مرورگر، بدون آپلود، خروجی WAV و MP3 با انتخاب بیت‌ریت)
+- **🔐 امنیت** — هش (متن و فایل در یک کادر، مقایسه دو هش)، رمزنگاری (مجموعه رمزنگاری و کدگذاری، **رمز میعاد**، مخدوش‌گر FM و رمزنگاری واقعی متن و فایل با AES-GCM)، رمز و شناسه (تولیدکننده رمز عبور و مولد UUID)، کانفیگ (مبدل کانفیگ اسپوف برای VLESS و Trojan و VMESS)
+- **🧮 محاسبه** — مبدل‌ها (واحد، حجم فایل، مبنای عدد و عدد به حروف فارسی)، زمان و تاریخ (یونیکس، ساعت و دقیقه و ثانیه، اختلاف تاریخ و سن و شمسی ↔️ میلادی)، سلامت و درصد (درصد و BMI با محدوده وزن سالم)
+- **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (ایموجی‌پیکر و تست سرعت تایپ فارسی و انگلیسی)
+- **🖼️ تصویر** — ویرایش عکس (تغییر اندازه و تبدیل و ویرایشگر پیشرفته)، رنگ (ابزار رنگ و پالت و قطره‌چکان از روی عکس)، QR (ساخت، اسکن و وای‌فای و کارت تماس)، حریم خصوصی عکس (پاک‌کن متادیتا، مخفی‌کردن متن در عکس و تصویر ↔️ Base64)
+- **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)
 
 ## ویژگی‌ها
-- 📦 **یک فایل تکی** — فونت هم داخل خود فایله؛ هیچ درخواست اینترنتی انجام نمی‌شه
+- 📦 **یک فایل تکی** — فونت‌ها هم داخل خود فایلن؛ هیچ درخواست اینترنتی انجام نمی‌شه
 - 🌐 انگلیسی (چپ‌به‌راست) و فارسی (راست‌به‌چپ) با ذخیره زبان انتخابی
-- 🌙 تم روشن و تاریک، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
+- 🌙 تم روشن و تاریک، ۵ تم رنگی جواهری، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
 - ℹ️ **منوی About** بالای صفحه — نسخه، استار و لینک مخزن
 - 🔔 **پیام نسخه جدید** — نسخه نصب‌شده (PWA) وقتی نسخه تازه‌ای آماده شد خبر می‌ده و با یه کلیک به‌روز می‌شه
 - 🔒 حریم خصوصی کامل: متن‌ها و فایل‌ها هیچ‌جا ارسال نمی‌شن

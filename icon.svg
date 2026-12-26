@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="512" height="512" rx="96" fill="url(#g)"/><rect x="56" y="392" width="400" height="28" rx="14" fill="#22d3ee"/><text x="256" y="330" font-family="Arial,sans-serif" font-size="210" font-weight="bold" fill="#ffffff" text-anchor="middle">FM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset=".52" stop-color="#5b21b6"/><stop offset="1" stop-color="#2a0a52"/></linearGradient>
+<radialGradient id="glow" cx=".28" cy=".14" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="4" width="504" height="504" rx="112" fill="url(#g)"/>
+<rect x="4" y="4" width="504" height="504" rx="112" fill="url(#glow)"/>
+<polygon points="230,4 508,4 508,215 368,317" fill="#ffffff" fill-opacity=".10"/>
+<rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="3"/>
+<text x="258" y="322" font-family="Arial,Helvetica,sans-serif" font-size="205" font-weight="900" letter-spacing="-8" fill="#000000" fill-opacity=".3" text-anchor="middle">FM</text>
+<text x="254" y="316" font-family="Arial,Helvetica,sans-serif" font-size="205" font-weight="900" letter-spacing="-8" fill="#ffffff" text-anchor="middle">FM</text>
+<circle cx="400" cy="400" r="75" fill="#0c061a" fill-opacity=".94" stroke="#f5c542" stroke-width="7"/>
+<path d="M371 400 v-18 a29 29 0 0 1 58 0 v18" fill="none" stroke="#f5c542" stroke-width="13"/>
+<rect x="364" y="386" width="72" height="58" rx="10" fill="#f5c542"/>
+<circle cx="400" cy="407" r="9" fill="#2a0a52"/><rect x="396" y="412" width="8" height="18" rx="4" fill="#2a0a52"/>
+</svg>

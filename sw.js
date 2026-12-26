@@ -1,5 +1,5 @@
 // FM Panel Offline — service worker (PWA app shell)
-const CACHE = "fm-panel-offline-v6-pwa2";
+const CACHE = "fm-panel-offline-v6-pwa3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

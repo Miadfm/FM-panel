@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6.2 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.3 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6.2 — 53 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.3 — 54 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1031,6 +1031,15 @@ button.fm-small{padding:7px 14px;font-size:.92em}
 .fm-tts-count{opacity:.75;font-size:.9em;margin:4px 2px 10px}
 #fmTtsVoice{width:100%}
 #fmTtsRate,#fmTtsPitch{width:100%;accent-color:var(--fm-accent,#8b5cf6)}
+
+</style>
+<style>
+/* FM Panel Offline v6.3 additions: photo to emoji */
+.fm-emoji-previews figure{margin:0;min-width:0}
+.fm-emoji-previews figcaption{font-weight:700;margin:8px 2px}
+.fm-emoji-previews img{width:100%;max-height:420px;object-fit:contain;border-radius:14px;border:1px solid var(--fm-border,var(--border));background:rgba(255,255,255,.06);display:block}
+.fm-emoji-previews img[hidden]{display:none}
+#fmEmojiText{font-size:13px;line-height:1.35;white-space:pre;overflow:auto}
 
 </style>
 </head>
@@ -2419,6 +2428,58 @@ button.fm-small{padding:7px 14px;font-size:.92em}
                 <button type="button" class="fm-ghost" id="fmFinglishClearBtn" data-fa="پاک کردن متن" data-en="Clear the text">پاک کردن متن</button>
               </div>
               <div id="fmFinglishStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmEmojiImgCard">
+              <h2 data-fa="🖼️ تبدیل عکس به ایموجی" data-en="🖼️ Photo to Emoji">🖼️ تبدیل عکس به ایموجی</h2>
+              <label for="fmEmojiFile" data-fa="عکس را انتخاب کن (JPG، PNG، GIF یا WebP)" data-en="Choose a photo (JPG, PNG, GIF or WebP)">عکس را انتخاب کن (JPG، PNG، GIF یا WebP)</label>
+              <input id="fmEmojiFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp" />
+              <div class="compare-grid">
+                <div>
+                  <label for="fmEmojiCols"><span data-fa="تعداد ایموجی در عرض" data-en="Emojis across">تعداد ایموجی در عرض</span>: <b id="fmEmojiColsVal" dir="ltr">80</b></label>
+                  <input id="fmEmojiCols" type="range" min="20" max="160" step="5" value="80" />
+                </div>
+                <div>
+                  <label for="fmEmojiSens"><span data-fa="حساسیت رنگ" data-en="Color sensitivity">حساسیت رنگ</span>: <b id="fmEmojiSensVal" dir="ltr">80%</b></label>
+                  <input id="fmEmojiSens" type="range" min="0" max="100" step="5" value="80" />
+                </div>
+                <div>
+                  <label for="fmEmojiContrast"><span data-fa="کنتراست" data-en="Contrast">کنتراست</span>: <b id="fmEmojiContrastVal" dir="ltr">100%</b></label>
+                  <input id="fmEmojiContrast" type="range" min="50" max="150" step="5" value="100" />
+                </div>
+                <div>
+                  <label for="fmEmojiDither" data-fa="پخش خطای رنگ (Dithering)" data-en="Color dithering">پخش خطای رنگ (Dithering)</label>
+                  <select id="fmEmojiDither">
+                    <option value="on" data-fa="روشن" data-en="On">روشن</option>
+                    <option value="off" data-fa="خاموش" data-en="Off">خاموش</option>
+                  </select>
+                  <label for="fmEmojiKeepAspect" data-fa="حفظ نسبت ابعاد" data-en="Keep aspect ratio">حفظ نسبت ابعاد</label>
+                  <select id="fmEmojiKeepAspect">
+                    <option value="on" data-fa="روشن" data-en="On">روشن</option>
+                    <option value="off" data-fa="خاموش" data-en="Off">خاموش</option>
+                  </select>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmEmojiMakeBtn" data-fa="ساختن عکس ایموجی ✨" data-en="Make emoji photo ✨">ساختن عکس ایموجی ✨</button>
+                <button type="button" class="success" id="fmEmojiDownloadBtn" disabled data-fa="دانلود عکس ایموجی با اندازه اصلی" data-en="Download emoji photo at original size">دانلود عکس ایموجی با اندازه اصلی</button>
+                <button type="button" class="success" id="fmEmojiCopyBtn" disabled data-fa="کپی متن ایموجی‌ها" data-en="Copy emoji text">کپی متن ایموجی‌ها</button>
+                <button type="button" class="fm-info" id="fmEmojiTxtBtn" disabled data-fa="دانلود متن ایموجی‌ها (TXT)" data-en="Download emoji text (TXT)">دانلود متن ایموجی‌ها (TXT)</button>
+                <button type="button" class="fm-danger" id="fmEmojiClearBtn" data-fa="پاک کردن عکس و نتیجه" data-en="Clear photo and result">پاک کردن عکس و نتیجه</button>
+              </div>
+              <div id="fmEmojiMeta" class="result-box" hidden dir="auto"></div>
+              <div class="compare-grid fm-emoji-previews">
+                <figure>
+                  <figcaption data-fa="عکس اصلی" data-en="Original photo">عکس اصلی</figcaption>
+                  <img id="fmEmojiOriginal" alt="" hidden />
+                </figure>
+                <figure>
+                  <figcaption data-fa="نتیجه ایموجی — برای دیدن ایموجی‌ها زوم کن" data-en="Emoji result — zoom in to see the emojis">نتیجه ایموجی — برای دیدن ایموجی‌ها زوم کن</figcaption>
+                  <img id="fmEmojiResult" alt="" hidden />
+                </figure>
+              </div>
+              <label for="fmEmojiText" data-fa="متن ایموجی‌ها" data-en="Emoji text">متن ایموجی‌ها</label>
+              <textarea id="fmEmojiText" dir="ltr" rows="6" readonly data-fa-ph="بعد از ساختن، متن ایموجی‌ها اینجا میاد…" data-en-ph="Emoji text will appear here after making…" placeholder="بعد از ساختن، متن ایموجی‌ها اینجا میاد…"></textarea>
+              <div id="fmEmojiStatus" class="status" aria-live="polite"></div>
             </section>
           </div>
         </section>
@@ -5169,7 +5230,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6.2 — پنل آفلاین Miadfm": "FM Panel Offline v6.2 — Miadfm Offline Panel",
+        "FM Panel Offline v6.3 — پنل آفلاین Miadfm": "FM Panel Offline v6.3 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5281,7 +5342,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6.2 — Miadfm": "FM Panel Offline v6.2 — Miadfm",
+        "FM Panel Offline v6.3 — Miadfm": "FM Panel Offline v6.3 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5696,7 +5757,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6.2 — Miadfm Offline Panel" : "FM Panel Offline v6.2 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.3 — Miadfm Offline Panel" : "FM Panel Offline v6.3 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -6055,8 +6116,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.2</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>53</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.3</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>54</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -9159,7 +9220,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶٫۲ • ۵۳ ابزار • کاملاً آفلاین", "✨ Version 6.2 • 53 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۳ • ۵۴ ابزار • کاملاً آفلاین", "✨ Version 6.3 • 54 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -9182,7 +9243,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     { id: "media", fa: "🎬 مدیا", en: "🎬 Media", cats: [
       { id: "pdf", fa: "PDF", en: "PDF" }, { id: "video", fa: "ویدیو و صدا", en: "Video & Audio" },
       { id: "subtitle", fa: "زیرنویس و لیریک", en: "Subtitles & Lyrics" },
-      { id: "files", fa: "فایل و زیپ", en: "Files & ZIP" } ] }
+      { id: "files", fa: "فایل و زیپ", en: "Files & ZIP" },
+      { id: "emoji", fa: "ایموجی", en: "Emoji" } ] }
   ];
   // card indexes in v5.9 order + 44 frames + 45 subtitle
   const ITEMS = [
@@ -9207,7 +9269,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { fa: "مقایسه دو متن", en: "Compare texts", cards: [21] },
       { fa: "فینگلیش", en: "Finglish", cards: [52] } ] } },
     { sec: "text", cat: "notes", cards: [22, 23] },
-    { sec: "text", cat: "fun", cards: [24, 27, 50] },
+    { sec: "text", cat: "fun", cards: [27, 50] },
     { sec: "image", cat: "editimg", cards: [30, 31] },
     { sec: "image", cat: "color", pkg: { fa: "🎨 رنگ", en: "🎨 Color", tabs: [
       { fa: "ابزار رنگ", en: "Color tools", cards: [33] }, { fa: "پالت و قطره‌چکان از عکس", en: "Palette & eyedropper", cards: [34] } ] } },
@@ -9220,7 +9282,10 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { fa: "PDF به عکس", en: "PDF to images", cards: [42] } ] } },
     { sec: "media", cat: "video", cards: [44, 43, 49, 51] },
     { sec: "media", cat: "subtitle", cards: [45] },
-    { sec: "media", cat: "files", cards: [47] }
+    { sec: "media", cat: "files", cards: [47] },
+    { sec: "media", cat: "emoji", pkg: { fa: "😀 ایموجی", en: "😀 Emoji", tabs: [
+      { fa: "ایموجی‌پیکر", en: "Emoji Picker", cards: [24] },
+      { fa: "تبدیل عکس به ایموجی", en: "Photo to Emoji", cards: [53] } ] } }
   ];
   const allCards = $$("#pagesTrack .card");
   const cardMeta = new Map(); // card -> {sec,cat,pkgEl,tabIndex}
@@ -9369,7 +9434,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["ضبط صدا اجازه میکروفون و اتصال امن می‌خواد؛ روی فایل آفلاین باز نمی‌شه و باید از لینک امن یا برنامه نصب‌شده استفاده کنی. صدا فقط روی دستگاه خودت می‌مونه.", "Recording needs microphone permission and a secure connection; it cannot open from an offline file, so use the secure link or installed app. Audio stays only on your device."],
     ["انتخاب با تصادفی‌ساز امن مرورگر انجام می‌شه؛ اگه برنده تکراری رو خاموش کنی، هر اسم حداکثر یک بار برنده می‌شه.", "Winners are picked with the browser secure random generator; with repeats off, each name can win at most once."],
     ["صداها از گوشی و مرورگر میان؛ اگه روی دستگاهت صدای فارسی نباشه، متن فارسی خودش پشت صحنه فینگلیش می‌شه و با صدای انگلیسی خوانده می‌شه. خواندن فقط پخش می‌شه و فایل صدا دانلود نمی‌شه.", "Voices come from your phone and browser; if your device has no Persian voice, Persian text is converted to Finglish behind the scenes and read with an English voice. Reading only plays aloud and no audio file is downloaded."],
-    ["با اعراب (َ ِ ُ ّ) تبدیل دقیق می‌شه؛ بدون اعراب با کلمه‌های رایج و قانون‌های معمول حدس زده می‌شه و مصوت کلمه ناآشنا ممکنه اشتباه دربیاد.", "With diacritics (َ ِ ُ ّ) the conversion is exact; without them it guesses from common words and usual rules, so an unfamiliar word may get a wrong vowel."]
+    ["با اعراب (َ ِ ُ ّ) تبدیل دقیق می‌شه؛ بدون اعراب با کلمه‌های رایج و قانون‌های معمول حدس زده می‌شه و مصوت کلمه ناآشنا ممکنه اشتباه دربیاد.", "With diacritics (َ ِ ُ ّ) the conversion is exact; without them it guesses from common words and usual rules, so an unfamiliar word may get a wrong vowel."],
+    ["خروجی دقیقاً هم‌اندازه و تا حد ممکن هم‌فرمت عکس اصلیه؛ از دور شبیه خود عکسه و وقتی زوم کنی ایموجی‌های سازنده‌اش دیده می‌شن. GIF متحرک با این روش ساخته نمی‌شه و خروجی‌اش ثابت PNG می‌شه.", "The output is exactly the original size and, where possible, the same format; from far it looks like the photo and zooming in reveals the emojis it is made of. Animated GIF cannot be made this way, so its output is a still PNG."]
   ];
   function paintFootnotes() {
     allCards.forEach((card, i) => {
@@ -10981,6 +11047,235 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   });
   window.FMFinglish = { convert };
   update();
+})();
+
+</script>
+<script>
+/* FM Panel Offline v6.3: photo to emoji, fully offline */
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fileEl = $("fmEmojiFile"); if (!fileEl) return;
+  const colsEl = $("fmEmojiCols"), sensEl = $("fmEmojiSens"), contrastEl = $("fmEmojiContrast");
+  const ditherEl = $("fmEmojiDither"), aspectEl = $("fmEmojiKeepAspect");
+  const makeBtn = $("fmEmojiMakeBtn"), dlBtn = $("fmEmojiDownloadBtn"), copyBtn = $("fmEmojiCopyBtn");
+  const txtBtn = $("fmEmojiTxtBtn"), clearBtn = $("fmEmojiClearBtn");
+  const origImg = $("fmEmojiOriginal"), resultImg = $("fmEmojiResult"), textEl = $("fmEmojiText");
+  const metaEl = $("fmEmojiMeta"), statusEl = $("fmEmojiStatus");
+  const isEn = () => document.documentElement.lang === "en";
+  const T = (fa, en) => isEn() ? en : fa;
+  let state = null; // {img,w,h,type,name,url}
+  let outBlob = null, outName = "", outType = "", emojiText = "";
+
+  // emoji + representative RGB
+  const PALETTE = [
+    ["⬛",20,20,20],["⬜",245,245,245],["🟥",220,38,38],["🟧",249,115,22],["🟨",250,204,21],
+    ["🟩",34,197,94],["🟦",37,99,235],["🟪",147,51,234],["🟫",120,72,40],["❤️",225,29,72],
+    ["🧡",251,146,60],["💛",253,224,71],["💚",74,222,128],["💙",96,165,250],["💜",192,132,252],
+    ["🖤",38,38,38],["🤍",255,255,255],["🤎",146,64,14],["🩷",249,168,212],["🩵",125,211,252],
+    ["🩶",156,163,175],["🔴",239,68,68],["🟠",245,158,11],["🟡",234,179,8],["🟢",22,163,74],
+    ["🔵",29,78,216],["🟣",124,58,237],["⚫",55,65,81],["⚪",229,231,235],["🍎",185,28,28],
+    ["🍊",234,88,12],["🍋",254,240,138],["🍌",253,224,71],["🍇",109,40,217],["🫐",67,56,202],
+    ["🍓",220,38,38],["🥝",132,204,22],["🥑",77,124,15],["🌲",21,101,52],["🌊",2,132,199],
+    ["☀️",250,204,21],["🌙",254,249,195],["⭐",253,224,71],["🌸",251,207,232],["🌹",190,18,60],
+    ["🍑",254,215,170],["🍒",159,18,57],["🥕",249,115,22],["🍆",88,28,135],["🧊",186,230,253],
+    ["🔥",234,88,12],["💧",56,189,248],["🌿",74,222,128],["🍂",180,83,9],["🪵",120,72,40]
+  ];
+
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg || "";
+    statusEl.className = "status" + (msg ? (ok ? " success" : " error") : "");
+  }
+  function syncLabels() {
+    $("fmEmojiColsVal").textContent = colsEl.value;
+    $("fmEmojiSensVal").textContent = sensEl.value + "%";
+    $("fmEmojiContrastVal").textContent = contrastEl.value + "%";
+  }
+  [colsEl, sensEl, contrastEl].forEach(el => el.addEventListener("input", syncLabels));
+  syncLabels();
+
+  function resetOutput() {
+    outBlob = null; emojiText = ""; textEl.value = "";
+    resultImg.hidden = true; resultImg.removeAttribute("src");
+    dlBtn.disabled = copyBtn.disabled = txtBtn.disabled = true;
+  }
+  function clearAll() {
+    if (state && state.url) URL.revokeObjectURL(state.url);
+    state = null; fileEl.value = "";
+    origImg.hidden = true; origImg.removeAttribute("src");
+    metaEl.hidden = true; metaEl.textContent = "";
+    resetOutput(); setStatus("");
+  }
+  clearBtn.addEventListener("click", clearAll);
+
+  fileEl.addEventListener("change", () => {
+    const f = fileEl.files && fileEl.files[0];
+    resetOutput();
+    if (!f) return;
+    if (!/^image\/(jpeg|png|gif|webp)$/.test(f.type)) {
+      setStatus(T("فقط عکس JPG، PNG، GIF یا WebP انتخاب کن.", "Choose a JPG, PNG, GIF or WebP photo only."), false);
+      return;
+    }
+    if (f.size > 25 * 1024 * 1024) {
+      setStatus(T("عکس خیلی بزرگه؛ فایل حداکثر ۲۵ مگابایت باشه تا گوشی هنگ نکنه.", "Photo is too large; keep the file under 25 MB so the phone does not freeze."), false);
+      return;
+    }
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h || w > 8000 || h > 8000 || w * h > 32000000) {
+        URL.revokeObjectURL(url);
+        setStatus(T("ابعاد عکس خیلی بزرگه؛ حداکثر هر ضلع ۸۰۰۰ پیکسل و مجموع ۳۲ مگاپیکسل تا گوشی هنگ نکنه.", "Photo dimensions are too large; max 8000 px per side and 32 megapixels so the phone does not freeze."), false);
+        return;
+      }
+      if (state && state.url) URL.revokeObjectURL(state.url);
+      state = { img, w, h, type: f.type, name: f.name, url };
+      origImg.src = url; origImg.hidden = false;
+      metaEl.hidden = false;
+      metaEl.textContent = T(
+        `عکس اصلی: ${w}×${h} پیکسل • خروجی دقیقاً با همین ابعاد ساخته می‌شه.`,
+        `Original: ${w}×${h} px • output is made at exactly the same size.`);
+      setStatus(T("عکس آماده‌ست؛ تنظیم‌ها رو انتخاب کن و «ساختن عکس ایموجی» رو بزن ✨", "Photo ready; pick settings and press “Make emoji photo” ✨"), true);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); setStatus(T("این عکس خوانده نشد؛ یه فایل دیگه امتحان کن.", "This photo could not be read; try another file."), false); };
+    img.src = url;
+  });
+
+  function nearest(r, g, b, sens) {
+    let best = PALETTE[0], bestScore = Infinity;
+    const lumW = 1 - sens / 100; // low sensitivity cares more about brightness
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    for (const p of PALETTE) {
+      const dr = r - p[1], dg = g - p[2], db = b - p[3];
+      const dl = lum - (0.299 * p[1] + 0.587 * p[2] + 0.114 * p[3]);
+      const score = dr * dr + dg * dg + db * db + lumW * 900 * dl * dl / 100;
+      if (score < bestScore) { bestScore = score; best = p; }
+    }
+    return best;
+  }
+
+  async function make() {
+    if (!state) { setStatus(T("اول یه عکس انتخاب کن.", "Choose a photo first."), false); return; }
+    makeBtn.disabled = true;
+    setStatus(T("در حال ساختن عکس ایموجی…", "Making the emoji photo…"), true);
+    await new Promise(r => setTimeout(r, 30));
+    try {
+      const { img, w, h } = state;
+      const cols = Math.max(10, Math.min(200, parseInt(colsEl.value, 10) || 80));
+      const rows = aspectEl.value === "on" ? Math.max(1, Math.round(cols * h / w)) : cols;
+      const sens = parseInt(sensEl.value, 10) || 0;
+      const contrast = (parseInt(contrastEl.value, 10) || 100) / 100;
+      const dither = ditherEl.value === "on";
+
+      const sample = document.createElement("canvas");
+      sample.width = cols; sample.height = rows;
+      const sctx = sample.getContext("2d", { willReadFrequently: true });
+      sctx.drawImage(img, 0, 0, cols, rows);
+      const data = sctx.getImageData(0, 0, cols, rows).data;
+      const px = new Float32Array(cols * rows * 4);
+      for (let i = 0; i < cols * rows; i++) {
+        for (let c = 0; c < 3; c++) {
+          let v = data[i * 4 + c];
+          v = ((v / 255 - 0.5) * contrast + 0.5) * 255;
+          // sensitivity also boosts saturation a little at high values
+          px[i * 4 + c] = v;
+        }
+        const avg = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3;
+        const sat = 0.75 + sens / 200; // 0.75 .. 1.25
+        for (let c = 0; c < 3; c++) px[i * 4 + c] = avg + (px[i * 4 + c] - avg) * sat;
+        px[i * 4 + 3] = data[i * 4 + 3];
+      }
+
+      const out = document.createElement("canvas");
+      out.width = w; out.height = h; // exactly original size
+      const ctx = out.getContext("2d");
+      const cellW = w / cols, cellH = h / rows;
+      const fontSize = Math.max(6, Math.min(cellW, cellH) * 0.98);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = fontSize + "px \"Apple Color Emoji\",\"Segoe UI Emoji\",\"Noto Color Emoji\",sans-serif";
+      const lines = [];
+      for (let y = 0; y < rows; y++) {
+        let line = "";
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const a = px[i * 4 + 3] / 255;
+          const r = Math.max(0, Math.min(255, px[i * 4]));
+          const g = Math.max(0, Math.min(255, px[i * 4 + 1]));
+          const b = Math.max(0, Math.min(255, px[i * 4 + 2]));
+          const p = a < 0.08 ? ["⬜", 255, 255, 255] : nearest(r, g, b, sens);
+          line += p[0];
+          // cell background = sampled color, emoji glyph on top: zoom reveals emojis
+          ctx.fillStyle = `rgba(${r|0},${g|0},${b|0},${a})`;
+          ctx.fillRect(x * cellW, y * cellH, Math.ceil(cellW), Math.ceil(cellH));
+          if (a >= 0.08) ctx.fillText(p[0], x * cellW + cellW / 2, y * cellH + cellH / 2 + fontSize * 0.04);
+          if (dither) {
+            const er = r - p[1], eg = g - p[2], eb = b - p[3];
+            const spread = [[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]];
+            for (const [dx, dy, f] of spread) {
+              const nx = x + dx, ny = y + dy;
+              if (nx < 0 || nx >= cols || ny >= rows) continue;
+              const j = (ny * cols + nx) * 4;
+              px[j] += er * f; px[j + 1] += eg * f; px[j + 2] += eb * f;
+            }
+          }
+        }
+        lines.push(line);
+      }
+      emojiText = lines.join("\n");
+      textEl.value = emojiText;
+
+      let type = state.type, ext = "png", note = "";
+      if (type === "image/jpeg") ext = "jpg";
+      else if (type === "image/webp") ext = "webp";
+      else if (type === "image/gif") { type = "image/png"; ext = "png"; note = T(" GIF متحرک با این روش ساخته نمی‌شه، پس خروجی ثابت PNG شد.", " Animated GIF cannot be made this way, so the output is a still PNG."); }
+      else { type = "image/png"; ext = "png"; }
+      const base = (state.name || "photo").replace(/\.[^.]+$/, "") || "photo";
+      outName = base + "-emoji." + ext; outType = type;
+      outBlob = await new Promise(res => out.toBlob(res, type, 0.92));
+      if (!outBlob || (type === "image/webp" && outBlob.type !== "image/webp")) {
+        outBlob = await new Promise(res => out.toBlob(res, "image/png"));
+        outType = "image/png"; outName = base + "-emoji.png";
+        note += T(" مرورگر خروجی WebP نداد، پس PNG شد.", " The browser could not export WebP, so it became PNG.");
+      }
+      resultImg.src = URL.createObjectURL(outBlob);
+      resultImg.hidden = false;
+      resultImg.dataset.w = w; resultImg.dataset.h = h; resultImg.dataset.type = outType;
+      metaEl.hidden = false;
+      metaEl.textContent = T(
+        `خروجی: ${w}×${h} پیکسل، دقیقاً هم‌اندازه عکس اصلی • ${cols}×${rows} ایموجی • قالب ${ext.toUpperCase()}`,
+        `Output: ${w}×${h} px, exactly the original size • ${cols}×${rows} emojis • ${ext.toUpperCase()} format`);
+      dlBtn.disabled = copyBtn.disabled = txtBtn.disabled = false;
+      setStatus(T("ساخته شد ✨ روی نتیجه زوم کن تا ایموجی‌ها رو ببینی.", "Done ✨ Zoom into the result to see the emojis.") + note, true);
+    } catch (e) {
+      setStatus(T("ساختن عکس ایموجی نشد؛ تعداد ایموجی در عرض رو کمتر کن یا عکس کوچیک‌تری امتحان کن.", "Could not make the emoji photo; lower emojis across or try a smaller photo."), false);
+    } finally { makeBtn.disabled = false; }
+  }
+  makeBtn.addEventListener("click", make);
+
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  dlBtn.addEventListener("click", () => { if (outBlob) download(outBlob, outName); });
+  txtBtn.addEventListener("click", () => {
+    if (emojiText) download(new Blob([emojiText], { type: "text/plain;charset=utf-8" }), "fm-emoji-photo.txt");
+  });
+  copyBtn.addEventListener("click", async () => {
+    if (!emojiText) return;
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(emojiText); ok = true; } catch (e) {}
+    }
+    if (!ok) {
+      textEl.focus(); textEl.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+    }
+    setStatus(ok ? T("متن ایموجی‌ها کپی شد ✅", "Emoji text copied ✅")
+                 : T("کپی نشد؛ متن رو دستی انتخاب و کپی کن.", "Copy failed; select and copy the text manually."), ok);
+  });
 })();
 
 </script>

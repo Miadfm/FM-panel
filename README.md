@@ -1,8 +1,8 @@
-# 🔐 FM Panel Offline v6.2 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v6.3 — Miadfm Offline Tools
 
-**53 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**54 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 6.2 — Bilingual English / Persian**
+**Version 6.3 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -11,6 +11,11 @@
 | Mobile — dark | Mobile — light |
 | --- | --- |
 | <img src="screenshots/mobile-dark.png" alt="FM Panel Offline on mobile, dark theme" width="300" /> | <img src="screenshots/mobile-light.png" alt="FM Panel Offline on mobile, light theme" width="300" /> |
+
+## What's new in v6.3
+- 🖼️ **New: photo to emoji** — turn a photo into an emoji mosaic that downloads at the **exact same size and format as the original** (JPG/PNG/WebP); from a distance it looks like the photo, and when you zoom in you can see the emojis it is made of. Adjust emoji count across the width, color sensitivity, contrast and dithering, and copy the emoji text or download it as TXT. GIFs download as a still PNG, and the tool says so clearly
+- 😀 **Emoji package in Media** — the emoji picker moved out of Text and now sits with photo-to-emoji in one tidy two-tab Emoji package under Media
+- 🧮 Now **54 offline tools** in five sections; the exact approved jewel PWA icon (royal purple, gold lock) is unchanged
 
 ## What's new in v6.2
 - 🗣️ **New: text to speech** — type Persian or English, pick a device voice, adjust speed and pitch, play, pause and stop. If your device has no Persian voice, the panel quietly converts your Persian text to Finglish behind the scenes and reads it with an English voice, so it still sounds close; your text in the box stays untouched
@@ -42,9 +47,9 @@
 ## Sections
 - **🔐 Security** — Hashing (text & file in one card, hash comparison), Encryption (ciphers & encoding, the personal *Miad Cipher*, FM Obfuscator, real AES-GCM text & file encryption), Password & ID (password generator, UUID generator), Config (spoof config converter for VLESS/Trojan/VMESS, config list organizer with dedupe, ordered remarks and base64 subscription export)
 - **🧮 Calculator** — Converters (unit, file size, number base, number to Persian words), Time & date (Unix time, hours/minutes/seconds, date difference & age, Jalali ↔️ Gregorian), Health & percent (percentages, BMI with healthy weight range), Cooking (cups/spoons ↔️ grams for 20 ingredients, recipe scaling by servings)
-- **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, Persian to Finglish, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (emoji picker, Persian/English typing speed test, random picker)
+- **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, Persian to Finglish, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (Persian/English typing speed test, random picker)
 - **🖼️ Image** — Photo editing (resize/compress/convert, advanced editor), Color (color tools, palette & eyedropper from a photo), QR (generate, scan, Wi-Fi & contact-card QR), Photo privacy (metadata cleaner, hide text in an image, image ↔️ Base64)
-- **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion), Files & ZIP (ZIP maker & opener), voice recorder and text to speech (with automatic Finglish fallback when no Persian voice exists) in Video & audio
+- **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion), Files & ZIP (ZIP maker & opener), voice recorder and text to speech (with automatic Finglish fallback when no Persian voice exists) in Video & audio, Emoji (emoji picker and photo-to-emoji with same-size, same-format download)
 
 ## Highlights
 - 📦 **Single file** — even the fonts are embedded; zero network requests
@@ -70,11 +75,16 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v6.2 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v6.3 — ابزارهای آفلاین Miadfm
 
-**53 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**54 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 6.2 — دوزبانه انگلیسی / فارسی**
+**نسخه 6.3 — دوزبانه انگلیسی / فارسی**
+
+## تازه‌های نسخه 6.3
+- 🖼️ **تازه: تبدیل عکس به ایموجی** — عکس رو به موزاییک ایموجی تبدیل کن و با **همون ابعاد و فرمت عکس اصلی** دانلود بگیر (JPG و PNG و WebP)؛ از دور شبیه خود عکسه و وقتی زوم می‌کنی ایموجی‌های سازنده‌ش دیده می‌شن. تعداد ایموجی در عرض، حساسیت رنگ، کنتراست و Dithering قابل تنظیمه و متن ایموجی‌ها رو می‌تونی کپی کنی یا TXT بگیری. GIF خروجی ثابت PNG می‌شه و ابزار شفاف می‌گه
+- 😀 **پکیج ایموجی در مدیا** — ایموجی‌پیکر از بخش متن منتقل شد و حالا کنار تبدیل عکس به ایموجی در یه پکیج خلوت دوتبی «ایموجی» زیر مدیاست
+- 🧮 حالا **54 ابزار آفلاین** در پنج بخش؛ آیکون جواهری دقیق نمونه تأییدشده (بنفش سلطنتی با قفل طلایی) دست نخورده
 
 ## تازه‌های نسخه 6.2
 - 🗣️ **تازه: تبدیل متن به گفتار** — فارسی یا انگلیسی بنویس، صدای دستگاه رو انتخاب کن، سرعت و تن صدا رو تنظیم کن و پخش و مکث و توقف بزن. اگه دستگاهت صدای فارسی نداشته باشه، پنل خودش پشت صحنه متن فارسی رو فینگلیش می‌کنه و با صدای انگلیسی می‌خونه تا تقریباً درست شنیده بشه؛ متن توی کادر دست نمی‌خوره
@@ -106,9 +116,9 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 ## بخش‌ها
 - **🔐 امنیت** — هش (متن و فایل در یک کادر، مقایسه دو هش)، رمزنگاری (مجموعه رمزنگاری و کدگذاری، **رمز میعاد**، مخدوش‌گر FM و رمزنگاری واقعی متن و فایل با AES-GCM)، رمز و شناسه (تولیدکننده رمز عبور و مولد UUID)، کانفیگ (مبدل کانفیگ اسپوف برای VLESS و Trojan و VMESS و مرتب‌ساز لیست کانفیگ با حذف تکراری و ریمارک مرتب و خروجی ساب base64)
 - **🧮 محاسبه** — مبدل‌ها (واحد، حجم فایل، مبنای عدد و عدد به حروف فارسی)، زمان و تاریخ (یونیکس، ساعت و دقیقه و ثانیه، اختلاف تاریخ و سن و شمسی ↔️ میلادی)، سلامت و درصد (درصد و BMI با محدوده وزن سالم)، آشپزی (پیمانه و قاشق ↔️ گرم برای ۲۰ ماده و مقیاس دستور با تعداد نفر)
-- **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، فارسی به فینگلیش، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (ایموجی‌پیکر، تست سرعت تایپ فارسی و انگلیسی و قرعه‌کشی)
+- **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، فارسی به فینگلیش، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (تست سرعت تایپ فارسی و انگلیسی و قرعه‌کشی)
 - **🖼️ تصویر** — ویرایش عکس (تغییر اندازه و تبدیل و ویرایشگر پیشرفته)، رنگ (ابزار رنگ و پالت و قطره‌چکان از روی عکس)، QR (ساخت، اسکن و وای‌فای و کارت تماس)، حریم خصوصی عکس (پاک‌کن متادیتا، مخفی‌کردن متن در عکس و تصویر ↔️ Base64)
-- **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)، فایل و زیپ (زیپ‌ساز و بازکننده زیپ) و ضبط صدا و تبدیل متن به گفتار (با فینگلیش خودکار وقتی صدای فارسی نیست) در ویدیو و صدا
+- **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)، فایل و زیپ (زیپ‌ساز و بازکننده زیپ) و ضبط صدا و تبدیل متن به گفتار (با فینگلیش خودکار وقتی صدای فارسی نیست) در ویدیو و صدا و ایموجی (ایموجی‌پیکر و تبدیل عکس به ایموجی با دانلود هم‌ابعاد و هم‌فرمت)
 
 ## ویژگی‌ها
 - 📦 **یک فایل تکی** — فونت‌ها هم داخل خود فایلن؛ هیچ درخواست اینترنتی انجام نمی‌شه

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6.1 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.2 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6.1 — 51 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.2 — 53 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1024,6 +1024,13 @@ button.fm-small{padding:7px 14px;font-size:.92em}
 .fm-winners{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .fm-winner{padding:12px 16px;border-radius:16px;font-size:1.15rem;font-weight:800;text-align:center;background:linear-gradient(140deg,rgba(245,197,66,.28),rgba(245,197,66,.10));border:1px solid rgba(245,197,66,.55);overflow-wrap:anywhere}
 .fm-winner.spinning{opacity:.75;font-weight:600}
+
+</style>
+<style>
+/* FM Panel Offline v6.2 additions: text to speech */
+.fm-tts-count{opacity:.75;font-size:.9em;margin:4px 2px 10px}
+#fmTtsVoice{width:100%}
+#fmTtsRate,#fmTtsPitch{width:100%;accent-color:var(--fm-accent,#8b5cf6)}
 
 </style>
 </head>
@@ -2374,6 +2381,44 @@ button.fm-small{padding:7px 14px;font-size:.92em}
               </div>
               <div id="fmLotteryStatus" class="status" aria-live="polite"></div>
               <div id="fmLotteryWinners" class="fm-winners" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmTtsCard">
+              <h2 data-fa="🗣️ تبدیل متن به گفتار" data-en="🗣️ Text to Speech">🗣️ تبدیل متن به گفتار</h2>
+              <label for="fmTtsText" data-fa="متنی که می‌خواهی خوانده شود" data-en="Text you want read aloud">متنی که می‌خواهی خوانده شود</label>
+              <textarea id="fmTtsText" dir="auto" rows="5" data-fa-ph="متن فارسی یا انگلیسی رو اینجا بنویس…" data-en-ph="Write Persian or English text here…" placeholder="متن فارسی یا انگلیسی رو اینجا بنویس…"></textarea>
+              <div id="fmTtsCount" class="fm-tts-count" aria-live="polite"></div>
+              <label for="fmTtsVoice" data-fa="انتخاب صدا از صداهای دستگاه" data-en="Choose a voice from your device">انتخاب صدا از صداهای دستگاه</label>
+              <select id="fmTtsVoice"></select>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmTtsRate"><span data-fa="سرعت گفتار" data-en="Speech speed">سرعت گفتار</span>: <b id="fmTtsRateVal" dir="ltr">1.0×</b></label>
+                  <input id="fmTtsRate" type="range" min="0.5" max="2" step="0.1" value="1" />
+                </div>
+                <div>
+                  <label for="fmTtsPitch"><span data-fa="تن صدا" data-en="Voice pitch">تن صدا</span>: <b id="fmTtsPitchVal" dir="ltr">1.0</b></label>
+                  <input id="fmTtsPitch" type="range" min="0" max="2" step="0.1" value="1" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmTtsPlayBtn" data-fa="خواندن متن ▶️" data-en="Read the text ▶️">خواندن متن ▶️</button>
+                <button type="button" class="fm-info" id="fmTtsPauseBtn" disabled data-fa="مکث خواندن" data-en="Pause reading">مکث خواندن</button>
+                <button type="button" class="fm-ok" id="fmTtsResumeBtn" disabled data-fa="ادامه خواندن" data-en="Resume reading">ادامه خواندن</button>
+                <button type="button" class="fm-danger" id="fmTtsStopBtn" disabled data-fa="توقف خواندن" data-en="Stop reading">توقف خواندن</button>
+                <button type="button" class="fm-ghost" id="fmTtsClearBtn" data-fa="پاک کردن متن" data-en="Clear the text">پاک کردن متن</button>
+              </div>
+              <div id="fmTtsStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmFinglishCard">
+              <h2 data-fa="✍️ فارسی به فینگلیش" data-en="✍️ Persian to Finglish">✍️ فارسی به فینگلیش</h2>
+              <label for="fmFinglishInput" data-fa="متن فارسی (با اعراب دقیق‌تر می‌شود)" data-en="Persian text (diacritics make it exact)">متن فارسی (با اعراب دقیق‌تر می‌شود)</label>
+              <textarea id="fmFinglishInput" dir="rtl" rows="4" data-fa-ph="سلام من عباس هستم" data-en-ph="سلام من عباس هستم" placeholder="سلام من عباس هستم"></textarea>
+              <label for="fmFinglishOutput" data-fa="خروجی فینگلیش" data-en="Finglish output">خروجی فینگلیش</label>
+              <textarea id="fmFinglishOutput" dir="ltr" rows="4" readonly data-fa-ph="Salam man abbas hastam" data-en-ph="Salam man abbas hastam" placeholder="Salam man abbas hastam"></textarea>
+              <div class="actions">
+                <button type="button" class="fm-ok" id="fmFinglishCopyBtn" data-fa="کپی کردن خروجی فینگلیش" data-en="Copy the Finglish output">کپی کردن خروجی فینگلیش</button>
+                <button type="button" class="fm-ghost" id="fmFinglishClearBtn" data-fa="پاک کردن متن" data-en="Clear the text">پاک کردن متن</button>
+              </div>
+              <div id="fmFinglishStatus" class="status" aria-live="polite"></div>
             </section>
           </div>
         </section>
@@ -5124,7 +5169,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6.1 — پنل آفلاین Miadfm": "FM Panel Offline v6.1 — Miadfm Offline Panel",
+        "FM Panel Offline v6.2 — پنل آفلاین Miadfm": "FM Panel Offline v6.2 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5236,7 +5281,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6.1 — Miadfm": "FM Panel Offline v6.1 — Miadfm",
+        "FM Panel Offline v6.2 — Miadfm": "FM Panel Offline v6.2 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5651,7 +5696,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6.1 — Miadfm Offline Panel" : "FM Panel Offline v6.1 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.2 — Miadfm Offline Panel" : "FM Panel Offline v6.2 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -6010,8 +6055,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.1</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>51</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.2</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>53</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -9114,7 +9159,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶٫۱ • ۵۱ ابزار • کاملاً آفلاین", "✨ Version 6.1 • 51 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۲ • ۵۳ ابزار • کاملاً آفلاین", "✨ Version 6.2 • 53 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -9159,7 +9204,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { fa: "اصلاح متن", en: "Fix text", cards: [28, 29] },
       { fa: "ابزارهای متن", en: "Text tools", cards: [20] },
       { fa: "مرتب و برعکس", en: "Sort & reverse", cards: [25, 26] },
-      { fa: "مقایسه دو متن", en: "Compare texts", cards: [21] } ] } },
+      { fa: "مقایسه دو متن", en: "Compare texts", cards: [21] },
+      { fa: "فینگلیش", en: "Finglish", cards: [52] } ] } },
     { sec: "text", cat: "notes", cards: [22, 23] },
     { sec: "text", cat: "fun", cards: [24, 27, 50] },
     { sec: "image", cat: "editimg", cards: [30, 31] },
@@ -9172,7 +9218,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     { sec: "media", cat: "pdf", pkg: { fa: "📑 PDF", en: "📑 PDF", tabs: [
       { fa: "ابزار PDF", en: "PDF tools", cards: [40] }, { fa: "استخراج متن از PDF", en: "Extract PDF text", cards: [41] },
       { fa: "PDF به عکس", en: "PDF to images", cards: [42] } ] } },
-    { sec: "media", cat: "video", cards: [44, 43, 49] },
+    { sec: "media", cat: "video", cards: [44, 43, 49, 51] },
     { sec: "media", cat: "subtitle", cards: [45] },
     { sec: "media", cat: "files", cards: [47] }
   ];
@@ -9321,7 +9367,9 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["ساخت و باز کردن ZIP داخل مرورگر انجام می‌شه؛ فایل رمزدار داخل ZIP بدون رمز باز نمی‌شه و استخراج همه یعنی دانلود تکی هر فایل.", "ZIP creation and extraction happen in the browser; password-protected files inside a ZIP cannot open without the password, and extract-all downloads each file separately."],
     ["وزن هر پیمانه برای هر ماده فرق داره؛ عددها میانگین رایج آشپزی‌ان و برای نتیجه دقیق‌تر ترازو بهتره.", "A cup weighs differently for every ingredient; these are common cooking averages and a scale is better for exact results."],
     ["ضبط صدا اجازه میکروفون و اتصال امن می‌خواد؛ روی فایل آفلاین باز نمی‌شه و باید از لینک امن یا برنامه نصب‌شده استفاده کنی. صدا فقط روی دستگاه خودت می‌مونه.", "Recording needs microphone permission and a secure connection; it cannot open from an offline file, so use the secure link or installed app. Audio stays only on your device."],
-    ["انتخاب با تصادفی‌ساز امن مرورگر انجام می‌شه؛ اگه برنده تکراری رو خاموش کنی، هر اسم حداکثر یک بار برنده می‌شه.", "Winners are picked with the browser secure random generator; with repeats off, each name can win at most once."]
+    ["انتخاب با تصادفی‌ساز امن مرورگر انجام می‌شه؛ اگه برنده تکراری رو خاموش کنی، هر اسم حداکثر یک بار برنده می‌شه.", "Winners are picked with the browser secure random generator; with repeats off, each name can win at most once."],
+    ["صداها از گوشی و مرورگر میان؛ اگه روی دستگاهت صدای فارسی نباشه، متن فارسی خودش پشت صحنه فینگلیش می‌شه و با صدای انگلیسی خوانده می‌شه. خواندن فقط پخش می‌شه و فایل صدا دانلود نمی‌شه.", "Voices come from your phone and browser; if your device has no Persian voice, Persian text is converted to Finglish behind the scenes and read with an English voice. Reading only plays aloud and no audio file is downloaded."],
+    ["با اعراب (َ ِ ُ ّ) تبدیل دقیق می‌شه؛ بدون اعراب با کلمه‌های رایج و قانون‌های معمول حدس زده می‌شه و مصوت کلمه ناآشنا ممکنه اشتباه دربیاد.", "With diacritics (َ ِ ُ ّ) the conversion is exact; without them it guesses from common words and usual rules, so an unfamiliar word may get a wrong vowel."]
   ];
   function paintFootnotes() {
     allCards.forEach((card, i) => {
@@ -10589,6 +10637,350 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     });
     window.FMLottery = { draw, winners: () => winners };
   })();
+})();
+
+</script>
+<script>
+/* FM Panel Offline v6.2 new tool: text to speech (device voices, fully offline) */
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const textEl = $("#fmTtsText"); if (!textEl) return;
+  const voiceEl = $("#fmTtsVoice"), rateEl = $("#fmTtsRate"), pitchEl = $("#fmTtsPitch");
+  const rateVal = $("#fmTtsRateVal"), pitchVal = $("#fmTtsPitchVal");
+  const playBtn = $("#fmTtsPlayBtn"), pauseBtn = $("#fmTtsPauseBtn"),
+        resumeBtn = $("#fmTtsResumeBtn"), stopBtn = $("#fmTtsStopBtn"),
+        clearBtn = $("#fmTtsClearBtn"), status = $("#fmTtsStatus"), countEl = $("#fmTtsCount");
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fa");
+  const T = (fa, en) => (lang() === "en" ? en : fa);
+  const faNum = n => lang() === "en" ? String(n) : String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const synth = window.speechSynthesis || null;
+  let voices = [], state = "idle"; // idle | speaking | paused
+  let userPickedVoice = false;
+  const voiceLang = v => ((v && v.lang) || "").toLowerCase();
+  const isFaVoice = v => voiceLang(v).startsWith("fa");
+  const isEnVoice = v => voiceLang(v).startsWith("en");
+  const hasFaText = t => /[؀-ۿ]/.test(t);
+
+  function setState(s) {
+    state = s;
+    playBtn.disabled = s !== "idle" || !synth || !voices.length;
+    pauseBtn.disabled = s !== "speaking";
+    resumeBtn.disabled = s !== "paused";
+    stopBtn.disabled = s === "idle";
+    textEl.dataset.state = s;
+  }
+  function updateCount() {
+    countEl.textContent = T(faNum(textEl.value.length) + " نویسه", faNum(textEl.value.length) + " characters");
+  }
+  function updateSliders() {
+    rateVal.textContent = Number(rateEl.value).toFixed(1) + "×";
+    pitchVal.textContent = Number(pitchEl.value).toFixed(1);
+  }
+  function langName(code) {
+    try { return new Intl.DisplayNames([lang() === "en" ? "en" : "fa"], { type: "language" }).of(code) || code; }
+    catch (e) { return code; }
+  }
+  function loadVoices() {
+    if (!synth) {
+      status.textContent = T("این مرورگر تبدیل متن به گفتار رو پشتیبانی نمی‌کنه؛ با Chrome یا Edge امتحان کن.",
+                             "This browser does not support text to speech; try Chrome or Edge.");
+      setState("idle"); return;
+    }
+    voices = synth.getVoices() || [];
+    const prev = voiceEl.value;
+    voiceEl.innerHTML = "";
+    if (!voices.length) {
+      const o = document.createElement("option");
+      o.textContent = T("صدایی روی این دستگاه پیدا نشد", "No voice found on this device");
+      voiceEl.appendChild(o);
+      status.textContent = T("صداها از گوشی و مرورگر میان و روی این دستگاه صدایی پیدا نشد؛ مرورگر یا دستگاه دیگه‌ای رو امتحان کن.",
+                             "Voices come from your phone and browser, and none were found on this device; try another browser or device.");
+      setState(state); return;
+    }
+    const groups = new Map();
+    voices.forEach((v, i) => {
+      const key = (v.lang || "?").toLowerCase();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push([v, i]);
+    });
+    const rank = k => k.startsWith("fa") ? 0 : k.startsWith("en") ? 1 : 2;
+    [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)).forEach(key => {
+      const g = document.createElement("optgroup");
+      g.label = langName(key.split("-")[0]) + " (" + key + ")";
+      groups.get(key).forEach(([v, i]) => {
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = v.name + " — " + v.lang + (v.default ? T(" (پیش‌فرض)", " (default)") : "");
+        g.appendChild(o);
+      });
+      voiceEl.appendChild(g);
+    });
+    if (prev && voices[Number(prev)]) voiceEl.value = prev;
+    else {
+      const fa = voices.findIndex(v => (v.lang || "").toLowerCase().startsWith("fa"));
+      const en = voices.findIndex(v => (v.lang || "").toLowerCase().startsWith("en"));
+      const def = voices.findIndex(v => v.default);
+      voiceEl.value = String(lang() === "fa" && fa >= 0 ? fa : en >= 0 ? en : def >= 0 ? def : 0);
+    }
+    const hasFa = voices.some(v => (v.lang || "").toLowerCase().startsWith("fa"));
+    if (state === "idle") {
+      status.textContent = hasFa
+        ? T(faNum(voices.length) + " صدا روی دستگاهت هست و صدای فارسی هم داری ✅",
+            faNum(voices.length) + " voices on your device, including Persian ✅")
+        : T(faNum(voices.length) + " صدا روی دستگاهت هست، ولی صدای فارسی نداری؛ متن فارسی رو خودم پشت صحنه فینگلیش می‌کنم و با صدای انگلیسی می‌خونمش ✨",
+            faNum(voices.length) + " voices on your device, but no Persian voice; Persian text is converted to Finglish behind the scenes and read with an English voice ✨");
+    }
+    setState(state);
+  }
+  function chunks(text) {
+    const parts = text.replace(/\s+/g, " ").match(/[^.!؟?…\n]+[.!؟?…]*/g) || [text];
+    const out = [];
+    parts.forEach(p => {
+      let s = p.trim();
+      while (s.length > 180) { out.push(s.slice(0, 180)); s = s.slice(180); }
+      if (s) out.push(s);
+    });
+    return out;
+  }
+  playBtn.addEventListener("click", () => {
+    const text = textEl.value.trim();
+    if (!synth || !voices.length) return;
+    if (!text) {
+      status.textContent = T("اول یه متن بنویس تا برات بخونمش 🙂", "Write some text first and I will read it 🙂");
+      textEl.focus(); return;
+    }
+    synth.cancel();
+    let voice = voices[Number(voiceEl.value)] || voices[0];
+    let spokenText = text, finglishNote = false;
+    if (hasFaText(text) && !isFaVoice(voice)) {
+      const faVoice = voices.find(isFaVoice);
+      if (faVoice && !userPickedVoice) {
+        voice = faVoice; // Persian voice exists: read the original text with it
+      } else if (window.FMFinglish && window.FMFinglish.convert) {
+        // No Persian voice (or user picked a non-Persian one): convert behind
+        // the scenes so an English voice can read Persian correctly.
+        spokenText = window.FMFinglish.convert(text);
+        finglishNote = true;
+        if (!userPickedVoice && !isEnVoice(voice)) {
+          voice = voices.find(isEnVoice) || voices.find(v => v.default) || voice;
+        }
+      }
+    }
+    textEl.dataset.spokenText = spokenText;
+    const list = chunks(spokenText);
+    let done = 0;
+    list.forEach(part => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.voice = voice; u.lang = voice.lang;
+      u.rate = Number(rateEl.value); u.pitch = Number(pitchEl.value);
+      u.onend = () => {
+        done++;
+        if (done >= list.length && state !== "idle") {
+          setState("idle");
+          status.textContent = T("خواندن متن تموم شد ✅", "Finished reading ✅");
+        }
+      };
+      u.onerror = e => {
+        if (e.error === "canceled" || e.error === "interrupted") return;
+        setState("idle");
+        status.textContent = T("خواندن متن با خطا روبه‌رو شد؛ صدای دیگه‌ای رو امتحان کن.",
+                               "Reading ran into an error; try another voice.");
+      };
+      synth.speak(u);
+    });
+    setState("speaking");
+    status.textContent = finglishNote
+      ? T("چون صدای فارسی روی دستگاهت نیست، متن رو خودم فینگلیش کردم و با صدای انگلیسی می‌خونمش ✨🗣️",
+          "No Persian voice on your device, so I converted the text to Finglish and am reading it with an English voice ✨🗣️")
+      : T("دارم متن رو می‌خونم… 🗣️", "Reading your text… 🗣️");
+  });
+  pauseBtn.addEventListener("click", () => {
+    if (!synth || state !== "speaking") return;
+    synth.pause(); setState("paused");
+    status.textContent = T("خواندن مکث شد ⏸️", "Reading paused ⏸️");
+  });
+  resumeBtn.addEventListener("click", () => {
+    if (!synth || state !== "paused") return;
+    synth.resume(); setState("speaking");
+    status.textContent = T("ادامه خواندن… 🗣️", "Resuming… 🗣️");
+  });
+  stopBtn.addEventListener("click", () => {
+    if (!synth) return;
+    synth.cancel(); setState("idle");
+    status.textContent = T("خواندن متوقف شد ⏹️", "Reading stopped ⏹️");
+  });
+  clearBtn.addEventListener("click", () => {
+    if (synth) synth.cancel();
+    textEl.value = ""; updateCount(); setState("idle");
+    status.textContent = T("متن پاک شد 🧹", "Text cleared 🧹");
+    textEl.focus();
+  });
+  voiceEl.addEventListener("change", () => { userPickedVoice = true; });
+  textEl.addEventListener("input", updateCount);
+  rateEl.addEventListener("input", updateSliders);
+  pitchEl.addEventListener("input", updateSliders);
+  if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", loadVoices);
+  new MutationObserver(() => { updateCount(); loadVoices(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  updateCount(); updateSliders(); loadVoices();
+  setTimeout(loadVoices, 500);
+})();
+
+/* FM Panel Offline v6.2: Persian to Finglish (diacritic-exact + common-word dictionary) */
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const input = $("#fmFinglishInput"); if (!input) return;
+  const output = $("#fmFinglishOutput"), status = $("#fmFinglishStatus");
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fa");
+  const T = (fa, en) => (lang() === "en" ? en : fa);
+
+  const DICT = Object.fromEntries(("سلام:salam خداحافظ:khodahafez ممنون:mamnun مرسی:mersi لطفا:lotfan بله:bale نه:na آره:are " +
+  "من:man تو:to او:u ما:ma شما:shoma آنها:anha ایشان:ishan این:in آن:an چه:che چرا:chera چطور:chetor کجا:koja کی:key چند:chand " +
+  "امروز:emruz فردا:farda دیروز:diruz الان:alan بعد:bad قبل:ghabl صبح:sobh شب:shab روز:ruz ظهر:zohr عصر:asr " +
+  "خانه:khane مدرسه:madrese دانشگاه:daneshgah کار:kar دوست:dust برادر:baradar خواهر:khahar پدر:pedar مادر:madar " +
+  "پسر:pesar دختر:dokhtar مرد:mard زن:zan بچه:bache بچه‌ها:bacheha غذا:ghaza آب:ab چای:chay نان:nan برنج:berenj " +
+  "گوشت:gusht مرغ:morgh ماهی:mahi میوه:mive سیب:sib کتاب:ketab دفتر:daftar قلم:ghalam شهر:shahr کشور:keshvar " +
+  "ایران:iran تهران:tehran زبان:zaban فارسی:farsi انگلیسی:englisi خوب:khub بد:bad بزرگ:bozorg کوچک:kuchak " +
+  "جدید:jadid قدیمی:ghadimi زیبا:ziba سریع:sari آرام:aram خوشحال:khoshhal ناراحت:narahat خسته:khaste " +
+  "گرسنه:gorosne تشنه:toshne هستم:hastam هستی:hasti است:ast هستیم:hastim هستید:hastid هستند:hastand نیست:nist " +
+  "بود:bud شد:shod رفت:raft آمد:amad گفت:goft دید:did شنید:shenid خورد:khord خوابید:khabid نشست:neshast " +
+  "خواند:khand نوشت:nevesht خرید:kharid بازی:bazi فیلم:film موسیقی:musighi عکس:aks ماشین:mashin خیابان:khiyaban " +
+  "بازار:bazar فروشگاه:forushgah بیمارستان:bimarestan دکتر:doktor معلم:moalem کلاس:kelas امتحان:emtehan درس:dars " +
+  "سوال:soal جواب:javab وقت:vaght ساعت:saat دقیقه:daghighe هفته:hafte ماه:mah سال:sal هوا:hava باران:baran " +
+  "برف:barf خورشید:khorshid ستاره:setare دریا:darya کوه:kuh درخت:derakht گل:gol باغ:bagh زندگی:zendegi " +
+  "مردم:mardom دنیا:donya حرف:harf اسم:esm نام:nam عباس:abbas محمد:mohammad علی:ali رضا:reza میعاد:miad " +
+  "فاطمه:fatemeh مریم:maryam زهرا:zahra حسین:hossein حسن:hasan مهدی:mehdi سارا:sara نیلوفر:niloufar " +
+  "می‌خواهم:mikhaham میخواهم:mikhaham می‌توانم:mitavanam میتوانم:mitavanam می‌دانم:midanam میدانم:midanam " +
+  "می‌روم:miravam میروم:miravam می‌آیم:miayam میایم:miayam می‌کنم:mikonam میکنم:mikonam می‌شود:mishavad میشود:mishavad " +
+  "دوستت:dustat دارم:daram داری:dari دارد:darad داریم:darim دارند:darand خیلی:kheyli کم:kam زیاد:ziyad " +
+  "هم:ham همدیگر:hamdigar با:ba بی:bi از:az به:be در:dar روی:ruye زیر:zire کنار:kenar برای:baraye " +
+  "اگر:agar اما:amma ولی:vali چون:chon پس:pas یا:ya و:va که:ke تا:ta هر:har همه:hame هیچ:hich کسی:kasi " +
+  "چیزی:chizi جایی:jayi وقتی:vaghti کجا:koja چقدر:cheghadr کدام:kodam اول:aval آخر:akhar دوم:dovom سوم:sevom " +
+  "یک:yek دو:do سه:se چهار:chahar پنج:panj شش:shesh هفت:haft هشت:hasht نه:noh ده:dah صد:sad هزار:hezar " +
+  "پول:pul قیمت:gheymat ارزان:arzan گران:geran مغازه:maghaze رستوران:resturan هتل:hotel سفر:safar " +
+  "هواپیما:havapayma قطار:ghatar اتوبوس:otobus تاکسی:taxi تلفن:telefon کامپیوتر:computer اینترنت:internet " +
+  "بازی:bazi ورزش:varzesh فوتبال:futbal شنا:shena دویدن:davidan خواب:khab بیدار:bidar صبحانه:sobhane " +
+  "ناهار:nahar شام:sham قهوه:ghahve شیر:shir پنیر:panir تخم‌مرغ:tokhme morgh شکلات:shokolat بستنی:bastani " +
+  "رنگ:rang قرمز:ghermez آبی:abi سبز:sabz زرد:zard سفید:sefid سیاه:siyah بنفش:banafsh صورتی:surati " +
+  "لباس:lebas کفش:kafsh کلاه:kolah ساعت:saat عینک:eynak کیف:kif کلید:kelid در:dar پنجره:panjere اتاق:otagh " +
+  "آشپزخانه:ashpazkhane حمام:hamam تخت:takht صندلی:sandali میز:miz چراغ:cheragh چطوری:chetori خوبم:khubam بروم:beravam میکند:mikonad نمیکند:nemikonad میکنند:mikonand برویم:beravim بیا:biya بیایید:biyayid ببین:bebin بگو:bego برو:boro دانشاموز:daneshamuz میخوانم:mikhanam میخواند:mikhanad دانشجو:daneshju").split(" ").map(p => p.split(":")));
+
+  const CONS = { "ب":"b","پ":"p","ت":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","ژ":"zh",
+    "س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","غ":"gh","ف":"f","ق":"gh","ک":"k","گ":"g","ل":"l","م":"m","ن":"n" };
+  const MARKS = { "َ":"a", "ِ":"e", "ُ":"o", "ً":"an", "ٍ":"en", "ٌ":"on", "ْ":"", "ٰ":"a" };
+  const SHADDA = "ّ";
+
+  function normalize(w) {
+    return w.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه").replace(/ؤ/g, "و")
+            .replace(/إ|أ/g, "ا").replace(/‌/g, "");
+  }
+  const stripMarks = w => w.replace(/[ً-ٰٟ]/g, "");
+
+  // word with diacritics: exact conversion
+  function withMarks(word) {
+    const chars = [...word];
+    let out = "";
+    for (let i = 0; i < chars.length; i++) {
+      const c = chars[i];
+      const marks = [];
+      while (i + 1 < chars.length && (MARKS[chars[i + 1]] !== undefined || chars[i + 1] === SHADDA)) marks.push(chars[++i]);
+      const vowel = marks.map(m => MARKS[m] || "").join("");
+      const dbl = marks.includes(SHADDA);
+      let base = "";
+      if (CONS[c]) base = CONS[c];
+      else if (c === "ا" || c === "آ") base = vowel ? "" : "a";
+      else if (c === "ع") base = (i === 0 || vowel) ? "" : "";
+      else if (c === "ه") base = (i === chars.length - 1 && !vowel) ? "e" : "h";
+      else if (c === "و") base = vowel ? "v" : (i === 0 ? "v" : "o");
+      else if (c === "ی") base = vowel ? "y" : (i === 0 ? "y" : "i");
+      else if (c === "ء") base = "";
+      else base = c;
+      out += dbl ? base + base : base;
+      out += vowel;
+    }
+    return out;
+  }
+
+  // word without diacritics: dictionary, suffixes, then syllable guess
+  function guess(word) {
+    const plain = stripMarks(normalize(word));
+    if (DICT[plain]) return DICT[plain];
+    for (const [suf, lat] of [["هایی", "hayi"], ["های", "haye"], ["ها", "ha"], ["ایم", "im"], ["اید", "id"],
+        ["اند", "and"], ["ام", "am"], ["ات", "at"], ["اش", "ash"], ["ی", "i"]]) {
+      if (plain.length > suf.length + 1 && plain.endsWith(suf)) {
+        const stem = plain.slice(0, -suf.length);
+        if (DICT[stem]) return DICT[stem] + lat;
+      }
+    }
+    if (plain.startsWith("نمی") && plain.length > 3) return "nemi" + guess(plain.slice(3));
+    if (plain.startsWith("می") && plain.length > 2) return "mi" + guess(plain.slice(2));
+    // phonemes: [latin, isVowel]
+    const ph = [];
+    const chars = [...plain];
+    chars.forEach((c, i) => {
+      if (CONS[c]) ph.push([CONS[c], false]);
+      else if (c === "ا" || c === "آ") ph.push(["a", true]);
+      else if (c === "ع") { if (i === 0) ph.push(["a", true]); }
+      else if (c === "ه") ph.push(i === chars.length - 1 && i > 0 ? ["e", true] : ["h", false]);
+      else if (c === "و") ph.push(i === 0 ? ["v", false] : ["o", true]);
+      else if (c === "ی") ph.push(i === 0 ? ["y", false] : ["i", true]);
+      else if (c === "ء") {}
+      else ph.push([c, false]);
+    });
+    // insert a guessed short vowel inside consonant clusters
+    const out = [];
+    for (let i = 0; i < ph.length; i++) {
+      out.push(ph[i][0]);
+      const cur = ph[i], next = ph[i + 1], after = ph[i + 2];
+      if (!cur[1] && next && !next[1]) {
+        const prevVowel = i === 0 || ph[i - 1][1] || out.length >= 2 && /[aeiou]$/.test(out[out.length - 2] || "");
+        const clusterEnd = !after || after[1];
+        if (i === 0 || prevVowel || clusterEnd && i > 0 && !ph[i - 1][1] && (i - 1 === 0 || ph[i - 2] && ph[i - 2][1]))
+          out.push("a");
+      }
+    }
+    return out.join("");
+  }
+
+  function convertWord(word) {
+    const hasMarks = /[ً-ٰٟ]/.test(word);
+    return hasMarks ? withMarks(normalize(word)) : guess(word);
+  }
+
+  function convert(text) {
+    let sentenceStart = true;
+    return text.replace(/[0-9۰-۹]+|[\u0621-\u063A\u0641-\u064A\u066E-\u06D3][\u0621-\u063A\u0641-\u064A\u064B-\u065F\u066E-\u06D3\u0670‌]*|[.!؟?؛،:…\n]/g, tok => {
+      if (/^[.!؟?…\n]$/.test(tok)) { sentenceStart = true; return tok === "؟" ? "?" : tok === "؛" ? ";" : tok === "،" ? "," : tok; }
+      if (/^[،:؛]$/.test(tok)) return tok === "،" ? "," : tok === "؛" ? ";" : ":";
+      if (/^[0-9۰-۹]+$/.test(tok)) { sentenceStart = false; return tok.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)); }
+      let w = convertWord(tok);
+      if (sentenceStart && w) w = w[0].toUpperCase() + w.slice(1);
+      sentenceStart = false;
+      return w;
+    });
+  }
+
+  function update() { output.value = convert(input.value); }
+  input.addEventListener("input", update);
+  $("#fmFinglishCopyBtn").addEventListener("click", () => {
+    if (!output.value.trim()) {
+      status.textContent = T("اول متن فارسی رو بنویس، بعد خروجی رو کپی کن ✍️", "Write the Persian text first, then copy the output ✍️");
+      return;
+    }
+    const done = () => {
+      status.textContent = T("خروجی فینگلیش کپی شد ✅", "Finglish output copied ✅");
+      if (window.FMToast) window.FMToast(T("کپی شد ✅", "Copied ✅"));
+    };
+    if (window.FMCopyText) window.FMCopyText(output.value).then(done).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(output.value).then(done).catch(() => {});
+  });
+  $("#fmFinglishClearBtn").addEventListener("click", () => {
+    input.value = ""; output.value = ""; status.textContent = ""; input.focus();
+  });
+  window.FMFinglish = { convert };
+  update();
 })();
 
 </script>

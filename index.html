@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.1 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6 — 46 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.1 — 51 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -930,6 +930,7 @@ body.light #toolSearch{background:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.06
 .fm-rail-chip{flex:0 0 auto;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;white-space:nowrap;
  background:rgba(255,255,255,.06);border:1px solid var(--fm-border);color:var(--text);box-shadow:none;transition:.16s}
 body.light .fm-rail-chip{background:rgba(0,0,0,.04)}
+body.light .fm-rail-chip.active,body.light .fm-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent}
 .fm-rail-chip:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
 .fm-rail-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent;
  box-shadow:0 8px 22px rgba(0,0,0,.35)}
@@ -1007,6 +1008,22 @@ footer{margin-top:26px;text-align:center;color:var(--muted)}
  button{padding:11px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+<style>
+/* FM Panel Offline v6.1 additions */
+.fm-check{display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer}
+.fm-check input{width:auto;margin:0}
+.fm-file-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.fm-file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--fm-border,rgba(255,255,255,.14));border-radius:14px;background:rgba(127,127,127,.08)}
+.fm-file-name{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.fm-file-meta{opacity:.75;font-size:.9em;white-space:nowrap}
+button.fm-small{padding:7px 14px;font-size:.92em}
+.fm-rec-timer{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;text-align:center;margin:8px 0;letter-spacing:2px}
+#fmRecPlayer{width:100%;margin-top:10px}
+.fm-winners{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.fm-winner{padding:12px 16px;border-radius:16px;font-size:1.15rem;font-weight:800;text-align:center;background:linear-gradient(140deg,rgba(245,197,66,.28),rgba(245,197,66,.10));border:1px solid rgba(245,197,66,.55);overflow-wrap:anywhere}
+.fm-winner.spinning{opacity:.75;font-weight:600}
 
 </style>
 </head>
@@ -2231,6 +2248,132 @@ footer{margin-top:26px;text-align:center;color:var(--muted)}
                 <button type="button" class="fm-danger" id="fmSubClearBtn" data-fa="پاک کردن متن و خروجی" data-en="Clear text and output">پاک کردن متن و خروجی</button>
               </div>
               <div id="fmSubStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmCfgSortCard">
+              <h2 data-fa="🧹 مرتب‌ساز لیست کانفیگ" data-en="🧹 Config List Organizer">🧹 مرتب‌ساز لیست کانفیگ</h2>
+              <label for="fmCfgInput" data-fa="کانفیگ‌ها رو بچسبون (هر خط یک کانفیگ، یا متن ساب base64)" data-en="Paste configs (one per line, or a base64 subscription)">کانفیگ‌ها رو بچسبون (هر خط یک کانفیگ، یا متن ساب base64)</label>
+              <textarea id="fmCfgInput" dir="ltr" data-fa-ph="vless://…&#10;vmess://…&#10;trojan://…&#10;ss://…" data-en-ph="vless://…&#10;vmess://…&#10;trojan://…&#10;ss://…" placeholder="vless://…"></textarea>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmCfgPattern" data-fa="الگوی نام تازه (مثلاً FM-01)" data-en="New name pattern (e.g. FM-01)">الگوی نام تازه (مثلاً FM-01)</label>
+                  <input id="fmCfgPattern" type="text" dir="ltr" value="FM-01" autocomplete="off" />
+                </div>
+                <div>
+                  <label data-fa="گزینه‌ها" data-en="Options">گزینه‌ها</label>
+                  <label class="fm-check"><input type="checkbox" id="fmCfgDedupe" checked /> <span data-fa="حذف تکراری‌ها" data-en="Remove duplicates">حذف تکراری‌ها</span></label>
+                  <label class="fm-check"><input type="checkbox" id="fmCfgRename" checked /> <span data-fa="نام‌گذاری مرتب ریمارک‌ها" data-en="Rename remarks neatly">نام‌گذاری مرتب ریمارک‌ها</span></label>
+                  <label class="fm-check"><input type="checkbox" id="fmCfgSort" checked /> <span data-fa="مرتب‌سازی بر اساس پروتکل" data-en="Sort by protocol">مرتب‌سازی بر اساس پروتکل</span></label>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmCfgRunBtn" data-fa="مرتب‌سازی کانفیگ‌ها ⚡" data-en="Organize configs ⚡">مرتب‌سازی کانفیگ‌ها ⚡</button>
+                <button type="button" class="fm-ghost" id="fmCfgCopyBtn" data-fa="کپی خروجی کانفیگ‌ها" data-en="Copy config output">کپی خروجی کانفیگ‌ها</button>
+                <button type="button" class="fm-ok" id="fmCfgTxtBtn" data-fa="دانلود خروجی TXT" data-en="Download TXT output">دانلود خروجی TXT</button>
+                <button type="button" class="fm-ok" id="fmCfgSubBtn" data-fa="دانلود ساب base64" data-en="Download base64 subscription">دانلود ساب base64</button>
+                <button type="button" class="fm-danger" id="fmCfgClearBtn" data-fa="پاک کردن ورودی و خروجی" data-en="Clear input and output">پاک کردن ورودی و خروجی</button>
+              </div>
+              <div id="fmCfgStatus" class="status" aria-live="polite"></div>
+              <label for="fmCfgOutput" data-fa="خروجی مرتب‌شده" data-en="Organized output">خروجی مرتب‌شده</label>
+              <textarea id="fmCfgOutput" dir="ltr" readonly data-fa-ph="کانفیگ‌های مرتب اینجا میان…" data-en-ph="Organized configs will appear here…" placeholder="کانفیگ‌های مرتب اینجا میان…"></textarea>
+            </section>
+            <section class="card full" id="fmZipCard">
+              <h2 data-fa="📦 زیپ‌ساز و بازکننده زیپ" data-en="📦 ZIP Maker &amp; Extractor">📦 زیپ‌ساز و بازکننده زیپ</h2>
+              <label for="fmZipFiles" data-fa="فایل‌ها رو برای ساخت ZIP انتخاب کن" data-en="Choose files to build a ZIP">فایل‌ها رو برای ساخت ZIP انتخاب کن</label>
+              <input id="fmZipFiles" type="file" multiple />
+              <div id="fmZipFilesInfo" class="hint"></div>
+              <label for="fmZipName" data-fa="نام فایل ZIP خروجی" data-en="Output ZIP file name">نام فایل ZIP خروجی</label>
+              <input id="fmZipName" type="text" dir="ltr" value="fm-files.zip" autocomplete="off" />
+              <div class="actions">
+                <button type="button" class="fm-ok" id="fmZipMakeBtn" data-fa="ساخت و دانلود ZIP" data-en="Build and download ZIP">ساخت و دانلود ZIP</button>
+              </div>
+              <label for="fmZipOpen" data-fa="یا یک فایل ZIP برای دیدن و استخراج انتخاب کن" data-en="Or choose a ZIP file to view and extract">یا یک فایل ZIP برای دیدن و استخراج انتخاب کن</label>
+              <input id="fmZipOpen" type="file" accept=".zip,application/zip" />
+              <div class="actions">
+                <button type="button" class="fm-info" id="fmZipAllBtn" hidden data-fa="استخراج همه فایل‌های ZIP" data-en="Extract all ZIP files">استخراج همه فایل‌های ZIP</button>
+                <button type="button" class="fm-danger" id="fmZipClearBtn" data-fa="پاک کردن فایل‌های زیپ" data-en="Clear ZIP files">پاک کردن فایل‌های زیپ</button>
+              </div>
+              <div id="fmZipStatus" class="status" aria-live="polite"></div>
+              <div id="fmZipList" class="fm-file-list"></div>
+            </section>
+            <section class="card full" id="fmCookCard">
+              <h2 data-fa="🍰 مبدل آشپزی پیمانه به گرم" data-en="🍰 Cooking Cup-to-Gram Converter">🍰 مبدل آشپزی پیمانه به گرم</h2>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmCookIngredient" data-fa="ماده غذایی" data-en="Ingredient">ماده غذایی</label>
+                  <select id="fmCookIngredient"></select>
+                </div>
+                <div>
+                  <label for="fmCookAmount" data-fa="مقدار" data-en="Amount">مقدار</label>
+                  <input id="fmCookAmount" type="text" dir="ltr" inputmode="decimal" value="1" autocomplete="off" />
+                </div>
+                <div>
+                  <label for="fmCookUnit" data-fa="واحد مقدار" data-en="Unit">واحد مقدار</label>
+                  <select id="fmCookUnit">
+                    <option value="cup" data-fa="پیمانه" data-en="Cup">پیمانه</option>
+                    <option value="tbsp" data-fa="قاشق غذاخوری" data-en="Tablespoon">قاشق غذاخوری</option>
+                    <option value="tsp" data-fa="قاشق چای‌خوری" data-en="Teaspoon">قاشق چای‌خوری</option>
+                    <option value="gram" data-fa="گرم (برعکس: گرم به پیمانه)" data-en="Grams (reverse: grams to cups)">گرم (برعکس: گرم به پیمانه)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmCookBtn" data-fa="تبدیل پیمانه و قاشق به گرم ⚡" data-en="Convert cups and spoons to grams ⚡">تبدیل پیمانه و قاشق به گرم ⚡</button>
+                <button type="button" class="fm-ghost" id="fmCookCopyBtn" data-fa="کپی نتیجه آشپزی" data-en="Copy cooking result">کپی نتیجه آشپزی</button>
+              </div>
+              <div id="fmCookResult" class="status" aria-live="polite"></div>
+              <label for="fmCookRecipe" data-fa="دستور غذا برای بزرگ و کوچک‌کردن (هر خط یک ماده، عدد اول خط)" data-en="Recipe to scale (one ingredient per line, number first)">دستور غذا برای بزرگ و کوچک‌کردن (هر خط یک ماده، عدد اول خط)</label>
+              <textarea id="fmCookRecipe" dir="auto" data-fa-ph="2 پیمانه آرد&#10;200 گرم شکر&#10;1/2 قاشق چای‌خوری نمک" data-en-ph="2 cups flour&#10;200 g sugar&#10;1/2 tsp salt" placeholder="2 پیمانه آرد"></textarea>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmCookFrom" data-fa="دستور فعلی برای چند نفر است؟" data-en="Recipe is currently for how many people?">دستور فعلی برای چند نفر است؟</label>
+                  <input id="fmCookFrom" type="text" dir="ltr" inputmode="decimal" value="4" autocomplete="off" />
+                </div>
+                <div>
+                  <label for="fmCookTo" data-fa="برای چند نفر می‌خواهی؟" data-en="How many people do you want?">برای چند نفر می‌خواهی؟</label>
+                  <input id="fmCookTo" type="text" dir="ltr" inputmode="decimal" value="8" autocomplete="off" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" class="fm-info" id="fmCookScaleBtn" data-fa="بزرگ و کوچک‌کردن دستور غذا" data-en="Scale the recipe">بزرگ و کوچک‌کردن دستور غذا</button>
+                <button type="button" class="fm-ghost" id="fmCookScaleCopyBtn" data-fa="کپی دستور مقیاس‌شده" data-en="Copy scaled recipe">کپی دستور مقیاس‌شده</button>
+                <button type="button" class="fm-danger" id="fmCookClearBtn" data-fa="پاک کردن آشپزی" data-en="Clear cooking inputs">پاک کردن آشپزی</button>
+              </div>
+              <label for="fmCookScaled" data-fa="دستور مقیاس‌شده" data-en="Scaled recipe">دستور مقیاس‌شده</label>
+              <textarea id="fmCookScaled" dir="auto" readonly data-fa-ph="دستور تازه اینجا میاد…" data-en-ph="The scaled recipe will appear here…" placeholder="دستور تازه اینجا میاد…"></textarea>
+            </section>
+            <section class="card full" id="fmRecCard">
+              <h2 data-fa="🎙️ ضبط صدا با میکروفون" data-en="🎙️ Voice Recorder">🎙️ ضبط صدا با میکروفون</h2>
+              <div id="fmRecTimer" class="fm-rec-timer" dir="ltr">00:00</div>
+              <div class="actions">
+                <button type="button" id="fmRecStartBtn" data-fa="شروع ضبط صدا 🔴" data-en="Start recording 🔴">شروع ضبط صدا 🔴</button>
+                <button type="button" class="fm-danger" id="fmRecStopBtn" disabled data-fa="توقف ضبط صدا" data-en="Stop recording">توقف ضبط صدا</button>
+                <button type="button" class="fm-ok" id="fmRecDownloadBtn" disabled data-fa="دانلود فایل صدای ضبط‌شده" data-en="Download recorded audio">دانلود فایل صدای ضبط‌شده</button>
+                <button type="button" class="fm-ghost" id="fmRecClearBtn" data-fa="پاک کردن ضبط صدا" data-en="Clear recording">پاک کردن ضبط صدا</button>
+              </div>
+              <audio id="fmRecPlayer" controls hidden></audio>
+              <div id="fmRecStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmLotteryCard">
+              <h2 data-fa="🎲 قرعه‌کشی و انتخاب تصادفی" data-en="🎲 Lottery &amp; Random Picker">🎲 قرعه‌کشی و انتخاب تصادفی</h2>
+              <label for="fmLotteryInput" data-fa="اسم‌ها یا گزینه‌ها (هر خط یکی)" data-en="Names or options (one per line)">اسم‌ها یا گزینه‌ها (هر خط یکی)</label>
+              <textarea id="fmLotteryInput" dir="auto" data-fa-ph="میعاد&#10;سارا&#10;علی&#10;مریم" data-en-ph="Miad&#10;Sara&#10;Ali&#10;Maryam" placeholder="میعاد"></textarea>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmLotteryCount" data-fa="چند برنده انتخاب شود؟" data-en="How many winners?">چند برنده انتخاب شود؟</label>
+                  <input id="fmLotteryCount" type="text" dir="ltr" inputmode="numeric" value="1" autocomplete="off" />
+                </div>
+                <div>
+                  <label data-fa="گزینه قرعه‌کشی" data-en="Lottery option">گزینه قرعه‌کشی</label>
+                  <label class="fm-check"><input type="checkbox" id="fmLotteryRepeat" /> <span data-fa="برنده تکراری هم مجاز باشد" data-en="Allow repeat winners">برنده تکراری هم مجاز باشد</span></label>
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmLotteryBtn" data-fa="قرعه‌کشی کن 🎲" data-en="Draw winners 🎲">قرعه‌کشی کن 🎲</button>
+                <button type="button" class="fm-ghost" id="fmLotteryCopyBtn" data-fa="کپی برنده‌ها" data-en="Copy winners">کپی برنده‌ها</button>
+                <button type="button" class="fm-danger" id="fmLotteryClearBtn" data-fa="پاک کردن لیست و برنده‌ها" data-en="Clear list and winners">پاک کردن لیست و برنده‌ها</button>
+              </div>
+              <div id="fmLotteryStatus" class="status" aria-live="polite"></div>
+              <div id="fmLotteryWinners" class="fm-winners" aria-live="polite"></div>
             </section>
           </div>
         </section>
@@ -4981,7 +5124,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6 — پنل آفلاین Miadfm": "FM Panel Offline v6 — Miadfm Offline Panel",
+        "FM Panel Offline v6.1 — پنل آفلاین Miadfm": "FM Panel Offline v6.1 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5093,7 +5236,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6 — Miadfm": "FM Panel Offline v6 — Miadfm",
+        "FM Panel Offline v6.1 — Miadfm": "FM Panel Offline v6.1 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5508,7 +5651,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6 — Miadfm Offline Panel" : "FM Panel Offline v6 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.1 — Miadfm Offline Panel" : "FM Panel Offline v6.1 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -5867,8 +6010,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>46</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.1</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>51</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -8971,7 +9114,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶ • ۴۶ ابزار • کاملاً آفلاین", "✨ Version 6 • 46 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۱ • ۵۱ ابزار • کاملاً آفلاین", "✨ Version 6.1 • 51 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -8983,7 +9126,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { id: "identity", fa: "رمز و شناسه", en: "Passwords & IDs" }, { id: "config", fa: "کانفیگ", en: "Config" } ] },
     { id: "calc", fa: "🧮 محاسبه", en: "🧮 Calculator", cats: [
       { id: "converters", fa: "مبدل‌ها", en: "Converters" }, { id: "time", fa: "زمان و تاریخ", en: "Time & Date" },
-      { id: "health", fa: "سلامت و درصد", en: "Health & Percent" } ] },
+      { id: "health", fa: "سلامت و درصد", en: "Health & Percent" },
+      { id: "kitchen", fa: "آشپزی", en: "Cooking" } ] },
     { id: "text", fa: "📝 متن", en: "📝 Text", cats: [
       { id: "edit", fa: "ویرایش متن", en: "Text Editing" }, { id: "notes", fa: "یادداشت", en: "Notes" },
       { id: "fun", fa: "سرگرمی متن", en: "Text Fun" } ] },
@@ -8992,7 +9136,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { id: "qr", fa: "QR", en: "QR" }, { id: "privacy", fa: "حریم خصوصی عکس", en: "Photo Privacy" } ] },
     { id: "media", fa: "🎬 مدیا", en: "🎬 Media", cats: [
       { id: "pdf", fa: "PDF", en: "PDF" }, { id: "video", fa: "ویدیو و صدا", en: "Video & Audio" },
-      { id: "subtitle", fa: "زیرنویس و لیریک", en: "Subtitles & Lyrics" } ] }
+      { id: "subtitle", fa: "زیرنویس و لیریک", en: "Subtitles & Lyrics" },
+      { id: "files", fa: "فایل و زیپ", en: "Files & ZIP" } ] }
   ];
   // card indexes in v5.9 order + 44 frames + 45 subtitle
   const ITEMS = [
@@ -9001,7 +9146,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     { sec: "security", cat: "hash", cards: [2] },
     { sec: "security", cat: "crypto", cards: [3, 4, 5, 6] },
     { sec: "security", cat: "identity", cards: [7, 9] },
-    { sec: "security", cat: "config", cards: [8] },
+    { sec: "security", cat: "config", cards: [8, 46] },
     { sec: "calc", cat: "converters", pkg: { fa: "📏 مبدل واحد و حجم فایل", en: "📏 Unit & File-Size Converter", tabs: [
       { fa: "مبدل واحد", en: "Units", cards: [10] }, { fa: "حجم فایل", en: "File size", cards: [12] } ] } },
     { sec: "calc", cat: "converters", cards: [13, 19] },
@@ -9009,13 +9154,14 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { fa: "زمان یونیکس", en: "Unix time", cards: [14] }, { fa: "ساعت و دقیقه و ثانیه", en: "Hours, minutes, seconds", cards: [15] } ] } },
     { sec: "calc", cat: "time", cards: [16, 17] },
     { sec: "calc", cat: "health", cards: [11, 18] },
+    { sec: "calc", cat: "kitchen", cards: [48] },
     { sec: "text", cat: "edit", pkg: { fa: "📝 ویرایشگر متن", en: "📝 Text Editor", tabs: [
       { fa: "اصلاح متن", en: "Fix text", cards: [28, 29] },
       { fa: "ابزارهای متن", en: "Text tools", cards: [20] },
       { fa: "مرتب و برعکس", en: "Sort & reverse", cards: [25, 26] },
       { fa: "مقایسه دو متن", en: "Compare texts", cards: [21] } ] } },
     { sec: "text", cat: "notes", cards: [22, 23] },
-    { sec: "text", cat: "fun", cards: [24, 27] },
+    { sec: "text", cat: "fun", cards: [24, 27, 50] },
     { sec: "image", cat: "editimg", cards: [30, 31] },
     { sec: "image", cat: "color", pkg: { fa: "🎨 رنگ", en: "🎨 Color", tabs: [
       { fa: "ابزار رنگ", en: "Color tools", cards: [33] }, { fa: "پالت و قطره‌چکان از عکس", en: "Palette & eyedropper", cards: [34] } ] } },
@@ -9026,8 +9172,9 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     { sec: "media", cat: "pdf", pkg: { fa: "📑 PDF", en: "📑 PDF", tabs: [
       { fa: "ابزار PDF", en: "PDF tools", cards: [40] }, { fa: "استخراج متن از PDF", en: "Extract PDF text", cards: [41] },
       { fa: "PDF به عکس", en: "PDF to images", cards: [42] } ] } },
-    { sec: "media", cat: "video", cards: [44, 43] },
-    { sec: "media", cat: "subtitle", cards: [45] }
+    { sec: "media", cat: "video", cards: [44, 43, 49] },
+    { sec: "media", cat: "subtitle", cards: [45] },
+    { sec: "media", cat: "files", cards: [47] }
   ];
   const allCards = $$("#pagesTrack .card");
   const cardMeta = new Map(); // card -> {sec,cat,pkgEl,tabIndex}
@@ -9169,7 +9316,12 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["هر صفحه PDF یه عکس جدا می‌شه؛ کیفیت بالاتر یعنی عکس بزرگ‌تر و فایل سنگین‌تر.", "Each PDF page becomes its own image; higher quality means bigger, heavier files."],
     ["صدای ویدیو جدا می‌شه؛ MP3 سبک‌تره و WAV کیفیت کامل‌تری داره.", "Extracts the video's audio; MP3 is lighter and WAV keeps fuller quality."],
     ["بازه حداکثر دو ثانیه‌ست تا همه فریم‌ها دقیق دربیان؛ مرورگر نرخ فریم دقیق ویدیو رو اعلام نمی‌کنه، پس دکمه «تشخیص نرخ فریم» چند ثانیه ویدیو رو بی‌صدا پخش و فریم‌های نمایش‌داده‌شده رو می‌شماره تا نرخ تقریبی و تعداد فریم بازه رو بگه؛ برای ویدیوی نرخ‌متغیر این عدد حدودیه.", "The range is at most two seconds so every frame can be captured; browsers do not expose the exact frame rate, so the Detect frame rate button plays a few seconds muted and counts presented frames to estimate the rate and the range frame count; for variable-frame-rate video this is approximate."],
-    ["جابه‌جایی مثبت یعنی زیرنویس دیرتر بیاد و منفی یعنی زودتر؛ دقت تا صدم ثانیه‌ست.", "A positive shift makes subtitles appear later and a negative one earlier; precision is to a hundredth of a second."]
+    ["جابه‌جایی مثبت یعنی زیرنویس دیرتر بیاد و منفی یعنی زودتر؛ دقت تا صدم ثانیه‌ست.", "A positive shift makes subtitles appear later and a negative one earlier; precision is to a hundredth of a second."],
+    ["کانفیگ‌های تکراری با مقایسه بدنه کانفیگ حذف می‌شن، حتی اگه اسمشون فرق داشته باشه؛ همه‌چیز روی دستگاه خودته و هیچ کانفیگی جایی ارسال نمی‌شه.", "Duplicates are removed by comparing the config body, even if names differ; everything stays on your device and no config is ever sent anywhere."],
+    ["ساخت و باز کردن ZIP داخل مرورگر انجام می‌شه؛ فایل رمزدار داخل ZIP بدون رمز باز نمی‌شه و استخراج همه یعنی دانلود تکی هر فایل.", "ZIP creation and extraction happen in the browser; password-protected files inside a ZIP cannot open without the password, and extract-all downloads each file separately."],
+    ["وزن هر پیمانه برای هر ماده فرق داره؛ عددها میانگین رایج آشپزی‌ان و برای نتیجه دقیق‌تر ترازو بهتره.", "A cup weighs differently for every ingredient; these are common cooking averages and a scale is better for exact results."],
+    ["ضبط صدا اجازه میکروفون و اتصال امن می‌خواد؛ روی فایل آفلاین باز نمی‌شه و باید از لینک امن یا برنامه نصب‌شده استفاده کنی. صدا فقط روی دستگاه خودت می‌مونه.", "Recording needs microphone permission and a secure connection; it cannot open from an offline file, so use the secure link or installed app. Audio stays only on your device."],
+    ["انتخاب با تصادفی‌ساز امن مرورگر انجام می‌شه؛ اگه برنده تکراری رو خاموش کنی، هر اسم حداکثر یک بار برنده می‌شه.", "Winners are picked with the browser secure random generator; with repeats off, each name can win at most once."]
   ];
   function paintFootnotes() {
     allCards.forEach((card, i) => {
@@ -9800,6 +9952,643 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     new MutationObserver(() => { paintAll(); if ($("#fmSettingsOverlay")) openSettings(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   } catch (e) {}
+})();
+
+</script>
+<script>
+/* FM Panel Offline v6.1 new tools: config organizer, ZIP, cooking, recorder, lottery */
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fa");
+  const T = (fa, en) => (lang() === "en" ? en : fa);
+  const faNum = n => lang() === "en" ? String(n) : String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  function copyText(text, okMsg) {
+    if (!String(text || "").trim()) return;
+    const done = () => { if (window.FMToast) window.FMToast(okMsg || T("کپی شد ✅", "Copied ✅")); };
+    if (window.FMCopyText) window.FMCopyText(String(text)).then(done).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(String(text)).then(done).catch(() => {});
+  }
+  function download(blob, name) {
+    if (window.FMDownload) return window.FMDownload(blob, name);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  function fmtSize(n) {
+    if (n < 1024) return faNum(n) + " B";
+    if (n < 1048576) return faNum((n / 1024).toFixed(1)) + " KB";
+    return faNum((n / 1048576).toFixed(2)) + " MB";
+  }
+  const b64encode = str => btoa(unescape(encodeURIComponent(str)));
+  const b64decode = str => decodeURIComponent(escape(atob(str.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/"))));
+
+  /* ================= 1. Config list organizer ================= */
+  (function () {
+    const input = $("#fmCfgInput"); if (!input) return;
+    const output = $("#fmCfgOutput"), status = $("#fmCfgStatus"), patternEl = $("#fmCfgPattern");
+    const ORDER = { vless: 0, vmess: 1, trojan: 2, ss: 3, hysteria2: 4, hy2: 4, tuic: 5 };
+    function schemeOf(line) {
+      const m = line.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//);
+      return m ? m[1].toLowerCase() : "";
+    }
+    function dedupeKey(line) {
+      const scheme = schemeOf(line);
+      if (scheme === "vmess") {
+        try {
+          const obj = JSON.parse(b64decode(line.slice(8).split("#")[0]));
+          delete obj.ps;
+          return "vmess:" + JSON.stringify(obj, Object.keys(obj).sort());
+        } catch (e) { return line.split("#")[0]; }
+      }
+      return line.split("#")[0].trim();
+    }
+    function rename(line, name) {
+      const scheme = schemeOf(line);
+      if (scheme === "vmess") {
+        try {
+          const obj = JSON.parse(b64decode(line.slice(8).split("#")[0]));
+          obj.ps = name;
+          return "vmess://" + b64encode(JSON.stringify(obj));
+        } catch (e) { return line; }
+      }
+      return line.split("#")[0] + "#" + encodeURIComponent(name);
+    }
+    function makeName(pattern, i) {
+      const m = String(pattern || "FM-01").match(/^(.*?)(\d+)(\D*)$/);
+      if (!m) return String(pattern || "FM") + "-" + (i + 1);
+      const start = parseInt(m[2], 10);
+      return m[1] + String(start + i).padStart(m[2].length, "0") + m[3];
+    }
+    function parseInput(text) {
+      let lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      // A whole base64 subscription pasted as one blob.
+      if (lines.length && !lines.some(l => schemeOf(l))) {
+        try {
+          const decoded = b64decode(lines.join(""));
+          const dl = decoded.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          if (dl.some(l => schemeOf(l))) lines = dl;
+        } catch (e) { /* keep original lines */ }
+      }
+      return lines;
+    }
+    function run() {
+      const lines = parseInput(input.value);
+      if (!lines.length) {
+        status.textContent = T("اول کانفیگ‌ها رو بچسبون 🧹", "Paste some configs first 🧹");
+        return [];
+      }
+      let invalid = 0;
+      let items = [];
+      lines.forEach((line, idx) => {
+        const scheme = schemeOf(line);
+        if (!scheme || !(scheme in ORDER)) { invalid++; return; }
+        items.push({ line, scheme, idx });
+      });
+      const before = items.length;
+      if ($("#fmCfgDedupe").checked) {
+        const seen = new Set();
+        items = items.filter(it => {
+          const k = dedupeKey(it.line);
+          if (seen.has(k)) return false;
+          seen.add(k); return true;
+        });
+      }
+      const dupes = before - items.length;
+      if ($("#fmCfgSort").checked)
+        items.sort((a, b) => (ORDER[a.scheme] - ORDER[b.scheme]) || (a.idx - b.idx));
+      if ($("#fmCfgRename").checked)
+        items = items.map((it, i) => ({ ...it, line: rename(it.line, makeName(patternEl.value, i)) }));
+      output.value = items.map(it => it.line).join("\n");
+      const counts = {};
+      items.forEach(it => { counts[it.scheme] = (counts[it.scheme] || 0) + 1; });
+      const summary = Object.keys(counts).sort((a, b) => ORDER[a] - ORDER[b])
+        .map(k => k.toUpperCase() + " " + faNum(counts[k])).join(" • ");
+      status.textContent = "✅ " + T(
+        faNum(items.length) + " کانفیگ آماده شد" + (summary ? " (" + summary + ")" : "") +
+        (dupes ? " • " + faNum(dupes) + " تکراری حذف شد" : "") +
+        (invalid ? " • " + faNum(invalid) + " خط نامعتبر رد شد" : ""),
+        items.length + " configs ready" + (summary ? " (" + summary + ")" : "") +
+        (dupes ? " • " + dupes + " duplicates removed" : "") +
+        (invalid ? " • " + invalid + " invalid lines skipped" : ""));
+      return items;
+    }
+    $("#fmCfgRunBtn").addEventListener("click", run);
+    $("#fmCfgCopyBtn").addEventListener("click", () => {
+      if (!output.value && run().length === 0) return;
+      copyText(output.value, T("کانفیگ‌ها کپی شدن ✅", "Configs copied ✅"));
+    });
+    $("#fmCfgTxtBtn").addEventListener("click", () => {
+      if (!output.value && run().length === 0) return;
+      download(new Blob([output.value], { type: "text/plain;charset=utf-8" }), "fm-configs.txt");
+      status.textContent = T("✅ فایل TXT دانلود شد", "✅ TXT file downloaded");
+    });
+    $("#fmCfgSubBtn").addEventListener("click", () => {
+      if (!output.value && run().length === 0) return;
+      download(new Blob([b64encode(output.value)], { type: "text/plain;charset=utf-8" }), "fm-subscription.txt");
+      status.textContent = T("✅ ساب base64 دانلود شد", "✅ Base64 subscription downloaded");
+    });
+    $("#fmCfgClearBtn").addEventListener("click", () => {
+      input.value = ""; output.value = ""; status.textContent = "";
+    });
+    window.FMCfgSort = { run };
+  })();
+
+  /* ================= 2. ZIP maker & extractor (no library) ================= */
+  (function () {
+    const filesEl = $("#fmZipFiles"); if (!filesEl) return;
+    const openEl = $("#fmZipOpen"), listEl = $("#fmZipList"), status = $("#fmZipStatus");
+    const infoEl = $("#fmZipFilesInfo"), allBtn = $("#fmZipAllBtn");
+    let entries = []; // {name,size,compSize,method,offset,encrypted,bytes?}
+    let zipBytes = null;
+
+    const CRC_TABLE = (() => {
+      const t = new Int32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    async function deflateRaw(bytes) {
+      if (typeof CompressionStream === "undefined") return null;
+      try {
+        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      } catch (e) { return null; }
+    }
+    async function inflateRaw(bytes) {
+      if (typeof DecompressionStream === "undefined") throw new Error("no-inflate");
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    async function buildZip(files) {
+      const enc = new TextEncoder();
+      const chunks = [], central = [];
+      let offset = 0;
+      for (const f of files) {
+        const nameBytes = enc.encode(f.name);
+        const crc = crc32(f.bytes);
+        let method = 0, data = f.bytes;
+        const deflated = await deflateRaw(f.bytes);
+        if (deflated && deflated.length < f.bytes.length) { method = 8; data = deflated; }
+        const local = new DataView(new ArrayBuffer(30));
+        local.setUint32(0, 0x04034b50, true);
+        local.setUint16(4, 20, true);
+        local.setUint16(6, 0x0800, true); // UTF-8 names
+        local.setUint16(8, method, true);
+        local.setUint32(14, crc, true);
+        local.setUint32(18, data.length, true);
+        local.setUint32(22, f.bytes.length, true);
+        local.setUint16(26, nameBytes.length, true);
+        chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+        const cen = new DataView(new ArrayBuffer(46));
+        cen.setUint32(0, 0x02014b50, true);
+        cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
+        cen.setUint16(8, 0x0800, true);
+        cen.setUint16(10, method, true);
+        cen.setUint32(16, crc, true);
+        cen.setUint32(20, data.length, true);
+        cen.setUint32(24, f.bytes.length, true);
+        cen.setUint16(28, nameBytes.length, true);
+        cen.setUint32(42, offset, true);
+        central.push(new Uint8Array(cen.buffer), nameBytes);
+        offset += 30 + nameBytes.length + data.length;
+      }
+      const centralSize = central.reduce((s, c) => s + c.length, 0);
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true);
+      end.setUint16(8, files.length, true);
+      end.setUint16(10, files.length, true);
+      end.setUint32(12, centralSize, true);
+      end.setUint32(16, offset, true);
+      return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: "application/zip" });
+    }
+    function parseZip(bytes) {
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 22 - 65536); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error("not-zip");
+      const count = view.getUint16(eocd + 10, true);
+      let pos = view.getUint32(eocd + 16, true);
+      const dec = new TextDecoder("utf-8");
+      const out = [];
+      for (let n = 0; n < count; n++) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const flags = view.getUint16(pos + 8, true);
+        const method = view.getUint16(pos + 10, true);
+        const crc = view.getUint32(pos + 16, true);
+        let compSize = view.getUint32(pos + 20, true);
+        let size = view.getUint32(pos + 24, true);
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        let localOffset = view.getUint32(pos + 42, true);
+        const name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+        // ZIP64 extra field
+        let ep = pos + 46 + nameLen;
+        const extraEnd = ep + extraLen;
+        while (ep + 4 <= extraEnd) {
+          const tag = view.getUint16(ep, true), len = view.getUint16(ep + 2, true);
+          if (tag === 0x0001) {
+            let q = ep + 4;
+            if (size === 0xFFFFFFFF) { size = Number(view.getBigUint64(q, true)); q += 8; }
+            if (compSize === 0xFFFFFFFF) { compSize = Number(view.getBigUint64(q, true)); q += 8; }
+            if (localOffset === 0xFFFFFFFF) { localOffset = Number(view.getBigUint64(q, true)); }
+          }
+          ep += 4 + len;
+        }
+        out.push({ name, size, compSize, method, crc, localOffset, encrypted: !!(flags & 1) });
+        pos += 46 + nameLen + extraLen + commentLen;
+      }
+      return out;
+    }
+    async function extractEntry(entry) {
+      const view = new DataView(zipBytes.buffer, zipBytes.byteOffset, zipBytes.byteLength);
+      const p = entry.localOffset;
+      if (view.getUint32(p, true) !== 0x04034b50) throw new Error("bad-local");
+      const nameLen = view.getUint16(p + 26, true);
+      const extraLen = view.getUint16(p + 28, true);
+      const start = p + 30 + nameLen + extraLen;
+      const raw = zipBytes.subarray(start, start + entry.compSize);
+      let data;
+      if (entry.method === 0) data = new Uint8Array(raw);
+      else if (entry.method === 8) data = await inflateRaw(raw);
+      else throw new Error("method-" + entry.method);
+      if (crc32(data) !== entry.crc) throw new Error("crc");
+      return data;
+    }
+    function renderList() {
+      listEl.innerHTML = "";
+      entries.forEach((entry, i) => {
+        const row = document.createElement("div");
+        row.className = "fm-file-row";
+        const label = document.createElement("span");
+        label.className = "fm-file-name";
+        label.textContent = (entry.name.endsWith("/") ? "📁 " : "📄 ") + entry.name;
+        const meta = document.createElement("span");
+        meta.className = "fm-file-meta";
+        meta.textContent = fmtSize(entry.size) + (entry.compSize !== entry.size ? " ← " + fmtSize(entry.compSize) : "");
+        row.appendChild(label); row.appendChild(meta);
+        if (!entry.name.endsWith("/")) {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "fm-ok fm-small";
+          btn.textContent = T("دانلود این فایل", "Download this file");
+          btn.addEventListener("click", () => downloadEntry(i));
+          row.appendChild(btn);
+        }
+        listEl.appendChild(row);
+      });
+      allBtn.hidden = !entries.some(e => !e.name.endsWith("/"));
+    }
+    async function downloadEntry(i) {
+      const entry = entries[i];
+      if (entry.encrypted) {
+        status.textContent = T("🔒 این فایل داخل ZIP رمزدار است و بدون رمز باز نمی‌شود.",
+          "🔒 This file inside the ZIP is password-protected and cannot be opened without the password.");
+        return false;
+      }
+      try {
+        const data = await extractEntry(entry);
+        const base = entry.name.split("/").pop() || "file";
+        download(new Blob([data]), base);
+        status.textContent = "✅ " + T("استخراج شد: ", "Extracted: ") + base + " (" + fmtSize(data.length) + ")";
+        return true;
+      } catch (e) {
+        status.textContent = "❌ " + T("استخراج این فایل نشد؛ شاید ZIP خراب یا روش فشرده‌سازی‌اش خاص باشد.",
+          "Could not extract this file; the ZIP may be damaged or use a special compression method.");
+        return false;
+      }
+    }
+    filesEl.addEventListener("change", () => {
+      const files = [...filesEl.files];
+      infoEl.textContent = files.length
+        ? T(faNum(files.length) + " فایل انتخاب شد • مجموع " + fmtSize(files.reduce((s, f) => s + f.size, 0)),
+            files.length + " file(s) selected • total " + fmtSize(files.reduce((s, f) => s + f.size, 0)))
+        : "";
+    });
+    $("#fmZipMakeBtn").addEventListener("click", async () => {
+      const files = [...filesEl.files];
+      if (!files.length) {
+        status.textContent = T("اول فایل‌ها رو انتخاب کن 📦", "Choose files first 📦");
+        return;
+      }
+      status.textContent = T("در حال ساخت ZIP…", "Building ZIP…");
+      try {
+        const parts = [];
+        for (const f of files) parts.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+        const blob = await buildZip(parts);
+        let name = ($("#fmZipName").value || "fm-files.zip").trim();
+        if (!/\.zip$/i.test(name)) name += ".zip";
+        download(blob, name);
+        status.textContent = "✅ " + T(
+          "ZIP ساخته و دانلود شد: " + name + " • " + faNum(files.length) + " فایل • " + fmtSize(blob.size),
+          "ZIP built and downloaded: " + name + " • " + files.length + " file(s) • " + fmtSize(blob.size));
+      } catch (e) {
+        status.textContent = "❌ " + T("ساخت ZIP نشد؛ فایل‌های کوچک‌تری امتحان کن.",
+          "Could not build the ZIP; try smaller files.");
+      }
+    });
+    openEl.addEventListener("change", async () => {
+      const file = openEl.files[0];
+      entries = []; zipBytes = null; renderList();
+      if (!file) return;
+      try {
+        zipBytes = new Uint8Array(await file.arrayBuffer());
+        entries = parseZip(zipBytes);
+        if (!entries.length) throw new Error("empty");
+        renderList();
+        const total = entries.reduce((s, e) => s + e.size, 0);
+        status.textContent = "✅ " + T(
+          faNum(entries.length) + " مورد داخل ZIP هست • حجم بعد از استخراج " + fmtSize(total),
+          entries.length + " item(s) inside the ZIP • extracted size " + fmtSize(total));
+      } catch (e) {
+        status.textContent = "❌ " + T("این فایل ZIP سالم خوانده نشد؛ فایل دیگری امتحان کن.",
+          "This ZIP could not be read; try another file.");
+      }
+    });
+    allBtn.addEventListener("click", async () => {
+      const targets = entries.map((e, i) => i).filter(i => !entries[i].name.endsWith("/"));
+      let ok = 0;
+      for (const i of targets) {
+        if (await downloadEntry(i)) ok++;
+        await new Promise(r => setTimeout(r, 350));
+      }
+      status.textContent = "✅ " + T(
+        faNum(ok) + " از " + faNum(targets.length) + " فایل استخراج شد؛ اگر مرورگر اجازه دانلود چندتایی خواست، قبولش کن.",
+        ok + " of " + targets.length + " files extracted; if the browser asks about multiple downloads, allow it.");
+    });
+    $("#fmZipClearBtn").addEventListener("click", () => {
+      filesEl.value = ""; openEl.value = ""; entries = []; zipBytes = null;
+      infoEl.textContent = ""; status.textContent = ""; renderList();
+    });
+    window.FMZipTool = { buildZip, parseZip, crc32, entries: () => entries };
+  })();
+
+  /* ================= 3. Cooking converter & recipe scaler ================= */
+  (function () {
+    const sel = $("#fmCookIngredient"); if (!sel) return;
+    // grams per 240 ml cup
+    const INGREDIENTS = [
+      ["آرد سفید", "All-purpose flour", 120], ["شکر سفید", "White sugar", 200],
+      ["شکر قهوه‌ای", "Brown sugar", 220], ["پودر قند", "Powdered sugar", 120],
+      ["برنج خام", "Uncooked rice", 185], ["جو دوسر (یولاف)", "Oats", 90],
+      ["پودر کاکائو", "Cocoa powder", 100], ["روغن مایع", "Vegetable oil", 218],
+      ["شیر", "Milk", 245], ["آب", "Water", 240], ["کره", "Butter", 227],
+      ["عسل", "Honey", 340], ["ماست", "Yogurt", 245], ["عدس خام", "Dry lentils", 192],
+      ["نشاسته ذرت", "Cornstarch", 128], ["آرد برنج", "Rice flour", 158],
+      ["پنیر رنده‌شده", "Grated cheese", 113], ["گردو خردشده", "Chopped walnuts", 117],
+      ["کشمش", "Raisins", 145], ["نمک", "Salt", 288]
+    ];
+    INGREDIENTS.forEach(([fa, en, g], i) => {
+      const o = document.createElement("option");
+      o.value = i; o.dataset.fa = fa; o.dataset.en = en;
+      o.textContent = lang() === "en" ? en : fa;
+      sel.appendChild(o);
+    });
+    const result = $("#fmCookResult");
+    let lastResult = "";
+    function parseAmount(s) {
+      s = String(s || "").trim().replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(",", ".");
+      const frac = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+      if (frac) return parseFloat(frac[1]) / parseFloat(frac[2]);
+      const mixed = s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+      if (mixed) return +mixed[1] + (+mixed[2]) / (+mixed[3]);
+      const n = parseFloat(s);
+      return isFinite(n) ? n : NaN;
+    }
+    const trimNum = n => String(Math.round(n * 100) / 100).replace(/\.0+$/, "").replace(/(\.\d)0$/, "$1");
+    function convert() {
+      const [fa, en, perCup] = INGREDIENTS[Number(sel.value) || 0];
+      const amount = parseAmount($("#fmCookAmount").value);
+      const unit = $("#fmCookUnit").value;
+      if (!isFinite(amount) || amount <= 0) {
+        result.textContent = T("مقدار رو درست وارد کن؛ مثلاً 1 یا 1/2 یا 2.5 🍰",
+          "Enter a valid amount, e.g. 1, 1/2 or 2.5 🍰");
+        return "";
+      }
+      const name = lang() === "en" ? en : fa;
+      if (unit === "gram") {
+        const cups = amount / perCup;
+        lastResult = T(
+          faNum(trimNum(amount)) + " گرم " + name + " ≈ " + faNum(trimNum(cups)) + " پیمانه (" +
+            faNum(trimNum(cups * 16)) + " قاشق غذاخوری)",
+          trimNum(amount) + " g " + name + " ≈ " + trimNum(cups) + " cup(s) (" +
+            trimNum(cups * 16) + " tbsp)");
+      } else {
+        const cups = unit === "cup" ? amount : unit === "tbsp" ? amount / 16 : amount / 48;
+        const grams = cups * perCup;
+        const unitName = unit === "cup" ? T("پیمانه", "cup(s)") : unit === "tbsp" ? T("قاشق غذاخوری", "tbsp") : T("قاشق چای‌خوری", "tsp");
+        lastResult = T(
+          faNum(trimNum(amount)) + " " + unitName + " " + name + " ≈ " + faNum(Math.round(grams)) + " گرم",
+          trimNum(amount) + " " + unitName + " " + name + " ≈ " + Math.round(grams) + " g");
+      }
+      result.textContent = "🍰 " + lastResult;
+      return lastResult;
+    }
+    $("#fmCookBtn").addEventListener("click", convert);
+    sel.addEventListener("change", () => { if (lastResult) convert(); });
+    $("#fmCookCopyBtn").addEventListener("click", () => {
+      if (!lastResult) convert();
+      copyText(lastResult, T("نتیجه آشپزی کپی شد ✅", "Cooking result copied ✅"));
+    });
+    function scaleRecipe() {
+      const from = parseAmount($("#fmCookFrom").value);
+      const to = parseAmount($("#fmCookTo").value);
+      const text = $("#fmCookRecipe").value;
+      if (!isFinite(from) || !isFinite(to) || from <= 0 || to <= 0 || !text.trim()) {
+        $("#fmCookScaled").value = "";
+        result.textContent = T("دستور و تعداد نفرها رو درست وارد کن 👨‍🍳",
+          "Enter the recipe and serving counts correctly 👨‍🍳");
+        return "";
+      }
+      const factor = to / from;
+      const out = text.split(/\r?\n/).map(line => {
+        const m = line.match(/^(\s*)(\d+\s+\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?\s*\/\s*\d+|\d+(?:[.,]\d+)?|[۰-۹]+(?:[.,][۰-۹]+)?)(.*)$/);
+        if (!m) return line;
+        const n = parseAmount(m[2]);
+        if (!isFinite(n)) return line;
+        return m[1] + trimNum(n * factor) + m[3];
+      }).join("\n");
+      $("#fmCookScaled").value = out;
+      result.textContent = "👨‍🍳 " + T(
+        "دستور از " + faNum(trimNum(from)) + " نفر به " + faNum(trimNum(to)) + " نفر رسید (ضریب " + faNum(trimNum(factor)) + ")",
+        "Recipe scaled from " + trimNum(from) + " to " + trimNum(to) + " people (×" + trimNum(factor) + ")");
+      return out;
+    }
+    $("#fmCookScaleBtn").addEventListener("click", scaleRecipe);
+    $("#fmCookScaleCopyBtn").addEventListener("click", () => {
+      let out = $("#fmCookScaled").value;
+      if (!out) out = scaleRecipe();
+      copyText(out, T("دستور مقیاس‌شده کپی شد ✅", "Scaled recipe copied ✅"));
+    });
+    $("#fmCookClearBtn").addEventListener("click", () => {
+      $("#fmCookRecipe").value = ""; $("#fmCookScaled").value = "";
+      result.textContent = ""; lastResult = "";
+    });
+    window.FMCook = { convert, scaleRecipe };
+  })();
+
+  /* ================= 4. Voice recorder ================= */
+  (function () {
+    const startBtn = $("#fmRecStartBtn"); if (!startBtn) return;
+    const stopBtn = $("#fmRecStopBtn"), dlBtn = $("#fmRecDownloadBtn");
+    const player = $("#fmRecPlayer"), status = $("#fmRecStatus"), timer = $("#fmRecTimer");
+    let recorder = null, stream = null, chunks = [], blob = null, ext = "webm";
+    let startedAt = 0, tick = null;
+    const isInsecure = () => !window.isSecureContext ||
+      !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ||
+      typeof MediaRecorder === "undefined";
+    function insecureMsg() {
+      status.textContent = "🎙️ " + T(
+        "میکروفون روی فایل آفلاین باز نمی‌شه؛ برای ضبط صدا پنل رو از لینک امن یا برنامه نصب‌شده باز کن و اجازه میکروفون رو بده.",
+        "The microphone cannot open from an offline file; open the panel from the secure link or the installed app and allow microphone access.");
+    }
+    if (isInsecure()) insecureMsg();
+    function fmtTime(ms) {
+      const s = Math.floor(ms / 1000);
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+    function pickMime() {
+      const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", ""];
+      for (const c of candidates) {
+        if (!c || (window.MediaRecorder && MediaRecorder.isTypeSupported(c))) return c;
+      }
+      return "";
+    }
+    startBtn.addEventListener("click", async () => {
+      if (isInsecure()) { insecureMsg(); if (window.FMToast) window.FMToast(T("برای ضبط، لینک امن یا برنامه نصب‌شده لازم است 🎙️", "Recording needs the secure link or installed app 🎙️")); return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        status.textContent = "❌ " + T("اجازه میکروفون داده نشد؛ از تنظیمات مرورگر اجازه‌اش رو بده و دوباره امتحان کن. روی فایل آفلاین هم میکروفون باز نمی‌شه؛ از لینک امن یا برنامه نصب‌شده استفاده کن.",
+          "Microphone permission was denied; allow it in browser settings and try again. The microphone also cannot open from an offline file; use the secure link or installed app.");
+        return;
+      }
+      chunks = []; blob = null;
+      const mime = pickMime();
+      recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      ext = (recorder.mimeType || mime).includes("mp4") ? "m4a" : (recorder.mimeType || mime).includes("ogg") ? "ogg" : "webm";
+      recorder.addEventListener("dataavailable", e => { if (e.data && e.data.size) chunks.push(e.data); });
+      recorder.addEventListener("stop", () => {
+        blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        if (player.src) URL.revokeObjectURL(player.src);
+        player.src = URL.createObjectURL(blob);
+        player.hidden = false;
+        dlBtn.disabled = false;
+        status.textContent = "✅ " + T("ضبط آماده‌ست • " + fmtSize(blob.size) + " • می‌تونی گوشش بدی یا دانلودش کنی",
+          "Recording ready • " + fmtSize(blob.size) + " • play it or download it");
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      });
+      recorder.start(250);
+      startedAt = Date.now();
+      timer.textContent = "00:00";
+      clearInterval(tick);
+      tick = setInterval(() => { timer.textContent = fmtTime(Date.now() - startedAt); }, 250);
+      startBtn.disabled = true; stopBtn.disabled = false; dlBtn.disabled = true;
+      status.textContent = "🔴 " + T("در حال ضبط…", "Recording…");
+    });
+    stopBtn.addEventListener("click", () => {
+      if (recorder && recorder.state !== "inactive") recorder.stop();
+      clearInterval(tick);
+      startBtn.disabled = false; stopBtn.disabled = true;
+    });
+    dlBtn.addEventListener("click", () => {
+      if (!blob) return;
+      download(blob, "fm-recording." + ext);
+      status.textContent = "✅ " + T("فایل صدا دانلود شد: fm-recording." + ext,
+        "Audio downloaded: fm-recording." + ext);
+    });
+    $("#fmRecClearBtn").addEventListener("click", () => {
+      if (recorder && recorder.state !== "inactive") recorder.stop();
+      clearInterval(tick);
+      chunks = []; blob = null;
+      if (player.src) URL.revokeObjectURL(player.src);
+      player.removeAttribute("src"); player.hidden = true;
+      timer.textContent = "00:00";
+      startBtn.disabled = false; stopBtn.disabled = true; dlBtn.disabled = true;
+      status.textContent = isInsecure() ? "" : T("ضبط پاک شد", "Recording cleared");
+      if (isInsecure()) insecureMsg();
+    });
+    window.FMRecorder = { insecure: isInsecure, hasBlob: () => !!blob };
+  })();
+
+  /* ================= 5. Lottery / random picker ================= */
+  (function () {
+    const input = $("#fmLotteryInput"); if (!input) return;
+    const winnersEl = $("#fmLotteryWinners"), status = $("#fmLotteryStatus");
+    let winners = [], spinning = false;
+    function randInt(max) {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return a[0] % max;
+    }
+    function render(list, spinningName) {
+      winnersEl.innerHTML = "";
+      const shown = spinningName ? [spinningName] : list;
+      shown.forEach((name, i) => {
+        const chip = document.createElement("div");
+        chip.className = "fm-winner" + (spinningName ? " spinning" : "");
+        chip.textContent = spinningName ? "🎲 " + name : "🏆 " + (list.length > 1 ? faNum(i + 1) + ". " : "") + name;
+        winnersEl.appendChild(chip);
+      });
+    }
+    function draw() {
+      if (spinning) return winners;
+      const names = input.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (names.length < 2) {
+        status.textContent = T("حداقل دو اسم یا گزینه وارد کن 🎲", "Enter at least two names or options 🎲");
+        return [];
+      }
+      let count = parseInt($("#fmLotteryCount").value, 10);
+      if (!isFinite(count) || count < 1) count = 1;
+      const repeat = $("#fmLotteryRepeat").checked;
+      if (!repeat && count > names.length) count = names.length;
+      spinning = true;
+      let ticks = 0;
+      const iv = setInterval(() => {
+        render([], names[randInt(names.length)]);
+        if (++ticks >= 14) {
+          clearInterval(iv);
+          const pool = [...names];
+          winners = [];
+          for (let i = 0; i < count; i++) {
+            if (repeat) winners.push(names[randInt(names.length)]);
+            else winners.push(pool.splice(randInt(pool.length), 1)[0]);
+          }
+          spinning = false;
+          render(winners);
+          status.textContent = "🎉 " + T(
+            faNum(winners.length) + " برنده از بین " + faNum(names.length) + " گزینه انتخاب شد",
+            winners.length + " winner(s) picked from " + names.length + " options");
+        }
+      }, 70);
+      return winners;
+    }
+    $("#fmLotteryBtn").addEventListener("click", draw);
+    $("#fmLotteryCopyBtn").addEventListener("click", () => {
+      if (!winners.length) {
+        status.textContent = T("اول قرعه‌کشی کن، بعد برنده‌ها رو کپی کن 🎲", "Draw first, then copy the winners 🎲");
+        return;
+      }
+      copyText(winners.join("\n"), T("برنده‌ها کپی شدن ✅", "Winners copied ✅"));
+    });
+    $("#fmLotteryClearBtn").addEventListener("click", () => {
+      input.value = ""; winners = []; winnersEl.innerHTML = ""; status.textContent = "";
+    });
+    window.FMLottery = { draw, winners: () => winners };
+  })();
 })();
 
 </script>

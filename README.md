@@ -1,8 +1,8 @@
-# 🔐 FM Panel Offline v6 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v6.1 — Miadfm Offline Tools
 
-**46 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**51 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 6 — Bilingual English / Persian**
+**Version 6.1 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -11,6 +11,15 @@
 | Mobile — dark | Mobile — light |
 | --- | --- |
 | <img src="screenshots/mobile-dark.png" alt="FM Panel Offline on mobile, dark theme" width="300" /> | <img src="screenshots/mobile-light.png" alt="FM Panel Offline on mobile, light theme" width="300" /> |
+
+## What's new in v6.1
+- 🧹 **Config list organizer** — paste VLESS/VMess/Trojan/SS/Hysteria2/TUIC configs, drop duplicates (even with different names), rename remarks in order (FM-01, FM-02…), sort by protocol, copy or download as TXT or a base64 subscription; a base64 subscription can also be pasted in. Fully offline
+- 📦 **ZIP maker & opener** — build a compressed ZIP from several files, browse a ZIP's contents and sizes, extract one file or all of them, right in the browser
+- 🍰 **Cooking converter** — 20 common ingredients, cups and spoons to grams and back, plus scaling a recipe up or down by servings
+- 🎙️ **Voice recorder** — record with the microphone, play it back and download it; on a local `file://` page it explains clearly that the microphone needs the secure link or the installed app
+- 🎲 **Random picker** — draw one or more winners from a list, with optional repeats and copy
+- 🎨 Light-theme fix: the active section chip and tab keep their jewel gradient in light mode
+- 🧮 Now **51 offline tools** in five sections; the exact approved jewel PWA icon (royal purple, gold lock) is unchanged
 
 ## What's new in v6
 - 🎨 **Full redesign** — floating glass card, gradient glow, circular FM logo, status badge, pill chips, sunken inputs, separate output boxes and toast messages; two-column grid on desktop, single column on mobile
@@ -26,11 +35,11 @@
 - 📋 Copy buttons fixed everywhere, including on local `file://` pages; the QR scanner now explains clearly that the camera needs a secure link or the installed app, while scanning from an image works anywhere
 
 ## Sections
-- **🔐 Security** — Hashing (text & file in one card, hash comparison), Encryption (ciphers & encoding, the personal *Miad Cipher*, FM Obfuscator, real AES-GCM text & file encryption), Password & ID (password generator, UUID generator), Config (spoof config converter for VLESS/Trojan/VMESS)
-- **🧮 Calculator** — Converters (unit, file size, number base, number to Persian words), Time & date (Unix time, hours/minutes/seconds, date difference & age, Jalali ↔️ Gregorian), Health & percent (percentages, BMI with healthy weight range)
-- **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (emoji picker, Persian/English typing speed test)
+- **🔐 Security** — Hashing (text & file in one card, hash comparison), Encryption (ciphers & encoding, the personal *Miad Cipher*, FM Obfuscator, real AES-GCM text & file encryption), Password & ID (password generator, UUID generator), Config (spoof config converter for VLESS/Trojan/VMESS, config list organizer with dedupe, ordered remarks and base64 subscription export)
+- **🧮 Calculator** — Converters (unit, file size, number base, number to Persian words), Time & date (Unix time, hours/minutes/seconds, date difference & age, Jalali ↔️ Gregorian), Health & percent (percentages, BMI with healthy weight range), Cooking (cups/spoons ↔️ grams for 20 ingredients, recipe scaling by servings)
+- **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (emoji picker, Persian/English typing speed test, random picker)
 - **🖼️ Image** — Photo editing (resize/compress/convert, advanced editor), Color (color tools, palette & eyedropper from a photo), QR (generate, scan, Wi-Fi & contact-card QR), Photo privacy (metadata cleaner, hide text in an image, image ↔️ Base64)
-- **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion)
+- **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion), Files & ZIP (ZIP maker & opener), voice recorder in Video & audio
 
 ## Highlights
 - 📦 **Single file** — even the fonts are embedded; zero network requests
@@ -56,11 +65,20 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v6 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v6.1 — ابزارهای آفلاین Miadfm
 
-**46 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**51 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 6 — دوزبانه انگلیسی / فارسی**
+**نسخه 6.1 — دوزبانه انگلیسی / فارسی**
+
+## تازه‌های نسخه 6.1
+- 🧹 **مرتب‌ساز لیست کانفیگ** — کانفیگ‌های VLESS و VMess و Trojan و SS و Hysteria2 و TUIC رو بچسبون، تکراری‌ها حتی با اسم متفاوت حذف بشن، ریمارک‌ها مرتب نام‌گذاری بشن (FM-01 و FM-02 و… )، بر اساس پروتکل مرتب بشن و خروجی TXT یا ساب base64 بگیر؛ ساب base64 هم می‌تونه ورودی باشه. کاملاً آفلاین
+- 📦 **زیپ‌ساز و بازکننده زیپ** — از چند فایل ZIP فشرده بساز، داخل ZIP و حجم فایل‌هاش رو ببین و تکی یا همه رو استخراج کن، داخل خود مرورگر
+- 🍰 **مبدل آشپزی** — ۲۰ ماده رایج، پیمانه و قاشق به گرم و برعکس، و بزرگ و کوچیک‌کردن دستور بر اساس تعداد نفر
+- 🎙️ **ضبط صدا** — با میکروفون ضبط کن، پخش کن و دانلود بگیر؛ روی فایل محلی `file://` شفاف می‌گه میکروفون به لینک امن یا برنامه نصب‌شده نیاز داره
+- 🎲 **قرعه‌کشی** — یک یا چند برنده از لیست انتخاب کن، با برنده تکراری اختیاری و کپی
+- 🎨 اصلاح حالت روشن: چیپ بخش فعال و تب فعال توی حالت روشن هم گرادیان جواهری رو نگه می‌دارن
+- 🧮 حالا **51 ابزار آفلاین** در پنج بخش؛ آیکون جواهری دقیق نمونه تأییدشده (بنفش سلطنتی با قفل طلایی) دست نخورده
 
 ## تازه‌های نسخه 6
 - 🎨 **بازطراحی کامل** — کارت شناور شیشه‌ای، هاله و گرادیان، لوگوی دایره‌ای FM، بج وضعیت، چیپ‌های قرصی، ورودی‌های فرورفته، باکس خروجی جدا و تست شناور؛ دسکتاپ گرید دو ستونه و موبایل تک‌ستونه
@@ -76,11 +94,11 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 - 📋 دکمه‌های کپی همه‌جا درست شدن، حتی روی فایل محلی `file://`؛ اسکن QR هم شفاف می‌گه دوربین به لینک امن یا برنامه نصب‌شده نیاز داره و اسکن از روی عکس همه‌جا کار می‌کنه
 
 ## بخش‌ها
-- **🔐 امنیت** — هش (متن و فایل در یک کادر، مقایسه دو هش)، رمزنگاری (مجموعه رمزنگاری و کدگذاری، **رمز میعاد**، مخدوش‌گر FM و رمزنگاری واقعی متن و فایل با AES-GCM)، رمز و شناسه (تولیدکننده رمز عبور و مولد UUID)، کانفیگ (مبدل کانفیگ اسپوف برای VLESS و Trojan و VMESS)
-- **🧮 محاسبه** — مبدل‌ها (واحد، حجم فایل، مبنای عدد و عدد به حروف فارسی)، زمان و تاریخ (یونیکس، ساعت و دقیقه و ثانیه، اختلاف تاریخ و سن و شمسی ↔️ میلادی)، سلامت و درصد (درصد و BMI با محدوده وزن سالم)
-- **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (ایموجی‌پیکر و تست سرعت تایپ فارسی و انگلیسی)
+- **🔐 امنیت** — هش (متن و فایل در یک کادر، مقایسه دو هش)، رمزنگاری (مجموعه رمزنگاری و کدگذاری، **رمز میعاد**، مخدوش‌گر FM و رمزنگاری واقعی متن و فایل با AES-GCM)، رمز و شناسه (تولیدکننده رمز عبور و مولد UUID)، کانفیگ (مبدل کانفیگ اسپوف برای VLESS و Trojan و VMESS و مرتب‌ساز لیست کانفیگ با حذف تکراری و ریمارک مرتب و خروجی ساب base64)
+- **🧮 محاسبه** — مبدل‌ها (واحد، حجم فایل، مبنای عدد و عدد به حروف فارسی)، زمان و تاریخ (یونیکس، ساعت و دقیقه و ثانیه، اختلاف تاریخ و سن و شمسی ↔️ میلادی)، سلامت و درصد (درصد و BMI با محدوده وزن سالم)، آشپزی (پیمانه و قاشق ↔️ گرم برای ۲۰ ماده و مقیاس دستور با تعداد نفر)
+- **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (ایموجی‌پیکر، تست سرعت تایپ فارسی و انگلیسی و قرعه‌کشی)
 - **🖼️ تصویر** — ویرایش عکس (تغییر اندازه و تبدیل و ویرایشگر پیشرفته)، رنگ (ابزار رنگ و پالت و قطره‌چکان از روی عکس)، QR (ساخت، اسکن و وای‌فای و کارت تماس)، حریم خصوصی عکس (پاک‌کن متادیتا، مخفی‌کردن متن در عکس و تصویر ↔️ Base64)
-- **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)
+- **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)، فایل و زیپ (زیپ‌ساز و بازکننده زیپ) و ضبط صدا در ویدیو و صدا
 
 ## ویژگی‌ها
 - 📦 **یک فایل تکی** — فونت‌ها هم داخل خود فایلن؛ هیچ درخواست اینترنتی انجام نمی‌شه

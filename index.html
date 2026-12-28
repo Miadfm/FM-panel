@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6.3 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.4 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6.3 — 54 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.4 — 54 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1042,6 +1042,15 @@ button.fm-small{padding:7px 14px;font-size:.92em}
 #fmEmojiText{font-size:13px;line-height:1.35;white-space:pre;overflow:auto}
 
 </style>
+<style>
+/* FM Panel Offline v6.4: target-size compression compare */
+.fm-compare{position:relative;max-width:100%;margin:12px auto;border-radius:12px;overflow:hidden;line-height:0;background:rgba(0,0,0,.25)}
+.fm-compare img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.fm-compare #imgResizePreview{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 50%)}
+.fm-compare-tag{position:absolute;top:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1.7;pointer-events:none}
+.fm-compare-before{left:8px}.fm-compare-after{right:8px}
+.fm-compare input[type=range]{position:absolute;left:4%;right:4%;bottom:10px;width:92%;margin:0}
+</style>
 </head>
 
 <body>
@@ -1815,20 +1824,41 @@ button.fm-small{padding:7px 14px;font-size:.92em}
                 </div>
                 <div>
                   <label for="imgQuality">کیفیت: <span id="imgQualityVal">85</span>٪</label>
-                  <input id="imgQuality" type="range" min="10" max="100" value="85" />
+                  <input id="imgQuality" type="range" min="5" max="100" value="85" />
+                  <div class="actions" style="margin-top:6px">
+                    <button type="button" class="secondary" data-img-quality="45">حداکثر فشرده‌سازی</button>
+                    <button type="button" class="secondary" data-img-quality="75">متعادل</button>
+                    <button type="button" class="secondary" data-img-quality="92">کیفیت بالا</button>
+                  </div>
                 </div>
               </div>
+              <div class="compare-grid">
+                <div>
+                  <label for="imgTargetKB">حجم هدف (کیلوبایت)</label>
+                  <input id="imgTargetKB" type="number" min="1" max="102400" placeholder="مثلاً 200" />
+                </div>
+                <div style="display:flex;align-items:flex-end">
+                  <button type="button" id="imgTargetBtn" style="width:100%">فشرده‌سازی تا حجم هدف</button>
+                </div>
+              </div>
+              <div class="hint">حجم هدف رو بگو تا پنل خودش کیفیت JPG یا WebP رو تنظیم کنه و اگه لازم شد ابعاد رو هم کم‌کم کوچیک کنه تا خروجی زیر همون حجم بشه.</div>
               <div class="actions">
                 <button type="button" id="imgResizeBtn">پردازش تصویر</button>
               </div>
-              <img id="imgResizePreview" alt="پیش‌نمایش تصویر خروجی" hidden />
+              <div id="imgCompare" class="fm-compare" dir="ltr" hidden>
+                <img id="imgCompareBefore" alt="تصویر اصلی" />
+                <img id="imgResizePreview" alt="پیش‌نمایش تصویر خروجی" />
+                <span class="fm-compare-tag fm-compare-before">قبل</span>
+                <span class="fm-compare-tag fm-compare-after">بعد</span>
+                <input id="imgCompareRange" type="range" min="0" max="100" value="50" aria-label="مقایسه قبل و بعد" />
+              </div>
               <div id="imgResizeOutInfo" class="hint"></div>
               <div class="actions">
                 <a id="imgResizeDownload" hidden style="text-decoration:none">
                   <button type="button" class="success">دانلود تصویر</button>
                 </a>
               </div>
-              <div class="hint">برای کم‌کردن حجم، قالب JPG یا WebP با کیفیت حدود ۸۰٪ معمولاً بهترین نتیجه رو می‌ده. همه‌چیز روی دستگاه خودت انجام می‌شه.</div>
+              <div class="hint">برای کم‌کردن حجم، قالب JPG یا WebP با کیفیت حدود ۸۰٪ معمولاً بهترین نتیجه رو می‌ده؛ یا حجم هدف رو وارد کن تا پنل خودش بهش برسه. همه‌چیز روی دستگاه خودت انجام می‌شه.</div>
               <div id="imgResizeStatus" class="status" aria-live="polite"></div>
             </section>
             <section class="card full">
@@ -4479,26 +4509,38 @@ function isJalaliLeap(jy) { return jalCal(jy).leap === 0; }
       });
     })();
 
-    // --- تغییر اندازه و تبدیل تصویر ---
+    // --- تغییر اندازه و تبدیل تصویر + فشرده‌سازی با حجم هدف (v6.4) ---
     (function imageResizer() {
       const fileEl = $("#imgResizeFile"), infoEl = $("#imgResizeInfo"), status = $("#imgResizeStatus");
       const widthEl = $("#imgWidth"), heightEl = $("#imgHeight"), keepEl = $("#imgKeepRatio");
       const formatEl = $("#imgFormat"), qualityEl = $("#imgQuality"), qualityVal = $("#imgQualityVal");
+      const targetEl = $("#imgTargetKB");
+      const compareEl = $("#imgCompare"), beforeEl = $("#imgCompareBefore"), rangeEl = $("#imgCompareRange");
       const previewEl = $("#imgResizePreview"), outInfoEl = $("#imgResizeOutInfo"), downloadEl = $("#imgResizeDownload");
-      let bitmap = null, originalName = "image", outputUrl = null;
-      const formatBytesLocal = (bytes) => bytes < 1024 ? `${bytes} بایت`
-        : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} کیلوبایت` : `${(bytes / 1048576).toFixed(2)} مگابایت`;
+      const isEn = () => document.documentElement.lang === "en";
+      const T = (fa, en) => (isEn() ? en : fa);
+      let bitmap = null, originalName = "image", originalSize = 0, originalUrl = null, outputUrl = null;
+      const fmtBytes = (bytes) => {
+        if (bytes < 1024) return T(`${bytes} بایت`, `${bytes} B`);
+        if (bytes < 1048576) return T(`${(bytes / 1024).toFixed(1)} کیلوبایت`, `${(bytes / 1024).toFixed(1)} KB`);
+        return T(`${(bytes / 1048576).toFixed(2)} مگابایت`, `${(bytes / 1048576).toFixed(2)} MB`);
+      };
+      const num = (n) => n.toLocaleString(isEn() ? "en-US" : "fa-IR");
       fileEl.addEventListener("change", async () => {
         const file = fileEl.files[0];
         if (!file) return;
         try {
           bitmap = await createImageBitmap(file);
           originalName = file.name.replace(/\.[^.]+$/, "") || "image";
+          originalSize = file.size;
+          if (originalUrl) URL.revokeObjectURL(originalUrl);
+          originalUrl = URL.createObjectURL(file);
+          beforeEl.src = originalUrl;
           widthEl.value = bitmap.width;
           heightEl.value = bitmap.height;
-          infoEl.textContent = `${file.name} — ${bitmap.width.toLocaleString("fa-IR")}×${bitmap.height.toLocaleString("fa-IR")} — ${formatBytesLocal(file.size)}`;
-          setStatus(status, "تصویر آماده‌ست؛ اندازه و قالب رو انتخاب کن.", "success");
-        } catch { setStatus(status, "این فایل تصویر معتبری نیست.", "error"); }
+          infoEl.textContent = `${file.name} — ${num(bitmap.width)}×${num(bitmap.height)} — ${fmtBytes(file.size)}`;
+          setStatus(status, T("تصویر آماده‌ست؛ اندازه و قالب رو انتخاب کن یا حجم هدف بده.", "Image ready; pick size and format, or enter a target size."), "success");
+        } catch { setStatus(status, T("این فایل تصویر معتبری نیست.", "This file is not a valid image."), "error"); }
       });
       widthEl.addEventListener("input", () => {
         if (bitmap && keepEl.checked && Number(widthEl.value) > 0)
@@ -4510,40 +4552,126 @@ function isJalaliLeap(jy) { return jalCal(jy).leap === 0; }
       });
       document.querySelectorAll("[data-img-scale]").forEach((button) => {
         button.addEventListener("click", () => {
-          if (!bitmap) { setStatus(status, "اول یه تصویر انتخاب کن 😅", "error"); return; }
+          if (!bitmap) { setStatus(status, T("اول یه تصویر انتخاب کن 😅", "Choose an image first 😅"), "error"); return; }
           const scale = Number(button.dataset.imgScale);
           widthEl.value = Math.max(1, Math.round(bitmap.width * scale));
           heightEl.value = Math.max(1, Math.round(bitmap.height * scale));
         });
       });
       qualityEl.addEventListener("input", () => { qualityVal.textContent = qualityEl.value; });
-      $("#imgResizeBtn").addEventListener("click", () => {
-        if (!bitmap) { setStatus(status, "اول یه تصویر انتخاب کن 😅", "error"); return; }
+      document.querySelectorAll("[data-img-quality]").forEach((button) => {
+        button.addEventListener("click", () => {
+          qualityEl.value = button.dataset.imgQuality;
+          qualityVal.textContent = qualityEl.value;
+        });
+      });
+      rangeEl.addEventListener("input", () => {
+        previewEl.style.clipPath = `inset(0 0 0 ${rangeEl.value}%)`;
+      });
+      function renderBlob(width, height, format, quality) {
+        return new Promise((resolve) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (format === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height); }
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          canvas.toBlob((blob) => resolve(blob), format, quality / 100);
+        });
+      }
+      function showResult(blob, width, height, quality) {
+        if (outputUrl) URL.revokeObjectURL(outputUrl);
+        outputUrl = URL.createObjectURL(blob);
+        previewEl.src = outputUrl;
+        previewEl.dataset.size = String(blob.size);
+        previewEl.dataset.type = blob.type;
+        compareEl.hidden = false;
+        rangeEl.value = 50;
+        previewEl.style.clipPath = "inset(0 0 0 50%)";
+        const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+        downloadEl.href = outputUrl;
+        downloadEl.download = `${originalName}-${width}x${height}.${ext}`;
+        downloadEl.hidden = false;
+        const diff = originalSize ? ((originalSize - blob.size) / originalSize) * 100 : 0;
+        const diffText = !originalSize ? "" : diff >= 0
+          ? T(` — ${num(Math.round(diff * 10) / 10)}٪ کوچک‌تر از اصلی`, ` — ${num(Math.round(diff * 10) / 10)}% smaller than the original`)
+          : T(` — ${num(Math.round(-diff * 10) / 10)}٪ بزرگ‌تر از اصلی`, ` — ${num(Math.round(-diff * 10) / 10)}% larger than the original`);
+        outInfoEl.textContent = T(
+          `اصلی: ${fmtBytes(originalSize)} ← خروجی: ${num(width)}×${num(height)} — ${fmtBytes(blob.size)} — کیفیت ${num(quality)}٪${diffText}`,
+          `Original: ${fmtBytes(originalSize)} → Output: ${num(width)}×${num(height)} — ${fmtBytes(blob.size)} — quality ${num(quality)}%${diffText}`) +
+          (blob.type !== formatEl.value ? T(" (مرورگرت قالب انتخابی رو پشتیبانی نکرد و قالب جایگزین استفاده شد)", " (your browser did not support the chosen format, so a fallback was used)") : "");
+      }
+      function readDims() {
         const width = Math.round(Number(widthEl.value)), height = Math.round(Number(heightEl.value));
-        if (!(width > 0 && height > 0) || width > 12000 || height > 12000) {
-          setStatus(status, "ابعاد باید بین ۱ تا ۱۲۰۰۰ پیکسل باشن.", "error"); return;
+        if (!(width > 0 && height > 0) || width > 12000 || height > 12000) return null;
+        return { width, height };
+      }
+      $("#imgResizeBtn").addEventListener("click", async () => {
+        if (!bitmap) { setStatus(status, T("اول یه تصویر انتخاب کن 😅", "Choose an image first 😅"), "error"); return; }
+        const dims = readDims();
+        if (!dims) { setStatus(status, T("ابعاد باید بین ۱ تا ۱۲۰۰۰ پیکسل باشن.", "Dimensions must be between 1 and 12000 pixels."), "error"); return; }
+        const quality = Number(qualityEl.value);
+        const blob = await renderBlob(dims.width, dims.height, formatEl.value, quality);
+        if (!blob) { setStatus(status, T("تبدیل انجام نشد؛ قالب دیگه‌ای رو امتحان کن.", "Conversion failed; try another format."), "error"); return; }
+        showResult(blob, dims.width, dims.height, quality);
+        setStatus(status, T("تصویر آماده دانلوده ✅", "Image ready to download ✅"), "success");
+      });
+      $("#imgTargetBtn").addEventListener("click", async () => {
+        if (!bitmap) { setStatus(status, T("اول یه تصویر انتخاب کن 😅", "Choose an image first 😅"), "error"); return; }
+        const dims = readDims();
+        if (!dims) { setStatus(status, T("ابعاد باید بین ۱ تا ۱۲۰۰۰ پیکسل باشن.", "Dimensions must be between 1 and 12000 pixels."), "error"); return; }
+        const targetKB = Number(String(targetEl.value).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+        if (!(targetKB > 0)) { setStatus(status, T("حجم هدف رو به کیلوبایت وارد کن، مثلاً 200.", "Enter the target size in KB, e.g. 200."), "error"); return; }
+        const targetBytes = Math.floor(targetKB * 1024);
+        let format = formatEl.value;
+        if (format !== "image/jpeg" && format !== "image/webp") {
+          format = "image/webp";
+          formatEl.value = format;
         }
-        const canvas = document.createElement("canvas");
-        canvas.width = width; canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        if (formatEl.value === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height); }
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(bitmap, 0, 0, width, height);
-        canvas.toBlob((blob) => {
-          if (!blob) { setStatus(status, "تبدیل انجام نشد؛ قالب دیگه‌ای رو امتحان کن.", "error"); return; }
-          if (outputUrl) URL.revokeObjectURL(outputUrl);
-          outputUrl = URL.createObjectURL(blob);
-          previewEl.src = outputUrl;
-          previewEl.hidden = false;
-          const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
-          downloadEl.href = outputUrl;
-          downloadEl.download = `${originalName}-${width}x${height}.${ext}`;
-          downloadEl.hidden = false;
-          outInfoEl.textContent = `خروجی: ${width.toLocaleString("fa-IR")}×${height.toLocaleString("fa-IR")} — ${formatBytesLocal(blob.size)}` +
-            (blob.type !== formatEl.value ? " (مرورگرت قالب انتخابی رو پشتیبانی نکرد و قالب جایگزین استفاده شد)" : "");
-          setStatus(status, "تصویر آماده دانلوده ✅", "success");
-        }, formatEl.value, Number(qualityEl.value) / 100);
+        setStatus(status, T("دارم کیفیت و ابعاد رو تنظیم می‌کنم تا به حجم هدف برسم… ⏳", "Adjusting quality and dimensions to reach the target size… ⏳"));
+        const scales = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.42, 0.35, 0.28, 0.22, 0.16, 0.12, 0.09, 0.06];
+        let best = null;
+        for (const scale of scales) {
+          const width = Math.max(1, Math.round(dims.width * scale));
+          const height = Math.max(1, Math.round(dims.height * scale));
+          let lo = 5, hi = 95, found = null;
+          const topBlob = await renderBlob(width, height, format, hi);
+          if (!topBlob) break;
+          if (topBlob.size <= targetBytes) { found = { blob: topBlob, width, height, quality: hi }; }
+          else {
+            const lowBlob = await renderBlob(width, height, format, lo);
+            if (lowBlob && lowBlob.size <= targetBytes) {
+              let bestQ = lo, bestBlob = lowBlob;
+              let a = lo + 1, b = hi - 1;
+              while (a <= b) {
+                const mid = Math.floor((a + b) / 2);
+                const blob = await renderBlob(width, height, format, mid);
+                if (!blob) break;
+                if (blob.size <= targetBytes) { bestQ = mid; bestBlob = blob; a = mid + 1; }
+                else b = mid - 1;
+              }
+              found = { blob: bestBlob, width, height, quality: bestQ };
+            } else if (lowBlob && (!best || lowBlob.size < best.blob.size)) {
+              best = { blob: lowBlob, width, height, quality: lo };
+            }
+          }
+          if (found) { best = found; break; }
+          if (width <= 16 || height <= 16) break;
+        }
+        if (!best) { setStatus(status, T("فشرده‌سازی انجام نشد؛ قالب دیگه‌ای رو امتحان کن.", "Compression failed; try another format."), "error"); return; }
+        widthEl.value = best.width;
+        heightEl.value = best.height;
+        qualityEl.value = best.quality;
+        qualityVal.textContent = best.quality;
+        showResult(best.blob, best.width, best.height, best.quality);
+        if (best.blob.size <= targetBytes) {
+          setStatus(status, T(`رسیدیم ✅ خروجی ${fmtBytes(best.blob.size)} و زیر حجم هدف ${num(targetKB)} کیلوبایته.`,
+            `Done ✅ Output is ${fmtBytes(best.blob.size)}, under the ${num(targetKB)} KB target.`), "success");
+        } else {
+          setStatus(status, T(`به حجم هدف نرسید 😅 کمترین حجم ممکن ${fmtBytes(best.blob.size)} شد؛ حجم هدف رو بیشتر کن یا ابعاد رو کوچیک‌تر کن.`,
+            `Could not reach the target 😅 The smallest possible output is ${fmtBytes(best.blob.size)}; raise the target or shrink the dimensions.`), "error");
+        }
       });
     })();
 
@@ -5230,7 +5358,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6.3 — پنل آفلاین Miadfm": "FM Panel Offline v6.3 — Miadfm Offline Panel",
+        "FM Panel Offline v6.4 — پنل آفلاین Miadfm": "FM Panel Offline v6.4 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5330,6 +5458,13 @@ function miadDecrypt(code, key) {
         "کیفیت:": "Quality:", "٪": "%", "پردازش تصویر": "Process image",
         "دانلود تصویر": "Download image",
         "برای کم‌کردن حجم، قالب JPG یا WebP با کیفیت حدود ۸۰٪ معمولاً بهترین نتیجه رو می‌ده. همه‌چیز روی دستگاه خودت انجام می‌شه.": "To reduce size, JPG or WebP at around 80% quality usually works best. Everything happens on your own device.",
+        "حداکثر فشرده‌سازی": "Maximum compression", "متعادل": "Balanced", "کیفیت بالا": "High quality",
+        "حجم هدف (کیلوبایت)": "Target size (KB)", "مثلاً 200": "e.g. 200",
+        "فشرده‌سازی تا حجم هدف": "Compress to target size",
+        "حجم هدف رو بگو تا پنل خودش کیفیت JPG یا WebP رو تنظیم کنه و اگه لازم شد ابعاد رو هم کم‌کم کوچیک کنه تا خروجی زیر همون حجم بشه.": "Enter a target size and the panel adjusts JPG or WebP quality itself, shrinking dimensions gradually if needed, until the output is under that size.",
+        "برای کم‌کردن حجم، قالب JPG یا WebP با کیفیت حدود ۸۰٪ معمولاً بهترین نتیجه رو می‌ده؛ یا حجم هدف رو وارد کن تا پنل خودش بهش برسه. همه‌چیز روی دستگاه خودت انجام می‌شه.": "To reduce size, JPG or WebP at around 80% quality usually works best; or enter a target size and let the panel reach it. Everything happens on your own device.",
+        "قبل": "Before", "بعد": "After", "مقایسه قبل و بعد": "Before and after comparison",
+        "تصویر اصلی": "Original image", "پیش‌نمایش تصویر خروجی": "Output image preview",
         "🖼️ تصویر ↔️ Base64": "🖼️ Image ↔️ Base64",
         "انتخاب تصویر (Encode)": "Choose an image (Encode)",
         "تبدیل تصویر به Base64": "Convert image to Base64", "کد Base64": "Base64 code",
@@ -5342,7 +5477,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6.3 — Miadfm": "FM Panel Offline v6.3 — Miadfm",
+        "FM Panel Offline v6.4 — Miadfm": "FM Panel Offline v6.4 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5757,7 +5892,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6.3 — Miadfm Offline Panel" : "FM Panel Offline v6.3 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.4 — Miadfm Offline Panel" : "FM Panel Offline v6.4 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -6116,7 +6251,7 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.3</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.4</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>54</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
@@ -9220,7 +9355,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶٫۳ • ۵۴ ابزار • کاملاً آفلاین", "✨ Version 6.3 • 54 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۴ • ۵۴ ابزار • کاملاً آفلاین", "✨ Version 6.4 • 54 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -9412,7 +9547,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["سرعت تایپ با کلمه در دقیقه و دقت سنجیده می‌شه؛ رکوردت روی همین دستگاه می‌مونه.", "Typing speed is measured in words per minute with accuracy; your record stays on this device."],
     ["اگه با کیبورد اشتباه تایپ کردی، جهت تبدیل رو با دکمه‌های «انگلیسی به فارسی» و «فارسی به انگلیسی» انتخاب کن.", "If you typed with the wrong keyboard, pick the direction with the English-to-Persian and Persian-to-English buttons."],
     ["ی و ک عربی رو فارسی می‌کنه و نیم‌فاصله‌های رایج رو درست می‌کنه.", "Turns Arabic ي and ك into Persian ی and ک and fixes common half-spaces."],
-    ["عکس رو کوچک‌تر و سبک‌تر می‌کنه؛ کیفیت پایین‌تر یعنی حجم کمتر ولی جزئیات کمتر.", "Makes photos smaller and lighter; lower quality means smaller size but less detail."],
+    ["عکس رو کوچک‌تر و سبک‌تر می‌کنه؛ کیفیت پایین‌تر یعنی حجم کمتر ولی جزئیات کمتر. با حجم هدف، پنل خودش کیفیت و در صورت نیاز ابعاد رو کم می‌کنه تا خروجی زیر همون حجم بشه و درصد کم‌شدن رو نشون می‌ده.", "Makes photos smaller and lighter; lower quality means smaller size but less detail. With a target size, the panel lowers quality and, if needed, dimensions until the output fits, and shows the saving percent."],
     ["برش، چرخش و فیلتر روی خود دستگاه انجام می‌شه و عکس جایی ارسال نمی‌شه.", "Crop, rotate and filters run on your device; the photo is never uploaded."],
     ["Base64 عکس رو به متن تبدیل می‌کنه تا داخل کد یا پیام جا بشه؛ حجمش حدود یک‌سوم بیشتر می‌شه.", "Base64 turns an image into text for code or messages; it grows by about a third."],
     ["کد رنگ رو در قالب‌های مختلف می‌ده و کنتراست متن روی پس‌زمینه رو می‌سنجه.", "Gives color codes in several formats and measures text contrast on a background."],

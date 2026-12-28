@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6.4 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.5 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6.4 — 54 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.5 — 55 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1050,6 +1050,21 @@ button.fm-small{padding:7px 14px;font-size:.92em}
 .fm-compare-tag{position:absolute;top:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1.7;pointer-events:none}
 .fm-compare-before{left:8px}.fm-compare-after{right:8px}
 .fm-compare input[type=range]{position:absolute;left:4%;right:4%;bottom:10px;width:92%;margin:0}
+</style>
+<style>
+/* FM v6.5 world clock */
+.fm-wc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.fm-wc-city{border:1px solid var(--border,rgba(255,255,255,.14));border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04);position:relative}
+.fm-wc-city.tehran{outline:2px solid rgba(255,193,7,.55)}
+.fm-wc-name{font-weight:700;font-size:1rem;display:flex;align-items:center;gap:6px}
+.fm-wc-time{font-family:"JetBrains Mono",monospace;font-size:1.55rem;font-weight:700;direction:ltr;text-align:start;margin:4px 0 2px}
+.fm-wc-date{opacity:.85;font-size:.86rem}
+.fm-wc-diff{opacity:.75;font-size:.82rem;margin-top:2px}
+.fm-wc-del{position:absolute;top:8px;inset-inline-end:8px;border:none;background:transparent;cursor:pointer;font-size:.95rem;opacity:.65;padding:2px 6px}
+.fm-wc-del:hover{opacity:1}
+.fm-wc-add{display:grid;gap:8px}
+@media (max-width:480px){.fm-wc-grid{grid-template-columns:1fr 1fr}.fm-wc-time{font-size:1.25rem}}
+
 </style>
 </head>
 
@@ -2510,6 +2525,26 @@ button.fm-small{padding:7px 14px;font-size:.92em}
               <label for="fmEmojiText" data-fa="متن ایموجی‌ها" data-en="Emoji text">متن ایموجی‌ها</label>
               <textarea id="fmEmojiText" dir="ltr" rows="6" readonly data-fa-ph="بعد از ساختن، متن ایموجی‌ها اینجا میاد…" data-en-ph="Emoji text will appear here after making…" placeholder="بعد از ساختن، متن ایموجی‌ها اینجا میاد…"></textarea>
               <div id="fmEmojiStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmWorldClockCard">
+              <h2><span data-fa="🌍 ساعت جهانی" data-en="🌍 World Clock">🌍 ساعت جهانی</span></h2>
+              <p class="hint" data-fa="ساعت زنده شهرهای جهان و اختلافشون با تهران، کاملاً آفلاین و بدون اینترنت. شهر دلخواهت رو جستجو کن و اضافه کن؛ انتخاب‌هات روی همین دستگاه ذخیره می‌شن و توی پشتیبان کامل پنل هم میان."
+                 data-en="Live time in cities around the world and their difference from Tehran, fully offline with no internet. Search and add any city; your choices are saved on this device and included in the full panel backup.">ساعت زنده شهرهای جهان و اختلافشون با تهران، کاملاً آفلاین و بدون اینترنت. شهر دلخواهت رو جستجو کن و اضافه کن؛ انتخاب‌هات روی همین دستگاه ذخیره می‌شن و توی پشتیبان کامل پنل هم میان.</p>
+              <div class="fm-wc-add">
+                <div>
+                  <label for="fmWcSearch" data-fa="جستجو و افزودن شهر" data-en="Search and add a city">جستجو و افزودن شهر</label>
+                  <input id="fmWcSearch" type="text" list="fmWcList" autocomplete="off"
+                         data-fa-ph="مثلاً توکیو، London یا Asia/Tokyo" data-en-ph="e.g. Tokyo, London or Asia/Tokyo"
+                         placeholder="مثلاً توکیو، London یا Asia/Tokyo" />
+                  <datalist id="fmWcList"></datalist>
+                </div>
+                <div class="actions">
+                  <button type="button" class="fm-ok" id="fmWcAddBtn" data-fa="➕ افزودن شهر" data-en="➕ Add city">➕ افزودن شهر</button>
+                  <button type="button" class="fm-ghost" id="fmWcResetBtn" data-fa="↩️ برگرداندن شهرهای پیش‌فرض" data-en="↩️ Restore default cities">↩️ برگرداندن شهرهای پیش‌فرض</button>
+                </div>
+              </div>
+              <div id="fmWcStatus" class="status" aria-live="polite"></div>
+              <div id="fmWcList2" class="fm-wc-grid"></div>
             </section>
           </div>
         </section>
@@ -5358,7 +5393,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6.4 — پنل آفلاین Miadfm": "FM Panel Offline v6.4 — Miadfm Offline Panel",
+        "FM Panel Offline v6.5 — پنل آفلاین Miadfm": "FM Panel Offline v6.5 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5477,7 +5512,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6.4 — Miadfm": "FM Panel Offline v6.4 — Miadfm",
+        "FM Panel Offline v6.5 — Miadfm": "FM Panel Offline v6.5 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5892,7 +5927,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6.4 — Miadfm Offline Panel" : "FM Panel Offline v6.4 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.5 — Miadfm Offline Panel" : "FM Panel Offline v6.5 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -6251,8 +6286,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.4</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>54</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.5</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>55</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -9355,7 +9390,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶٫۴ • ۵۴ ابزار • کاملاً آفلاین", "✨ Version 6.4 • 54 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۵ • ۵۵ ابزار • کاملاً آفلاین", "✨ Version 6.5 • 55 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -9392,8 +9427,9 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     { sec: "calc", cat: "converters", pkg: { fa: "📏 مبدل واحد و حجم فایل", en: "📏 Unit & File-Size Converter", tabs: [
       { fa: "مبدل واحد", en: "Units", cards: [10] }, { fa: "حجم فایل", en: "File size", cards: [12] } ] } },
     { sec: "calc", cat: "converters", cards: [13, 19] },
-    { sec: "calc", cat: "time", pkg: { fa: "🕐 مبدل زمان", en: "🕐 Time Converter", tabs: [
-      { fa: "زمان یونیکس", en: "Unix time", cards: [14] }, { fa: "ساعت و دقیقه و ثانیه", en: "Hours, minutes, seconds", cards: [15] } ] } },
+    { sec: "calc", cat: "time", pkg: { fa: "🕐 زمان و ساعت جهانی", en: "🕐 Time & World Clock", tabs: [
+      { fa: "زمان یونیکس", en: "Unix time", cards: [14] }, { fa: "ساعت و دقیقه و ثانیه", en: "Hours, minutes, seconds", cards: [15] },
+      { fa: "ساعت جهانی", en: "World clock", cards: [54] } ] } },
     { sec: "calc", cat: "time", cards: [16, 17] },
     { sec: "calc", cat: "health", cards: [11, 18] },
     { sec: "calc", cat: "kitchen", cards: [48] },
@@ -9570,7 +9606,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["انتخاب با تصادفی‌ساز امن مرورگر انجام می‌شه؛ اگه برنده تکراری رو خاموش کنی، هر اسم حداکثر یک بار برنده می‌شه.", "Winners are picked with the browser secure random generator; with repeats off, each name can win at most once."],
     ["صداها از گوشی و مرورگر میان؛ اگه روی دستگاهت صدای فارسی نباشه، متن فارسی خودش پشت صحنه فینگلیش می‌شه و با صدای انگلیسی خوانده می‌شه. خواندن فقط پخش می‌شه و فایل صدا دانلود نمی‌شه.", "Voices come from your phone and browser; if your device has no Persian voice, Persian text is converted to Finglish behind the scenes and read with an English voice. Reading only plays aloud and no audio file is downloaded."],
     ["با اعراب (َ ِ ُ ّ) تبدیل دقیق می‌شه؛ بدون اعراب با کلمه‌های رایج و قانون‌های معمول حدس زده می‌شه و مصوت کلمه ناآشنا ممکنه اشتباه دربیاد.", "With diacritics (َ ِ ُ ّ) the conversion is exact; without them it guesses from common words and usual rules, so an unfamiliar word may get a wrong vowel."],
-    ["خروجی دقیقاً هم‌اندازه و تا حد ممکن هم‌فرمت عکس اصلیه؛ از دور شبیه خود عکسه و وقتی زوم کنی ایموجی‌های سازنده‌اش دیده می‌شن. GIF متحرک با این روش ساخته نمی‌شه و خروجی‌اش ثابت PNG می‌شه.", "The output is exactly the original size and, where possible, the same format; from far it looks like the photo and zooming in reveals the emojis it is made of. Animated GIF cannot be made this way, so its output is a still PNG."]
+    ["خروجی دقیقاً هم‌اندازه و تا حد ممکن هم‌فرمت عکس اصلیه؛ از دور شبیه خود عکسه و وقتی زوم کنی ایموجی‌های سازنده‌اش دیده می‌شن. GIF متحرک با این روش ساخته نمی‌شه و خروجی‌اش ثابت PNG می‌شه.", "The output is exactly the original size and, where possible, the same format; from far it looks like the photo and zooming in reveals the emojis it is made of. Animated GIF cannot be made this way, so its output is a still PNG."],
+    ["ساعت جهانی کاملاً آفلاینه و از منطقه‌های زمانی خود مرورگر استفاده می‌کنه؛ اختلاف هر شهر با تهران با ساعت تابستانی هم درست حساب می‌شه و انتخاب شهرها روی دستگاهت ذخیره می‌شن.", "The world clock is fully offline and uses the browser's own time zones; each city's difference from Tehran accounts for daylight saving, and your city choices are saved on your device."]
   ];
   function paintFootnotes() {
     allCards.forEach((card, i) => {
@@ -9642,7 +9679,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     const norm = s => (s || "").replace(/[‌\s]+/g, " ").trim().toLowerCase();
     const EXTRA = {
       44: "فریم ویدیو استخراج عکس frame video extract zip",
-      45: "زیرنویس لیریک srt lrc subtitle lyrics shift زمان"
+      45: "زیرنویس لیریک srt lrc subtitle lyrics shift زمان",
+      54: "ساعت جهانی شهرها اختلاف ساعت تهران world clock time zone timezone cities"
     };
     function tools() {
       return allCards.map((card, i) => {
@@ -11411,6 +11449,220 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     setStatus(ok ? T("متن ایموجی‌ها کپی شد ✅", "Emoji text copied ✅")
                  : T("کپی نشد؛ متن رو دستی انتخاب و کپی کن.", "Copy failed; select and copy the text manually."), ok);
   });
+})();
+
+</script>
+<script>
+/* FM Panel Offline v6.5: world clock (fully offline, Intl time zones) */
+(function () {
+  "use strict";
+  var card = document.getElementById("fmWorldClockCard");
+  if (!card) return;
+  var lang = function () { return document.documentElement.lang === "en" ? "en" : "fa"; };
+  var T = function (fa, en) { return lang() === "en" ? en : fa; };
+  var TEHRAN = "Asia/Tehran";
+  var KEY = "fm-world-clock";
+  var DEFAULTS = [TEHRAN, "Asia/Dubai", "Europe/Istanbul", "Europe/London",
+    "Europe/Paris", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney"];
+  /* curated Persian/English names for common zones */
+  var NAMES = {
+    "Asia/Tehran": ["تهران", "Tehran"], "Asia/Dubai": ["دبی", "Dubai"],
+    "Europe/Istanbul": ["استانبول", "Istanbul"], "Europe/London": ["لندن", "London"],
+    "Europe/Paris": ["پاریس", "Paris"], "Europe/Berlin": ["برلین", "Berlin"],
+    "Europe/Moscow": ["مسکو", "Moscow"], "Europe/Madrid": ["مادرید", "Madrid"],
+    "Europe/Rome": ["رم", "Rome"], "Europe/Amsterdam": ["آمستردام", "Amsterdam"],
+    "America/New_York": ["نیویورک", "New York"], "America/Los_Angeles": ["لس‌آنجلس", "Los Angeles"],
+    "America/Chicago": ["شیکاگو", "Chicago"], "America/Toronto": ["تورنتو", "Toronto"],
+    "America/Vancouver": ["ونکوور", "Vancouver"], "America/Mexico_City": ["مکزیکوسیتی", "Mexico City"],
+    "America/Sao_Paulo": ["سائوپائولو", "São Paulo"],
+    "Asia/Tokyo": ["توکیو", "Tokyo"], "Asia/Shanghai": ["شانگهای", "Shanghai"],
+    "Asia/Hong_Kong": ["هنگ‌کنگ", "Hong Kong"], "Asia/Singapore": ["سنگاپور", "Singapore"],
+    "Asia/Kolkata": ["دهلی", "Delhi"], "Asia/Karachi": ["کراچی", "Karachi"],
+    "Asia/Kabul": ["کابل", "Kabul"], "Asia/Baghdad": ["بغداد", "Baghdad"],
+    "Asia/Riyadh": ["ریاض", "Riyadh"], "Asia/Qatar": ["دوحه", "Doha"],
+    "Asia/Baku": ["باکو", "Baku"], "Asia/Tbilisi": ["تفلیس", "Tbilisi"],
+    "Asia/Yerevan": ["ایروان", "Yerevan"], "Asia/Almaty": ["آلماتی", "Almaty"],
+    "Asia/Tashkent": ["تاشکند", "Tashkent"], "Asia/Seoul": ["سئول", "Seoul"],
+    "Asia/Bangkok": ["بانکوک", "Bangkok"], "Asia/Jakarta": ["جاکارتا", "Jakarta"],
+    "Australia/Sydney": ["سیدنی", "Sydney"], "Australia/Perth": ["پرت", "Perth"],
+    "Pacific/Auckland": ["اوکلند", "Auckland"], "Africa/Cairo": ["قاهره", "Cairo"],
+    "Africa/Johannesburg": ["ژوهانسبورگ", "Johannesburg"], "UTC": ["UTC", "UTC"]
+  };
+  function allZones() {
+    try {
+      if (Intl.supportedValuesOf) return Intl.supportedValuesOf("timeZone");
+    } catch (e) {}
+    return Object.keys(NAMES);
+  }
+  var ZONES = allZones();
+  if (ZONES.indexOf(TEHRAN) < 0) ZONES.unshift(TEHRAN);
+  function cityName(tz) {
+    var n = NAMES[tz];
+    if (n) return lang() === "en" ? n[1] : n[0];
+    var seg = tz.split("/").pop().replace(/_/g, " ");
+    return seg;
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          var ok = arr.filter(function (z) { return ZONES.indexOf(z) >= 0; });
+          if (ok.indexOf(TEHRAN) < 0) ok.unshift(TEHRAN);
+          if (ok.length) return ok.slice(0, 24);
+        }
+      }
+    } catch (e) {}
+    return DEFAULTS.slice();
+  }
+  var cities = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cities)); } catch (e) {} }
+
+  var grid = document.getElementById("fmWcList2");
+  var statusEl = document.getElementById("fmWcStatus");
+  var searchEl = document.getElementById("fmWcSearch");
+  var datalist = document.getElementById("fmWcList");
+
+  /* datalist: every zone, labelled with city names for search */
+  (function fillList() {
+    var frag = document.createDocumentFragment();
+    ZONES.forEach(function (tz) {
+      var o = document.createElement("option");
+      o.value = tz;
+      var n = NAMES[tz];
+      o.label = n ? (n[0] + " · " + n[1]) : tz.split("/").pop().replace(/_/g, " ");
+      frag.appendChild(o);
+    });
+    datalist.appendChild(frag);
+  })();
+
+  function offsetMinutes(tz, date) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(date);
+    var p = {};
+    parts.forEach(function (x) { p[x.type] = x.value; });
+    var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    return Math.round((asUTC - date.getTime()) / 60000);
+  }
+  function diffText(tz, date) {
+    if (tz === TEHRAN) return T("ساعت مرجع 🦁☀️", "Reference time 🦁☀️");
+    var d = offsetMinutes(tz, date) - offsetMinutes(TEHRAN, date);
+    if (d === 0) return T("هم‌ساعت با تهران", "Same time as Tehran");
+    var abs = Math.abs(d), hh = Math.floor(abs / 60), mm = abs % 60;
+    var faNum = function (n) { return String(n).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); };
+    var amount = lang() === "en"
+      ? (hh ? hh + "h" : "") + (mm ? (hh ? " " : "") + mm + "m" : "")
+      : (hh ? faNum(hh) + " ساعت" : "") + (mm ? (hh ? " و " : "") + faNum(mm) + " دقیقه" : "");
+    return d > 0
+      ? T(amount + " جلوتر از تهران", amount + " ahead of Tehran")
+      : T(amount + " عقب‌تر از تهران", amount + " behind Tehran");
+  }
+
+  var rows = {}; /* tz -> {time,date,diff,icon,name} */
+  function render() {
+    grid.innerHTML = ""; rows = {};
+    cities.forEach(function (tz) {
+      var box = document.createElement("div");
+      box.className = "fm-wc-city" + (tz === TEHRAN ? " tehran" : "");
+      box.dataset.tz = tz;
+      var name = document.createElement("div"); name.className = "fm-wc-name";
+      var icon = document.createElement("span"); icon.className = "fm-wc-icon";
+      var nameText = document.createElement("span");
+      name.appendChild(icon); name.appendChild(nameText);
+      var time = document.createElement("div"); time.className = "fm-wc-time";
+      var date = document.createElement("div"); date.className = "fm-wc-date";
+      var diff = document.createElement("div"); diff.className = "fm-wc-diff";
+      box.appendChild(name); box.appendChild(time); box.appendChild(date); box.appendChild(diff);
+      if (tz !== TEHRAN) {
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "fm-wc-del"; del.textContent = "✕";
+        del.title = T("حذف این شهر", "Remove this city");
+        del.setAttribute("aria-label", T("حذف این شهر", "Remove this city"));
+        del.addEventListener("click", function () {
+          cities = cities.filter(function (z) { return z !== tz; });
+          save(); render(); tick();
+          statusEl.textContent = T("شهر حذف شد 🗑️", "City removed 🗑️");
+        });
+        box.appendChild(del);
+      }
+      grid.appendChild(box);
+      rows[tz] = { icon: icon, name: nameText, time: time, date: date, diff: diff };
+    });
+  }
+  function tick() {
+    var now = new Date();
+    cities.forEach(function (tz) {
+      var r = rows[tz]; if (!r) return;
+      var timeFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: tz, hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      var hour = +new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", hour: "2-digit" }).format(now);
+      r.icon.textContent = (hour >= 6 && hour < 18) ? "☀️" : "🌙";
+      r.name.textContent = cityName(tz);
+      r.time.textContent = timeFmt.format(now);
+      r.date.textContent = new Intl.DateTimeFormat(lang() === "en" ? "en-GB" : "fa-IR", {
+        timeZone: tz, weekday: "short", day: "numeric", month: "short"
+      }).format(now);
+      r.diff.textContent = diffText(tz, now);
+    });
+  }
+
+  function resolve(query) {
+    var q = (query || "").trim();
+    if (!q) return null;
+    var lower = q.toLowerCase();
+    var exact = ZONES.filter(function (z) { return z.toLowerCase() === lower; })[0];
+    if (exact) return exact;
+    for (var tz in NAMES) {
+      if (NAMES[tz][0] === q || NAMES[tz][1].toLowerCase() === lower) return tz;
+    }
+    var partial = ZONES.filter(function (z) {
+      return z.toLowerCase().indexOf(lower) >= 0 ||
+        z.split("/").pop().replace(/_/g, " ").toLowerCase().indexOf(lower) >= 0;
+    });
+    for (var tz2 in NAMES) {
+      if (NAMES[tz2][0].indexOf(q) >= 0 || NAMES[tz2][1].toLowerCase().indexOf(lower) >= 0) return tz2;
+    }
+    return partial.length === 1 ? partial[0] : (partial[0] || null);
+  }
+  document.getElementById("fmWcAddBtn").addEventListener("click", function () {
+    var tz = resolve(searchEl.value);
+    if (!tz) {
+      statusEl.textContent = T("این شهر رو پیدا نکردم 😅 از فهرست پیشنهادها انتخاب کن.",
+        "Could not find that city 😅 Pick one from the suggestions.");
+      return;
+    }
+    if (cities.indexOf(tz) >= 0) {
+      statusEl.textContent = T("این شهر از قبل توی فهرست هست 👀", "That city is already in the list 👀");
+      return;
+    }
+    if (cities.length >= 24) {
+      statusEl.textContent = T("حداکثر ۲۴ شهر می‌تونی داشته باشی 😅", "You can keep at most 24 cities 😅");
+      return;
+    }
+    cities.push(tz); save(); render(); tick();
+    searchEl.value = "";
+    statusEl.textContent = T("✅ " + cityName(tz) + " اضافه شد", "✅ " + cityName(tz) + " added");
+  });
+  searchEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("fmWcAddBtn").click(); }
+  });
+  document.getElementById("fmWcResetBtn").addEventListener("click", function () {
+    cities = DEFAULTS.slice(); save(); render(); tick();
+    statusEl.textContent = T("شهرهای پیش‌فرض برگشتن ↩️", "Default cities restored ↩️");
+  });
+
+  render(); tick();
+  setInterval(tick, 1000);
+  try {
+    new MutationObserver(function () { render(); tick(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+  window.FMWorldClock = { cities: function () { return cities.slice(); } };
 })();
 
 </script>

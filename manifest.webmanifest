@@ -1,8 +1,8 @@
 {
   "name": "FM Panel Offline",
   "short_name": "FM Offline",
-  "version": "6.5",
-  "description": "FM Panel Offline v6.5 — 55 ابزار آفلاین در یک فایل — امنیت، محاسبه، متن، تصویر و مدیا",
+  "version": "6.6",
+  "description": "FM Panel Offline v6.6 — 58 ابزار آفلاین در یک فایل — امنیت، محاسبه، متن، تصویر و مدیا",
   "lang": "fa",
   "dir": "rtl",
   "start_url": ".",

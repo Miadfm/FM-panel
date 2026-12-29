@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FM Panel Offline v6.5 — پنل آفلاین Miadfm</title>
+  <title>FM Panel Offline v6.6 — پنل آفلاین Miadfm</title>
   <meta name="description"
-    content="FM Panel Offline v6.5 — 55 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
+    content="FM Panel Offline v6.6 — 58 ابزار آفلاین در یک فایل: هش‌ساز، رمزنگاری، اصلاح متن و کیبورد اشتباه، نیم‌فاصله، مبدل واحد، ویرایش تصویر، اسکنر سند از عکس، مقایسهٔ دو عکس، سازندهٔ آیکن و فاوآیکن، استخراج متن و تبدیل PDF به عکس، تبدیل عدد به حروف، پالت رنگ از عکس، تست سرعت تایپ، یادداشت و ساخت کد کیوآر" />
   <meta name="theme-color" content="#2a0a52" />
   <script>
     // PWA manifest/icon only when served over http(s); a downloaded single
@@ -1065,6 +1065,37 @@ button.fm-small{padding:7px 14px;font-size:.92em}
 .fm-wc-add{display:grid;gap:8px}
 @media (max-width:480px){.fm-wc-grid{grid-template-columns:1fr 1fr}.fm-wc-time{font-size:1.25rem}}
 
+</style>
+<style>
+/* FM Panel Offline v6.6 additions: document scanner, photo compare, icon maker */
+#fmScanContrast,#fmCmpSlider,#fmCmpZoom,#fmCmpThresh,#fmIconRadius,#fmIconPad{width:100%;accent-color:var(--fm-accent,#8b5cf6)}
+.fm-scan-stage{position:relative;margin:12px auto;max-width:640px;line-height:0;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid var(--fm-border,rgba(255,255,255,.14))}
+.fm-scan-stage[hidden]{display:none}
+.fm-scan-stage img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.fm-scan-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fm-scan-stage polygon{fill:rgba(139,92,246,.18);stroke:var(--fm-accent,#a78bfa);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.fm-scan-handle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;background:var(--fm-accent,#8b5cf6);box-shadow:0 2px 10px rgba(0,0,0,.55);cursor:grab;touch-action:none;padding:0;z-index:2}
+.fm-scan-handle:active{cursor:grabbing;transform:scale(1.12)}
+.fm-scan-pages{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.fm-scan-page{position:relative;width:104px;text-align:center}
+.fm-scan-page img{width:104px;height:132px;object-fit:contain;background:#fff;border-radius:10px;border:2px solid var(--fm-border,rgba(255,255,255,.2));display:block;cursor:pointer}
+.fm-scan-page.selected img{border-color:var(--fm-accent,#a78bfa);box-shadow:0 0 0 2px var(--fm-accent,#a78bfa)}
+.fm-scan-page figcaption{font-size:.82rem;opacity:.85;margin-top:4px;line-height:1.6}
+.fm-scan-page .fm-scan-del{position:absolute;top:-8px;inset-inline-end:-8px;width:26px;height:26px;border-radius:50%;padding:0;font-size:13px;line-height:1;background:linear-gradient(135deg,#be2447,#7f1d2d);color:#fff;border:2px solid #fff;cursor:pointer;z-index:2}
+.fm-cmp-stage{position:relative;margin:12px auto;max-width:640px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid var(--fm-border,rgba(255,255,255,.14));line-height:0;touch-action:none;cursor:ew-resize}
+.fm-cmp-stage[hidden]{display:none}
+.fm-cmp-inner{position:relative;transform-origin:center center;width:100%;max-height:70vh}
+.fm-cmp-inner img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.fm-cmp-inner #fmCmpDiffCanvas{position:absolute;inset:0;width:100%;height:100%}
+.fm-cmp-inner #fmCmpDiffCanvas[hidden]{display:none}
+#fmCmpDivider{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.7);pointer-events:none}
+.fm-icon-previews{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;margin:14px 0}
+.fm-icon-previews figure{margin:0;text-align:center}
+.fm-icon-previews canvas{border-radius:12px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0% 25%,rgba(0,0,0,.14) 0% 50%) 0 0/16px 16px;display:block;margin:0 auto}
+.fm-icon-previews #fmIconPreview{width:160px;height:160px}
+.fm-icon-previews figcaption{font-size:.82rem;opacity:.85;margin-top:5px;line-height:1.6}
+#fmIconBg,#fmIconFg{width:100%;height:48px;padding:4px;cursor:pointer}
+@media (max-width:480px){.fm-scan-page{width:88px}.fm-scan-page img{width:88px;height:112px}.fm-icon-previews #fmIconPreview{width:128px;height:128px}}
 </style>
 </head>
 
@@ -2546,6 +2577,159 @@ button.fm-small{padding:7px 14px;font-size:.92em}
               <div id="fmWcStatus" class="status" aria-live="polite"></div>
               <div id="fmWcList2" class="fm-wc-grid"></div>
             </section>
+            <section class="card full" id="fmScanCard">
+              <h2><span data-fa="📄 اسکنر سند از عکس" data-en="📄 Document Scanner from Photo">📄 اسکنر سند از عکس</span></h2>
+              <p class="hint" style="margin-top:0" data-fa="عکس سند را انتخاب کن، چهار گوشه را روی لبه‌های سند بگذار تا پرسپکتیوش صاف شود، بعد صفحه را اضافه کن و در پایان PDF همهٔ صفحه‌ها را دانلود کن. کاملاً آفلاین است و متن خوانده نمی‌شود (بدون OCR)."
+                 data-en="Pick a photo of a document, place the four corners on its edges to flatten the perspective, add the page, then download a PDF of all pages. Fully offline; text is not read (no OCR).">عکس سند را انتخاب کن، چهار گوشه را روی لبه‌های سند بگذار تا پرسپکتیوش صاف شود، بعد صفحه را اضافه کن و در پایان PDF همهٔ صفحه‌ها را دانلود کن. کاملاً آفلاین است و متن خوانده نمی‌شود (بدون OCR).</p>
+              <label for="fmScanFile" data-fa="عکس سند را انتخاب کن (JPG، PNG یا WebP، حداکثر ۳۰ مگابایت)" data-en="Choose a document photo (JPG, PNG or WebP, up to 30 MB)">عکس سند را انتخاب کن (JPG، PNG یا WebP، حداکثر ۳۰ مگابایت)</label>
+              <input id="fmScanFile" type="file" accept="image/jpeg,image/png,image/webp" />
+              <div id="fmScanInfo" class="hint"></div>
+              <div id="fmScanStage" class="fm-scan-stage" hidden>
+                <img id="fmScanImg" alt="" draggable="false" />
+                <svg id="fmScanSvg" preserveAspectRatio="none" aria-hidden="true"><polygon id="fmScanPoly" points="" /></svg>
+                <div id="fmScanHandles"></div>
+              </div>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmScanMode" data-fa="حالت خروجی صفحه" data-en="Page output mode">حالت خروجی صفحه</label>
+                  <select id="fmScanMode">
+                    <option value="color" data-fa="رنگی" data-en="Color">رنگی</option>
+                    <option value="gray" data-fa="خاکستری" data-en="Grayscale">خاکستری</option>
+                    <option value="bw" data-fa="سیاه‌وسفید (مناسب چاپ)" data-en="Black &amp; white (for print)">سیاه‌وسفید (مناسب چاپ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="fmScanContrast"><span data-fa="کنتراست صفحه" data-en="Page contrast">کنتراست صفحه</span>: <b id="fmScanContrastVal" dir="ltr">100%</b></label>
+                  <input id="fmScanContrast" type="range" min="50" max="200" step="5" value="100" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmScanAddBtn" disabled data-fa="صاف‌کردن و افزودن صفحه ✨" data-en="Flatten and add page ✨">صاف‌کردن و افزودن صفحه ✨</button>
+                <button type="button" class="fm-info" id="fmScanAutoBtn" disabled data-fa="تشخیص روشنایی و تنظیم کنتراست" data-en="Detect brightness and set contrast">تشخیص روشنایی و تنظیم کنتراست</button>
+              </div>
+              <div id="fmScanPages" class="fm-scan-pages"></div>
+              <div class="actions">
+                <button type="button" class="fm-ok" id="fmScanPdfBtn" disabled data-fa="دانلود PDF همهٔ صفحه‌ها" data-en="Download PDF of all pages">دانلود PDF همهٔ صفحه‌ها</button>
+                <button type="button" class="fm-ok" id="fmScanSingleBtn" disabled data-fa="دانلود صفحهٔ انتخاب‌شده (PNG)" data-en="Download selected page (PNG)">دانلود صفحهٔ انتخاب‌شده (PNG)</button>
+              </div>
+              <div class="actions">
+                <button type="button" class="fm-danger" id="fmScanClearImgBtn" data-fa="پاک کردن عکس فعلی" data-en="Clear current photo">پاک کردن عکس فعلی</button>
+                <button type="button" class="fm-warn" id="fmScanFreshBtn" data-fa="⚠️ هشدار: شروع اسکن تازه" data-en="⚠️ Warning: start a fresh scan">⚠️ هشدار: شروع اسکن تازه</button>
+              </div>
+              <div id="fmScanStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmCmpCard">
+              <h2><span data-fa="🔍 مقایسهٔ دو عکس" data-en="🔍 Compare Two Photos">🔍 مقایسهٔ دو عکس</span></h2>
+              <p class="hint" style="margin-top:0" data-fa="دو عکس را انتخاب کن؛ با اسلایدر قبل و بعد رویشان حرکت کن، نقشهٔ اختلاف پیکسلی را ببین و درصد اختلاف را بگیر. زوم و جابه‌جایی روی هر دو عکس هم‌زمان اعمال می‌شود."
+                 data-en="Pick two photos; move the before/after slider over them, view the pixel-difference map and get the difference percentage. Zoom and pan apply to both photos at once.">دو عکس را انتخاب کن؛ با اسلایدر قبل و بعد رویشان حرکت کن، نقشهٔ اختلاف پیکسلی را ببین و درصد اختلاف را بگیر. زوم و جابه‌جایی روی هر دو عکس هم‌زمان اعمال می‌شود.</p>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmCmpFileA" data-fa="عکس اول (قبل) را انتخاب کن" data-en="Choose the first photo (before)">عکس اول (قبل) را انتخاب کن</label>
+                  <input id="fmCmpFileA" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <div id="fmCmpInfoA" class="hint"></div>
+                </div>
+                <div>
+                  <label for="fmCmpFileB" data-fa="عکس دوم (بعد) را انتخاب کن" data-en="Choose the second photo (after)">عکس دوم (بعد) را انتخاب کن</label>
+                  <input id="fmCmpFileB" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <div id="fmCmpInfoB" class="hint"></div>
+                </div>
+              </div>
+              <div id="fmCmpStage" class="fm-cmp-stage" hidden>
+                <div id="fmCmpInner" class="fm-cmp-inner">
+                  <img id="fmCmpImgA" alt="" draggable="false" />
+                  <img id="fmCmpImgB" alt="" draggable="false" />
+                  <canvas id="fmCmpDiffCanvas" hidden></canvas>
+                  <div id="fmCmpDivider"></div>
+                </div>
+                <span class="fm-compare-tag fm-compare-before" data-fa="قبل" data-en="Before">قبل</span>
+                <span class="fm-compare-tag fm-compare-after" data-fa="بعد" data-en="After">بعد</span>
+              </div>
+              <label for="fmCmpSlider"><span data-fa="اسلایدر قبل و بعد" data-en="Before/after slider">اسلایدر قبل و بعد</span>: <b id="fmCmpSliderVal" dir="ltr">50%</b></label>
+              <input id="fmCmpSlider" type="range" min="0" max="100" step="1" value="50" />
+              <div class="compare-grid">
+                <div>
+                  <label for="fmCmpZoom"><span data-fa="زوم هم‌زمان هر دو عکس" data-en="Synchronized zoom">زوم هم‌زمان هر دو عکس</span>: <b id="fmCmpZoomVal" dir="ltr">100%</b></label>
+                  <input id="fmCmpZoom" type="range" min="100" max="400" step="10" value="100" />
+                </div>
+                <div>
+                  <label for="fmCmpThresh"><span data-fa="حساسیت اختلاف پیکسلی" data-en="Pixel-difference sensitivity">حساسیت اختلاف پیکسلی</span>: <b id="fmCmpThreshVal" dir="ltr">20</b></label>
+                  <input id="fmCmpThresh" type="range" min="0" max="100" step="1" value="20" />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmCmpRunBtn" disabled data-fa="مقایسه‌کردن دو عکس ✨" data-en="Compare the two photos ✨">مقایسه‌کردن دو عکس ✨</button>
+                <button type="button" class="fm-info" id="fmCmpDiffBtn" disabled data-fa="تشخیص و نمایش نقشهٔ اختلاف" data-en="Detect and show the difference map">تشخیص و نمایش نقشهٔ اختلاف</button>
+              </div>
+              <div id="fmCmpResult" class="result-box" hidden dir="auto"></div>
+              <div class="actions">
+                <button type="button" class="fm-ghost" id="fmCmpCopyBtn" disabled data-fa="کپی درصد اختلاف" data-en="Copy difference percentage">کپی درصد اختلاف</button>
+                <button type="button" class="fm-ghost" id="fmCmpSwapBtn" disabled data-fa="جابه‌جا کردن عکس اول و دوم" data-en="Swap first and second photo">جابه‌جا کردن عکس اول و دوم</button>
+                <button type="button" class="fm-danger" id="fmCmpClearBtn" data-fa="پاک کردن هر دو عکس" data-en="Clear both photos">پاک کردن هر دو عکس</button>
+              </div>
+              <div id="fmCmpStatus" class="status" aria-live="polite"></div>
+            </section>
+            <section class="card full" id="fmIconCard">
+              <h2><span data-fa="🎨 سازندهٔ آیکن و فاوآیکن" data-en="🎨 Icon &amp; Favicon Maker">🎨 سازندهٔ آیکن و فاوآیکن</span></h2>
+              <p class="hint" style="margin-top:0" data-fa="از یک حرف یا متن کوتاه، یا از عکس، آیکن بساز؛ رنگ پس‌زمینه و متن و گردی گوشه‌ها را تنظیم کن و همهٔ اندازه‌ها را با ICO و manifest.json در یک ZIP بگیر."
+                 data-en="Make an icon from a letter or short text, or from a photo; set background and text colors and corner roundness, then get every size with ICO and manifest.json in one ZIP.">از یک حرف یا متن کوتاه، یا از عکس، آیکن بساز؛ رنگ پس‌زمینه و متن و گردی گوشه‌ها را تنظیم کن و همهٔ اندازه‌ها را با ICO و manifest.json در یک ZIP بگیر.</p>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmIconSource" data-fa="منبع آیکن" data-en="Icon source">منبع آیکن</label>
+                  <select id="fmIconSource">
+                    <option value="text" data-fa="حرف یا متن کوتاه" data-en="Letter or short text">حرف یا متن کوتاه</option>
+                    <option value="image" data-fa="عکس" data-en="Photo">عکس</option>
+                  </select>
+                </div>
+                <div id="fmIconTextRow">
+                  <label for="fmIconText" data-fa="متن روی آیکن (حداکثر ۴ حرف)" data-en="Text on the icon (up to 4 characters)">متن روی آیکن (حداکثر ۴ حرف)</label>
+                  <input id="fmIconText" type="text" maxlength="4" value="FM" dir="auto" autocomplete="off" />
+                </div>
+                <div id="fmIconFileRow" hidden>
+                  <label for="fmIconFile" data-fa="عکس آیکن را انتخاب کن (JPG، PNG یا WebP)" data-en="Choose the icon photo (JPG, PNG or WebP)">عکس آیکن را انتخاب کن (JPG، PNG یا WebP)</label>
+                  <input id="fmIconFile" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <div id="fmIconInfo" class="hint"></div>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <div>
+                  <label for="fmIconBg" data-fa="رنگ پس‌زمینهٔ آیکن" data-en="Icon background color">رنگ پس‌زمینهٔ آیکن</label>
+                  <input id="fmIconBg" type="color" value="#6d28d9" />
+                </div>
+                <div>
+                  <label for="fmIconFg" data-fa="رنگ متن آیکن" data-en="Icon text color">رنگ متن آیکن</label>
+                  <input id="fmIconFg" type="color" value="#ffffff" />
+                </div>
+                <div>
+                  <label for="fmIconRadius"><span data-fa="گردی گوشه‌های آیکن" data-en="Icon corner roundness">گردی گوشه‌های آیکن</span>: <b id="fmIconRadiusVal" dir="ltr">22%</b></label>
+                  <input id="fmIconRadius" type="range" min="0" max="50" step="1" value="22" />
+                </div>
+                <div>
+                  <label for="fmIconPad"><span data-fa="حاشیهٔ دور عکس داخل آیکن" data-en="Padding around the photo">حاشیهٔ دور عکس داخل آیکن</span>: <b id="fmIconPadVal" dir="ltr">8%</b></label>
+                  <input id="fmIconPad" type="range" min="0" max="40" step="1" value="8" />
+                </div>
+              </div>
+              <div class="fm-icon-previews">
+                <figure><canvas id="fmIconPreview" width="256" height="256"></canvas><figcaption data-fa="پیش‌نمایش بزرگ آیکن" data-en="Large icon preview">پیش‌نمایش بزرگ آیکن</figcaption></figure>
+                <figure><canvas id="fmIconPrev64" width="64" height="64"></canvas><figcaption dir="ltr">64×64</figcaption></figure>
+                <figure><canvas id="fmIconPrev32" width="32" height="32"></canvas><figcaption dir="ltr">32×32</figcaption></figure>
+                <figure><canvas id="fmIconPrev16" width="16" height="16"></canvas><figcaption dir="ltr">16×16</figcaption></figure>
+              </div>
+              <div class="actions">
+                <button type="button" id="fmIconMakeBtn" data-fa="ساختن آیکن‌ها ✨" data-en="Make the icons ✨">ساختن آیکن‌ها ✨</button>
+                <button type="button" class="fm-info" id="fmIconColorBtn" disabled data-fa="تشخیص رنگ غالب عکس" data-en="Detect the photo's dominant color">تشخیص رنگ غالب عکس</button>
+              </div>
+              <div class="actions">
+                <button type="button" class="fm-ok" id="fmIconZipBtn" disabled data-fa="دانلود ZIP همهٔ آیکن‌ها" data-en="Download ZIP of all icons">دانلود ZIP همهٔ آیکن‌ها</button>
+                <button type="button" class="fm-ok" id="fmIconIcoBtn" disabled data-fa="دانلود فاوآیکن ICO" data-en="Download ICO favicon">دانلود فاوآیکن ICO</button>
+                <button type="button" class="fm-ok" id="fmIconPngBtn" disabled data-fa="دانلود آیکن PNG ۵۱۲" data-en="Download 512 PNG icon">دانلود آیکن PNG ۵۱۲</button>
+                <button type="button" class="fm-ok" id="fmIconManifestBtn" disabled data-fa="دانلود فایل manifest.json" data-en="Download manifest.json file">دانلود فایل manifest.json</button>
+              </div>
+              <div class="actions">
+                <button type="button" class="fm-ghost" id="fmIconCopyBtn" data-fa="کپی کد HTML فاوآیکن" data-en="Copy favicon HTML code">کپی کد HTML فاوآیکن</button>
+                <button type="button" class="fm-danger" id="fmIconClearBtn" data-fa="پاک کردن عکس و متن آیکن" data-en="Clear icon photo and text">پاک کردن عکس و متن آیکن</button>
+              </div>
+              <div id="fmIconStatus" class="status" aria-live="polite"></div>
+            </section>
           </div>
         </section>
       </div>
@@ -3811,6 +3995,9 @@ function makeQrMatrix(text, forcedMask){
       const pages = [...document.querySelectorAll("#pagesTrack .tool-page")];
       const pageNames = ["امنیت", "محاسبه", "متن", "تصویر", "مدیا"];
       const keywordMap = [
+        ["اسکنر سند", "اسکنر سند عکس اسکن پی‌دی‌اف صفحه صاف پرسپکتیو document scanner scan pdf page flatten"],
+        ["مقایسهٔ دو عکس", "مقایسه دو عکس اختلاف قبل بعد اسلایدر نقشه اختلاف compare photos difference before after diff"],
+        ["سازندهٔ آیکن", "سازنده آیکن فاوآیکن آیکون لوگو manifest ico icon favicon maker"],
         ["کیبورد اشتباه", "کیبورد اشتباه چیدمان فارسی انگلیسی سلام sghl تبدیل متن keyboard layout wrong persian english fix convert"],
         ["اصلاح نیم‌فاصله", "نیم فاصله نیم‌فاصله اصلاح متن ی ک عربی فاصله علائم نگارشی ویرایش zwnj persian text cleanup fix arabic ye kaf spacing punctuation"],
         ["استخراج متن از PDF", "استخراج متن پی‌دی‌اف خواندن سند txt کپی دانلود media pdf text extract copy download document scanned اسکن"],
@@ -5393,7 +5580,7 @@ function miadDecrypt(code, key) {
         "مثلاً 175": "e.g. 175", "مثلاً 70": "e.g. 70", "مثلاً 25": "e.g. 25",
         "محاسبه BMI": "Calculate BMI",
         "دسته‌بندی بزرگسالان: کمتر از 18.5 کمبود وزن، 18.5 تا 24.9 وزن نرمال، 25 تا 29.9 اضافه وزن و 30 و بیشتر چاقی. BMI فقط یه تخمین کلیه و جای نظر پزشک رو نمی‌گیره.": "Adult categories: under 18.5 underweight, 18.5–24.9 normal weight, 25–29.9 overweight, 30 and above obesity. BMI is only a rough estimate and does not replace a doctor's advice.",
-        "FM Panel Offline v6.5 — پنل آفلاین Miadfm": "FM Panel Offline v6.5 — Miadfm Offline Panel",
+        "FM Panel Offline v6.6 — پنل آفلاین Miadfm": "FM Panel Offline v6.6 — Miadfm Offline Panel",
         "FM Panel Offline": "FM Panel Offline",
         "مجموعه ابزارهای آفلاین": "A collection of offline tools",
         "🔐 امنیت": "🔐 Security", "🧮 محاسبه": "🧮 Calculator",
@@ -5512,7 +5699,7 @@ function miadDecrypt(code, key) {
         "بساز": "Create", "دانلود تصویر کیوآر": "Download QR image",
         "کد کاملاً روی دستگاه خودت ساخته می‌شه. حداکثر حدود ۲۱۳ بایت جا می‌شه؛ یعنی تقریباً ۱۰۶ حرف فارسی یا ۲۱۳ حرف انگلیسی.": "The code is generated entirely on your device. It holds up to about 213 bytes — roughly 106 Persian or 213 English characters.",
         "اجرای کاملاً محلی؛ متن‌ها و فایل‌ها به هیچ سروری فرستاده نمی‌شن.": "Runs completely locally; your texts and files are never sent to any server.",
-        "FM Panel Offline v6.5 — Miadfm": "FM Panel Offline v6.5 — Miadfm",
+        "FM Panel Offline v6.6 — Miadfm": "FM Panel Offline v6.6 — Miadfm",
         "⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی": "⭐ If you like the panel, I'd really appreciate a star on GitHub",
         "📑 ابزار PDF": "📑 PDF Tools",
         "ترکیب چند PDF، جدا کردن، چرخش و حذف صفحه‌ها و تبدیل عکس به PDF؛ کاملاً آفلاین و روی دستگاه خودت.": "Merge PDFs, extract, rotate and delete pages, and turn images into a PDF; fully offline, on your own device.",
@@ -5927,7 +6114,7 @@ function miadDecrypt(code, key) {
         applying = true;
         document.documentElement.lang = lang === "en" ? "en" : "fa";
         document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-        document.title = lang === "en" ? "FM Panel Offline v6.5 — Miadfm Offline Panel" : "FM Panel Offline v6.5 — پنل آفلاین Miadfm";
+        document.title = lang === "en" ? "FM Panel Offline v6.6 — Miadfm Offline Panel" : "FM Panel Offline v6.6 — پنل آفلاین Miadfm";
         toggle.textContent = lang === "en" ? "فا" : "EN";
         toggle.title = lang === "en" ? "فارسی" : "English";
         if (lang === "en") translateTree(document.body);
@@ -6286,8 +6473,8 @@ function miadDecrypt(code, key) {
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.5</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>55</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v6.6</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>58</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-panel\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
@@ -9140,7 +9327,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
           await page.render({ canvasContext: ctx, viewport }).promise;
           const blob = await new Promise((res) => canvas.toBlob(res, mime, 0.92));
           if (!blob) throw new Error("render-failed");
-          // بندانگشتی سبک برای پیش‌نمایش، نه خود عکس کامل.
+          // تامبنیل سبک برای پیش‌نمایش، نه خود عکس کامل.
           const thumbCanvas = document.createElement("canvas");
           const tw = Math.min(220, canvas.width);
           thumbCanvas.width = tw;
@@ -9390,7 +9577,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const langBtn = $("#langToggle"); if (langBtn) actions.appendChild(langBtn);
 
   function paintHeader() {
-    $("#fmBadge").textContent = T("✨ نسخه ۶٫۵ • ۵۵ ابزار • کاملاً آفلاین", "✨ Version 6.5 • 55 tools • Fully offline");
+    $("#fmBadge").textContent = T("✨ نسخه ۶٫۶ • ۵۸ ابزار • کاملاً آفلاین", "✨ Version 6.6 • 58 tools • Fully offline");
     settingsBtn.title = T("تنظیمات", "Settings");
     settingsBtn.setAttribute("aria-label", T("تنظیمات", "Settings"));
   }
@@ -9409,7 +9596,8 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { id: "fun", fa: "سرگرمی متن", en: "Text Fun" } ] },
     { id: "image", fa: "🖼️ تصویر", en: "🖼️ Image", cats: [
       { id: "editimg", fa: "ویرایش عکس", en: "Photo Editing" }, { id: "color", fa: "رنگ", en: "Color" },
-      { id: "qr", fa: "QR", en: "QR" }, { id: "privacy", fa: "حریم خصوصی عکس", en: "Photo Privacy" } ] },
+      { id: "qr", fa: "QR", en: "QR" }, { id: "privacy", fa: "حریم خصوصی عکس", en: "Photo Privacy" },
+      { id: "scanicon", fa: "اسکن و آیکن", en: "Scan & Icon" } ] },
     { id: "media", fa: "🎬 مدیا", en: "🎬 Media", cats: [
       { id: "pdf", fa: "PDF", en: "PDF" }, { id: "video", fa: "ویدیو و صدا", en: "Video & Audio" },
       { id: "subtitle", fa: "زیرنویس و لیریک", en: "Subtitles & Lyrics" },
@@ -9441,13 +9629,14 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       { fa: "فینگلیش", en: "Finglish", cards: [52] } ] } },
     { sec: "text", cat: "notes", cards: [22, 23] },
     { sec: "text", cat: "fun", cards: [27, 50] },
-    { sec: "image", cat: "editimg", cards: [30, 31] },
+    { sec: "image", cat: "editimg", cards: [30, 31, 56] },
     { sec: "image", cat: "color", pkg: { fa: "🎨 رنگ", en: "🎨 Color", tabs: [
       { fa: "ابزار رنگ", en: "Color tools", cards: [33] }, { fa: "پالت و قطره‌چکان از عکس", en: "Palette & eyedropper", cards: [34] } ] } },
     { sec: "image", cat: "qr", pkg: { fa: "📷 کد QR", en: "📷 QR Code", tabs: [
       { fa: "ساخت QR", en: "Create QR", cards: [35] }, { fa: "اسکن QR", en: "Scan QR", cards: [36] },
       { fa: "وای‌فای و کارت تماس", en: "Wi-Fi & contact card", cards: [37] } ] } },
     { sec: "image", cat: "privacy", cards: [32, 38, 39] },
+    { sec: "image", cat: "scanicon", cards: [55, 57] },
     { sec: "media", cat: "pdf", pkg: { fa: "📑 PDF", en: "📑 PDF", tabs: [
       { fa: "ابزار PDF", en: "PDF tools", cards: [40] }, { fa: "استخراج متن از PDF", en: "Extract PDF text", cards: [41] },
       { fa: "PDF به عکس", en: "PDF to images", cards: [42] } ] } },
@@ -9607,7 +9796,10 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     ["صداها از گوشی و مرورگر میان؛ اگه روی دستگاهت صدای فارسی نباشه، متن فارسی خودش پشت صحنه فینگلیش می‌شه و با صدای انگلیسی خوانده می‌شه. خواندن فقط پخش می‌شه و فایل صدا دانلود نمی‌شه.", "Voices come from your phone and browser; if your device has no Persian voice, Persian text is converted to Finglish behind the scenes and read with an English voice. Reading only plays aloud and no audio file is downloaded."],
     ["با اعراب (َ ِ ُ ّ) تبدیل دقیق می‌شه؛ بدون اعراب با کلمه‌های رایج و قانون‌های معمول حدس زده می‌شه و مصوت کلمه ناآشنا ممکنه اشتباه دربیاد.", "With diacritics (َ ِ ُ ّ) the conversion is exact; without them it guesses from common words and usual rules, so an unfamiliar word may get a wrong vowel."],
     ["خروجی دقیقاً هم‌اندازه و تا حد ممکن هم‌فرمت عکس اصلیه؛ از دور شبیه خود عکسه و وقتی زوم کنی ایموجی‌های سازنده‌اش دیده می‌شن. GIF متحرک با این روش ساخته نمی‌شه و خروجی‌اش ثابت PNG می‌شه.", "The output is exactly the original size and, where possible, the same format; from far it looks like the photo and zooming in reveals the emojis it is made of. Animated GIF cannot be made this way, so its output is a still PNG."],
-    ["ساعت جهانی کاملاً آفلاینه و از منطقه‌های زمانی خود مرورگر استفاده می‌کنه؛ اختلاف هر شهر با تهران با ساعت تابستانی هم درست حساب می‌شه و انتخاب شهرها روی دستگاهت ذخیره می‌شن.", "The world clock is fully offline and uses the browser's own time zones; each city's difference from Tehran accounts for daylight saving, and your city choices are saved on your device."]
+    ["ساعت جهانی کاملاً آفلاینه و از منطقه‌های زمانی خود مرورگر استفاده می‌کنه؛ اختلاف هر شهر با تهران با ساعت تابستانی هم درست حساب می‌شه و انتخاب شهرها روی دستگاهت ذخیره می‌شن.", "The world clock is fully offline and uses the browser's own time zones; each city's difference from Tehran accounts for daylight saving, and your city choices are saved on your device."],
+    ["اسکنر سند متن را نمی‌خواند (بدون OCR)؛ فقط عکس سند را صاف و تمیز می‌کند تا PDF مرتبی داشته باشی. گوشه‌ها را دقیق روی لبه‌های سند بگذار تا صفحه کج نشود و برای چاپ، حالت سیاه‌وسفید سبک‌تر و خواناتر است.", "The document scanner does not read text (no OCR); it only flattens and cleans the photo into a tidy PDF. Place the corners exactly on the document edges so the page is not skewed, and use black & white for lighter, clearer printing."],
+    ["اگه ابعاد دو عکس فرق داشته باشه، هر دو روی یک بوم مشترک هم‌اندازه می‌شن و بعد پیکسل‌به‌پیکسل مقایسه می‌شن؛ پس کشیدگی ابعاد خودش اختلاف حساب می‌شه. حساسیت بالاتر یعنی تغییرهای ریزتر هم شمرده می‌شن.", "If the two photos have different dimensions, both are resized onto one common canvas and then compared pixel by pixel, so aspect stretching itself counts as difference. Higher sensitivity counts smaller changes too."],
+    ["آیکن‌های PNG در اندازه‌های ۱۶ تا ۵۱۲ با فاوآیکن ICO و manifest.json در یک ZIP میان؛ فایل‌ها را کنار صفحهٔ سایتت بگذار و کد HTML را با دکمهٔ کپی بگیر. آیکن maskable برای اندروید تمام‌صفحه ساخته می‌شود تا برش نخورد.", "PNG icons from 16 to 512 come with an ICO favicon and manifest.json in one ZIP; put the files next to your site page and grab the HTML code with the copy button. The maskable icon for Android is full-bleed so it is not cropped."]
   ];
   function paintFootnotes() {
     allCards.forEach((card, i) => {
@@ -9680,7 +9872,10 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     const EXTRA = {
       44: "فریم ویدیو استخراج عکس frame video extract zip",
       45: "زیرنویس لیریک srt lrc subtitle lyrics shift زمان",
-      54: "ساعت جهانی شهرها اختلاف ساعت تهران world clock time zone timezone cities"
+      54: "ساعت جهانی شهرها اختلاف ساعت تهران world clock time zone timezone cities",
+      55: "اسکنر سند عکس اسکن پی‌دی‌اف صفحه صاف پرسپکتیو document scanner scan pdf page flatten perspective",
+      56: "مقایسه دو عکس اختلاف قبل بعد اسلایدر نقشه اختلاف پیکسل compare two photos difference before after slider diff pixel",
+      57: "سازنده آیکن فاوآیکن آیکون لوگو manifest ico png icon favicon maker logo"
     };
     function tools() {
       return allCards.map((card, i) => {
@@ -11665,6 +11860,831 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   window.FMWorldClock = { cities: function () { return cities.slice(); } };
 })();
 
+</script>
+<script>
+/* FM Panel Offline v6.6 new tools: document scanner, photo compare, icon maker */
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fa");
+  const T = (fa, en) => (lang() === "en" ? en : fa);
+  const faNum = n => lang() === "en" ? String(n) : String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const MAX_FILE = 30 * 1024 * 1024, MAX_DIM = 12000, MAX_PIXELS = 80 * 1000 * 1000;
+  function download(blob, name) {
+    if (window.FMDownload) return window.FMDownload(blob, name);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  function copyText(text) {
+    if (!String(text || "").trim()) return;
+    const done = () => { if (window.FMToast) window.FMToast(T("کپی شد ✅", "Copied ✅")); };
+    if (window.FMCopyText) window.FMCopyText(String(text)).then(done).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(String(text)).then(done).catch(() => {});
+  }
+  function fmtSize(n) {
+    if (n < 1024) return faNum(n) + " B";
+    if (n < 1048576) return faNum((n / 1024).toFixed(1)) + " KB";
+    return faNum((n / 1048576).toFixed(2)) + " MB";
+  }
+  /* status that repaints on language switch */
+  function makeStatus(el) {
+    let pair = null;
+    const api = {
+      set(fa, en) { pair = [fa, en]; api.paint(); },
+      clear() { pair = null; if (el) el.textContent = ""; },
+      paint() { if (el && pair) el.textContent = T(pair[0], pair[1]); }
+    };
+    return api;
+  }
+  const repainters = [];
+  try {
+    new MutationObserver(() => repainters.forEach(f => { try { f(); } catch (e) {} }))
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+  function saveSettings(key, obj) { try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {} }
+  function loadSettings(key) {
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v && typeof v === "object" ? v : {}; }
+    catch (e) { return {}; }
+  }
+  /* load + validate an image file; resolves {img,url,w,h,name,size} or throws [fa,en] */
+  function loadImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(["عکسی انتخاب نشده است 😅", "No photo selected 😅"]);
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type || ""))
+        return reject(["این فایل عکس نیست؛ JPG، PNG یا WebP انتخاب کن 😅", "That file is not a photo; pick JPG, PNG or WebP 😅"]);
+      if (file.size > MAX_FILE)
+        return reject(["حجم عکس بیشتر از ۳۰ مگابایت است و پنل قبولش نمی‌کند 😅", "The photo is larger than 30 MB and the panel cannot take it 😅"]);
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h || w > MAX_DIM || h > MAX_DIM || w * h > MAX_PIXELS) {
+          URL.revokeObjectURL(url);
+          return reject(["ابعاد عکس خیلی بزرگ است؛ حداکثر هر ضلع ۱۲۰۰۰ پیکسل و مجموع ۸۰ مگاپیکسل 😅",
+            "The photo dimensions are too large; max 12000 px per side and 80 megapixels total 😅"]);
+        }
+        resolve({ img, url, w, h, name: file.name, size: file.size });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(["این عکس خوانده نشد؛ فایل دیگری امتحان کن 😅", "That photo could not be read; try another file 😅"]); };
+      img.src = url;
+    });
+  }
+  function canvasBlob(canvas, type, quality) {
+    return new Promise(res => canvas.toBlob(b => res(b), type, quality));
+  }
+  async function canvasBytes(canvas, type, quality) {
+    const b = await canvasBlob(canvas, type, quality);
+    return new Uint8Array(await b.arrayBuffer());
+  }
+
+  /* ================= 1. Document scanner ================= */
+  (function () {
+    const fileEl = $("#fmScanFile"); if (!fileEl) return;
+    const infoEl = $("#fmScanInfo"), stage = $("#fmScanStage"), imgEl = $("#fmScanImg");
+    const poly = $("#fmScanPoly"), handlesBox = $("#fmScanHandles");
+    const modeEl = $("#fmScanMode"), contrastEl = $("#fmScanContrast"), contrastVal = $("#fmScanContrastVal");
+    const addBtn = $("#fmScanAddBtn"), autoBtn = $("#fmScanAutoBtn");
+    const pdfBtn = $("#fmScanPdfBtn"), singleBtn = $("#fmScanSingleBtn");
+    const pagesBox = $("#fmScanPages");
+    const status = makeStatus($("#fmScanStatus"));
+    let photo = null;               // {img,url,w,h,name,size}
+    let corners = null;             // 4 x [x,y] normalized, TL TR BR BL
+    let pages = [];                 // {canvas, thumb}
+    let selected = -1;
+    const saved = loadSettings("fm-scan-settings");
+    if (["color", "gray", "bw"].includes(saved.mode)) modeEl.value = saved.mode;
+    if (saved.contrast >= 50 && saved.contrast <= 200) contrastEl.value = saved.contrast;
+    function persist() { saveSettings("fm-scan-settings", { mode: modeEl.value, contrast: Number(contrastEl.value) }); }
+    function paintContrast() { contrastVal.textContent = faNum(contrastEl.value) + "%"; }
+    contrastEl.addEventListener("input", () => { paintContrast(); persist(); });
+    modeEl.addEventListener("change", persist);
+    paintContrast();
+
+    const handleEls = [];
+    for (let i = 0; i < 4; i++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fm-scan-handle"; b.dataset.i = i;
+      b.setAttribute("aria-label", "corner " + (i + 1));
+      handlesBox.appendChild(b); handleEls.push(b);
+      b.addEventListener("pointerdown", ev => {
+        ev.preventDefault(); b.setPointerCapture(ev.pointerId);
+        const move = e2 => {
+          const r = stage.getBoundingClientRect();
+          corners[i] = [
+            Math.min(1, Math.max(0, (e2.clientX - r.left) / r.width)),
+            Math.min(1, Math.max(0, (e2.clientY - r.top) / r.height))
+          ];
+          paintCorners();
+        };
+        const up = () => { b.removeEventListener("pointermove", move); b.removeEventListener("pointerup", up); };
+        b.addEventListener("pointermove", move);
+        b.addEventListener("pointerup", up);
+      });
+    }
+    function paintCorners() {
+      if (!corners) return;
+      poly.setAttribute("points", corners.map(c => (c[0] * 100) + "," + (c[1] * 100)).join(" "));
+      $("#fmScanSvg").setAttribute("viewBox", "0 0 100 100");
+      handleEls.forEach((b, i) => { b.style.left = (corners[i][0] * 100) + "%"; b.style.top = (corners[i][1] * 100) + "%"; });
+    }
+    function quadOk(c) {
+      // convex + non-degenerate: cross products same sign, area big enough
+      let sign = 0, area = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = c[i], b = c[(i + 1) % 4], d = c[(i + 2) % 4];
+        const cross = (b[0] - a[0]) * (d[1] - b[1]) - (b[1] - a[1]) * (d[0] - b[0]);
+        if (Math.abs(cross) < 1e-5) return false;
+        if (sign && Math.sign(cross) !== sign) return false;
+        sign = Math.sign(cross);
+        area += a[0] * b[1] - b[0] * a[1];
+      }
+      return Math.abs(area) / 2 > 0.01;
+    }
+    fileEl.addEventListener("change", async () => {
+      const file = fileEl.files && fileEl.files[0];
+      if (!file) return;
+      try {
+        const loaded = await loadImageFile(file);
+        if (photo) URL.revokeObjectURL(photo.url);
+        photo = loaded;
+        imgEl.src = photo.url;
+        stage.hidden = false;
+        corners = [[0.08, 0.08], [0.92, 0.08], [0.92, 0.92], [0.08, 0.92]];
+        paintCorners();
+        infoEl.textContent = photo.name + " • " + faNum(photo.w) + "×" + faNum(photo.h) + " • " + fmtSize(photo.size);
+        addBtn.disabled = false; autoBtn.disabled = false;
+        status.set("گوشه‌ها را روی چهار گوشهٔ سند بگذار، بعد «صاف‌کردن و افزودن صفحه» را بزن 📄",
+          "Place the corners on the document's four corners, then tap Flatten and add page 📄");
+      } catch (err) {
+        status.set(err[0], err[1]);
+      }
+      fileEl.value = "";
+    });
+    /* homography dst->src via 8x8 solve */
+    function homography(src, dst) {
+      const A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = dst[i], [u, v] = src[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+        A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+      }
+      for (let col = 0; col < 8; col++) {
+        let piv = col;
+        for (let r = col + 1; r < 8; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+        if (Math.abs(A[piv][col]) < 1e-12) return null;
+        [A[col], A[piv]] = [A[piv], A[col]]; [b[col], b[piv]] = [b[piv], b[col]];
+        for (let r = 0; r < 8; r++) {
+          if (r === col) continue;
+          const f = A[r][col] / A[col][col];
+          for (let c = col; c < 8; c++) A[r][c] -= f * A[col][c];
+          b[r] -= f * b[col];
+        }
+      }
+      return b.map((v, i) => v / A[i][i]);
+    }
+    function warp() {
+      const src = corners.map(c => [c[0] * photo.w, c[1] * photo.h]);
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      let outW = Math.round((dist(src[0], src[1]) + dist(src[3], src[2])) / 2);
+      let outH = Math.round((dist(src[0], src[3]) + dist(src[1], src[2])) / 2);
+      const scale = Math.min(1, 2000 / Math.max(outW, outH));
+      outW = Math.max(50, Math.round(outW * scale));
+      outH = Math.max(50, Math.round(outH * scale));
+      const H = homography(src, [[0, 0], [outW - 1, 0], [outW - 1, outH - 1], [0, outH - 1]]);
+      if (!H) return null;
+      const srcCanvas = document.createElement("canvas");
+      srcCanvas.width = photo.w; srcCanvas.height = photo.h;
+      const sctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+      sctx.drawImage(photo.img, 0, 0);
+      const sData = sctx.getImageData(0, 0, photo.w, photo.h).data;
+      const out = document.createElement("canvas");
+      out.width = outW; out.height = outH;
+      const octx = out.getContext("2d");
+      const oImg = octx.createImageData(outW, outH);
+      const oData = oImg.data;
+      const mode = modeEl.value, contrast = Number(contrastEl.value) / 100;
+      const gray = new Float32Array(outW * outH);
+      for (let y = 0; y < outH; y++) {
+        for (let x = 0; x < outW; x++) {
+          const den = H[6] * x + H[7] * y + 1;
+          const sx = (H[0] * x + H[1] * y + H[2]) / den;
+          const sy = (H[3] * x + H[4] * y + H[5]) / den;
+          const x0 = Math.max(0, Math.min(photo.w - 1, Math.floor(sx)));
+          const y0 = Math.max(0, Math.min(photo.h - 1, Math.floor(sy)));
+          const x1 = Math.min(photo.w - 1, x0 + 1), y1 = Math.min(photo.h - 1, y0 + 1);
+          const fx = Math.min(1, Math.max(0, sx - x0)), fy = Math.min(1, Math.max(0, sy - y0));
+          const idx = (y * outW + x) * 4;
+          let r = 0, g = 0, bl = 0;
+          const taps = [[x0, y0, (1 - fx) * (1 - fy)], [x1, y0, fx * (1 - fy)], [x0, y1, (1 - fx) * fy], [x1, y1, fx * fy]];
+          for (const [tx, ty, wgt] of taps) {
+            const ti = (ty * photo.w + tx) * 4;
+            r += sData[ti] * wgt; g += sData[ti + 1] * wgt; bl += sData[ti + 2] * wgt;
+          }
+          const adj = v => Math.min(255, Math.max(0, (v - 128) * contrast + 128));
+          r = adj(r); g = adj(g); bl = adj(bl);
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+          gray[y * outW + x] = lum;
+          if (mode === "color") { oData[idx] = r; oData[idx + 1] = g; oData[idx + 2] = bl; }
+          else { oData[idx] = oData[idx + 1] = oData[idx + 2] = lum; }
+          oData[idx + 3] = 255;
+        }
+      }
+      if (mode === "bw") {
+        // Otsu threshold on the flattened page
+        const hist = new Array(256).fill(0);
+        for (let i = 0; i < gray.length; i++) hist[Math.round(gray[i])]++;
+        const total = gray.length;
+        let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+        let sumB = 0, wB = 0, maxVar = -1, thresh = 160;
+        for (let i = 0; i < 256; i++) {
+          wB += hist[i]; if (!wB) continue;
+          const wF = total - wB; if (!wF) break;
+          sumB += i * hist[i];
+          const mB = sumB / wB, mF = (sum - sumB) / wF;
+          const between = wB * wF * (mB - mF) * (mB - mF);
+          if (between > maxVar) { maxVar = between; thresh = i; }
+        }
+        for (let i = 0; i < gray.length; i++) {
+          const v = gray[i] > thresh ? 255 : 0, idx = i * 4;
+          oData[idx] = oData[idx + 1] = oData[idx + 2] = v;
+        }
+      }
+      octx.putImageData(oImg, 0, 0);
+      return out;
+    }
+    function paintPages() {
+      pagesBox.innerHTML = "";
+      pages.forEach((p, i) => {
+        const fig = document.createElement("figure");
+        fig.className = "fm-scan-page" + (i === selected ? " selected" : "");
+        fig.style.margin = "0";
+        const im = document.createElement("img");
+        im.src = p.thumb; im.alt = "";
+        im.addEventListener("click", () => { selected = i; paintPages(); });
+        const cap = document.createElement("figcaption");
+        cap.textContent = T("صفحهٔ " + faNum(i + 1), "Page " + (i + 1));
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "fm-scan-del"; del.textContent = "✕";
+        del.setAttribute("aria-label", T("حذف صفحهٔ " + faNum(i + 1), "Delete page " + (i + 1)));
+        del.addEventListener("click", () => {
+          pages.splice(i, 1);
+          if (selected >= pages.length) selected = pages.length - 1;
+          paintPages(); syncButtons();
+          status.set("صفحه حذف شد؛ حالا " + faNum(pages.length) + " صفحه داری.", "Page deleted; you now have " + pages.length + " page(s).");
+        });
+        fig.append(im, cap, del);
+        pagesBox.appendChild(fig);
+      });
+    }
+    function syncButtons() {
+      pdfBtn.disabled = !pages.length;
+      singleBtn.disabled = selected < 0 || !pages.length;
+    }
+    addBtn.addEventListener("click", () => {
+      if (!photo || !corners) return;
+      if (!quadOk(corners)) {
+        status.set("گوشه‌ها درست چیده نشده‌اند؛ چهار گوشه باید دور سند و بدون رد شدن از هم باشند 😅",
+          "The corners are not placed correctly; they must go around the document without crossing 😅");
+        return;
+      }
+      addBtn.disabled = true;
+      status.set("در حال صاف‌کردن صفحه… ⏳", "Flattening the page… ⏳");
+      setTimeout(() => {
+        try {
+          const canvas = warp();
+          if (!canvas) throw new Error("warp");
+          const thumbC = document.createElement("canvas");
+          const ts = Math.min(1, 220 / Math.max(canvas.width, canvas.height));
+          thumbC.width = Math.round(canvas.width * ts); thumbC.height = Math.round(canvas.height * ts);
+          thumbC.getContext("2d").drawImage(canvas, 0, 0, thumbC.width, thumbC.height);
+          pages.push({ canvas, thumb: thumbC.toDataURL("image/jpeg", 0.8) });
+          persist();
+          selected = pages.length - 1;
+          paintPages(); syncButtons();
+          status.set("✅ صفحهٔ " + faNum(pages.length) + " اضافه شد (" + faNum(canvas.width) + "×" + faNum(canvas.height) + "). عکس صفحهٔ بعدی را انتخاب کن یا PDF را دانلود کن.",
+            "✅ Page " + pages.length + " added (" + canvas.width + "×" + canvas.height + "). Pick the next page photo or download the PDF.");
+        } catch (e) {
+          status.set("صاف‌کردن صفحه نشد؛ گوشه‌ها را کمی جابه‌جا کن و دوباره بزن 😅", "Flattening failed; nudge the corners and try again 😅");
+        }
+        addBtn.disabled = !photo;
+      }, 30);
+    });
+    autoBtn.addEventListener("click", () => {
+      if (!photo) return;
+      const c = document.createElement("canvas");
+      const s = Math.min(1, 320 / Math.max(photo.w, photo.h));
+      c.width = Math.max(1, Math.round(photo.w * s)); c.height = Math.max(1, Math.round(photo.h * s));
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(photo.img, 0, 0, c.width, c.height);
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      let sum = 0, n = 0;
+      const lums = [];
+      for (let i = 0; i < d.length; i += 16) {
+        const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        lums.push(lum); sum += lum; n++;
+      }
+      const mean = sum / n;
+      let varSum = 0; for (const l of lums) varSum += (l - mean) * (l - mean);
+      const std = Math.sqrt(varSum / n) || 1;
+      const suggested = Math.round(Math.min(190, Math.max(85, 7000 / std)) / 5) * 5;
+      contrastEl.value = suggested; paintContrast(); persist();
+      status.set("روشنایی میانگین عکس " + faNum(Math.round(mean)) + " از ۲۵۵ است؛ کنتراست روی " + faNum(suggested) + "٪ تنظیم شد ✨",
+        "Average photo brightness is " + Math.round(mean) + " of 255; contrast set to " + suggested + "% ✨");
+    });
+    singleBtn.addEventListener("click", async () => {
+      if (selected < 0 || !pages[selected]) return;
+      const blob = await canvasBlob(pages[selected].canvas, "image/png");
+      download(blob, "fm-scan-page-" + (selected + 1) + ".png");
+      status.set("صفحهٔ " + faNum(selected + 1) + " دانلود شد 💾", "Page " + (selected + 1) + " downloaded 💾");
+    });
+    /* minimal multi-page PDF with JPEG pages on A4 */
+    async function buildPdf() {
+      const enc = new TextEncoder();
+      const chunks = []; let length = 0;
+      const push = data => { const b = typeof data === "string" ? enc.encode(data) : data; chunks.push(b); length += b.length; };
+      const offsets = [];
+      const pageW = 595.28, pageH = 841.89, margin = 36;
+      const jpegs = [];
+      for (const p of pages) jpegs.push({ bytes: await canvasBytes(p.canvas, "image/jpeg", 0.9), w: p.canvas.width, h: p.canvas.height });
+      const n = jpegs.length;
+      const totalObjs = 2 + n * 3;
+      push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+      const obj = (num, body) => { offsets[num] = length; push(num + " 0 obj\n"); push(body); push("\nendobj\n"); };
+      obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+      const kids = jpegs.map((_, i) => (3 + i * 3) + " 0 R").join(" ");
+      obj(2, "<< /Type /Pages /Kids [" + kids + "] /Count " + n + " >>");
+      jpegs.forEach((jpg, i) => {
+        const pageNum = 3 + i * 3, contentNum = pageNum + 1, imgNum = pageNum + 2;
+        const scale = Math.min((pageW - margin * 2) / jpg.w, (pageH - margin * 2) / jpg.h);
+        const dw = jpg.w * scale, dh = jpg.h * scale;
+        const dx = (pageW - dw) / 2, dy = (pageH - dh) / 2;
+        obj(pageNum, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im" + i + " " + imgNum + " 0 R >> >> /Contents " + contentNum + " 0 R >>");
+        const content = "q " + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + dx.toFixed(2) + " " + dy.toFixed(2) + " cm /Im" + i + " Do Q";
+        obj(contentNum, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+        offsets[imgNum] = length;
+        push(imgNum + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + jpg.w + " /Height " + jpg.h +
+          " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.bytes.length + " >>\nstream\n");
+        push(jpg.bytes);
+        push("\nendstream\nendobj\n");
+      });
+      const xrefPos = length;
+      let xref = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+      for (let i = 1; i <= totalObjs; i++) xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      push(xref + "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+    pdfBtn.addEventListener("click", async () => {
+      if (!pages.length) return;
+      pdfBtn.disabled = true;
+      status.set("در حال ساختن PDF… ⏳", "Building the PDF… ⏳");
+      try {
+        const blob = await buildPdf();
+        download(blob, "fm-scan.pdf");
+        status.set("✅ PDF با " + faNum(pages.length) + " صفحه دانلود شد (" + fmtSize(blob.size) + ") 💾",
+          "✅ PDF with " + pages.length + " page(s) downloaded (" + fmtSize(blob.size) + ") 💾");
+      } catch (e) {
+        status.set("ساختن PDF نشد؛ دوباره امتحان کن 😅", "Building the PDF failed; try again 😅");
+      }
+      pdfBtn.disabled = !pages.length;
+    });
+    function clearPhoto() {
+      if (photo) URL.revokeObjectURL(photo.url);
+      photo = null; corners = null;
+      stage.hidden = true; imgEl.removeAttribute("src");
+      infoEl.textContent = "";
+      addBtn.disabled = true; autoBtn.disabled = true;
+    }
+    $("#fmScanClearImgBtn").addEventListener("click", () => {
+      clearPhoto();
+      status.set("عکس فعلی پاک شد؛ صفحه‌های اضافه‌شده سر جایشان هستند.", "Current photo cleared; added pages are untouched.");
+    });
+    $("#fmScanFreshBtn").addEventListener("click", () => {
+      clearPhoto();
+      pages = []; selected = -1;
+      paintPages(); syncButtons();
+      status.set("اسکن تازه شروع شد؛ همهٔ صفحه‌های قبلی پاک شدند 🧹", "Fresh scan started; all previous pages were cleared 🧹");
+    });
+    repainters.push(() => { status.paint(); paintContrast(); paintPages(); });
+    window.FMScan = { pages: () => pages.length, corners: () => corners, quadOk };
+  })();
+
+  /* ================= 2. Compare two photos ================= */
+  (function () {
+    const fileA = $("#fmCmpFileA"); if (!fileA) return;
+    const fileB = $("#fmCmpFileB");
+    const infoA = $("#fmCmpInfoA"), infoB = $("#fmCmpInfoB");
+    const stage = $("#fmCmpStage"), inner = $("#fmCmpInner");
+    const imgA = $("#fmCmpImgA"), imgB = $("#fmCmpImgB"), diffCanvas = $("#fmCmpDiffCanvas"), divider = $("#fmCmpDivider");
+    const slider = $("#fmCmpSlider"), sliderVal = $("#fmCmpSliderVal");
+    const zoomEl = $("#fmCmpZoom"), zoomVal = $("#fmCmpZoomVal");
+    const threshEl = $("#fmCmpThresh"), threshVal = $("#fmCmpThreshVal");
+    const runBtn = $("#fmCmpRunBtn"), diffBtn = $("#fmCmpDiffBtn");
+    const copyBtn = $("#fmCmpCopyBtn"), swapBtn = $("#fmCmpSwapBtn");
+    const resultEl = $("#fmCmpResult");
+    const status = makeStatus($("#fmCmpStatus"));
+    let A = null, B = null, result = null, showDiff = false;
+    let panX = 0, panY = 0;
+    const saved = loadSettings("fm-compare-settings");
+    if (saved.threshold >= 0 && saved.threshold <= 100) threshEl.value = saved.threshold;
+    function paintVals() {
+      sliderVal.textContent = faNum(slider.value) + "%";
+      zoomVal.textContent = faNum(zoomEl.value) + "%";
+      threshVal.textContent = faNum(threshEl.value);
+    }
+    function applySlider() {
+      const v = Number(slider.value);
+      // stage is LTR geometry: clip B from the left up to v%
+      imgB.style.clipPath = "inset(0 0 0 " + v + "%)";
+      divider.style.left = v + "%";
+      paintVals();
+    }
+    function applyZoom() {
+      const z = Number(zoomEl.value) / 100;
+      if (z <= 1) { panX = 0; panY = 0; }
+      inner.style.transform = "translate(" + panX + "px," + panY + "px) scale(" + z + ")";
+      stage.style.cursor = z > 1 ? "grab" : "ew-resize";
+      paintVals();
+    }
+    slider.addEventListener("input", applySlider);
+    zoomEl.addEventListener("input", applyZoom);
+    threshEl.addEventListener("input", () => {
+      paintVals();
+      saveSettings("fm-compare-settings", { threshold: Number(threshEl.value) });
+      if (A && B) runCompare(false);
+    });
+    stage.addEventListener("pointerdown", ev => {
+      ev.preventDefault();
+      stage.setPointerCapture(ev.pointerId);
+      const z = Number(zoomEl.value) / 100;
+      const startX = ev.clientX, startY = ev.clientY, startPanX = panX, startPanY = panY;
+      const move = e2 => {
+        if (z > 1) {
+          panX = startPanX + (e2.clientX - startX);
+          panY = startPanY + (e2.clientY - startY);
+          applyZoom();
+        } else {
+          const r = stage.getBoundingClientRect();
+          slider.value = Math.round(Math.min(100, Math.max(0, (e2.clientX - r.left) / r.width * 100)));
+          applySlider();
+        }
+      };
+      const up = () => { stage.removeEventListener("pointermove", move); stage.removeEventListener("pointerup", up); };
+      stage.addEventListener("pointermove", move);
+      stage.addEventListener("pointerup", up);
+      move(ev);
+    });
+    function syncButtons() {
+      const both = !!(A && B);
+      runBtn.disabled = !both; diffBtn.disabled = !both; swapBtn.disabled = !both;
+      copyBtn.disabled = !result;
+    }
+    async function pick(which, file) {
+      if (!file) return;
+      try {
+        const loaded = await loadImageFile(file);
+        if (which === "A") { if (A) URL.revokeObjectURL(A.url); A = loaded; }
+        else { if (B) URL.revokeObjectURL(B.url); B = loaded; }
+        paintPhotos();
+        if (A && B) runCompare(true);
+        else status.set("عکس " + (which === "A" ? "اول" : "دوم") + " آمد؛ حالا عکس دیگر را انتخاب کن 🖼️",
+          (which === "A" ? "First" : "Second") + " photo loaded; now pick the other one 🖼️");
+      } catch (err) { status.set(err[0], err[1]); }
+    }
+    function paintPhotos() {
+      if (A) { imgA.src = A.url; infoA.textContent = A.name + " • " + faNum(A.w) + "×" + faNum(A.h) + " • " + fmtSize(A.size); }
+      if (B) { imgB.src = B.url; infoB.textContent = B.name + " • " + faNum(B.w) + "×" + faNum(B.h) + " • " + fmtSize(B.size); }
+      if (A || B) {
+        const ref = A || B;
+        inner.style.aspectRatio = ref.w + " / " + ref.h;
+        stage.hidden = false;
+      }
+      syncButtons();
+    }
+    fileA.addEventListener("change", () => { pick("A", fileA.files[0]); fileA.value = ""; });
+    fileB.addEventListener("change", () => { pick("B", fileB.files[0]); fileB.value = ""; });
+    function runCompare(announce) {
+      if (!A || !B) return;
+      const W0 = Math.max(A.w, B.w), H0 = Math.max(A.h, B.h);
+      const s = Math.min(1, 1600 / Math.max(W0, H0));
+      const W = Math.max(1, Math.round(W0 * s)), H = Math.max(1, Math.round(H0 * s));
+      const mk = photo => {
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(photo.img, 0, 0, W, H);
+        return ctx.getImageData(0, 0, W, H).data;
+      };
+      const dA = mk(A), dB = mk(B);
+      const thresh = Number(threshEl.value);
+      saveSettings("fm-compare-settings", { threshold: thresh });
+      diffCanvas.width = W; diffCanvas.height = H;
+      const dctx = diffCanvas.getContext("2d");
+      const dImg = dctx.createImageData(W, H);
+      let diffPixels = 0, sumAbs = 0;
+      const total = W * H;
+      for (let i = 0; i < total; i++) {
+        const j = i * 4;
+        const dr = Math.abs(dA[j] - dB[j]), dg = Math.abs(dA[j + 1] - dB[j + 1]), db = Math.abs(dA[j + 2] - dB[j + 2]);
+        sumAbs += (dr + dg + db) / 3;
+        if (Math.max(dr, dg, db) > thresh) {
+          diffPixels++;
+          dImg.data[j] = 255; dImg.data[j + 1] = 45; dImg.data[j + 2] = 120;
+        } else {
+          const lum = Math.round((0.2126 * dA[j] + 0.7152 * dA[j + 1] + 0.0722 * dA[j + 2]) * 0.35);
+          dImg.data[j] = dImg.data[j + 1] = dImg.data[j + 2] = lum;
+        }
+        dImg.data[j + 3] = 255;
+      }
+      dctx.putImageData(dImg, 0, 0);
+      inner.style.aspectRatio = W + " / " + H;
+      result = {
+        percent: diffPixels / total * 100,
+        mean: sumAbs / total / 255 * 100,
+        W, H, thresh
+      };
+      paintResult();
+      syncButtons();
+      if (announce) status.set("مقایسه انجام شد؛ اختلاف دو عکس " + faNum(result.percent.toFixed(2)) + "٪ است 🔍",
+        "Comparison done; the photos differ by " + result.percent.toFixed(2) + "% 🔍");
+    }
+    function paintResult() {
+      if (!result) { resultEl.hidden = true; return; }
+      resultEl.hidden = false;
+      const sameSize = A && B && A.w === B.w && A.h === B.h;
+      resultEl.textContent = T(
+        "درصد اختلاف: " + faNum(result.percent.toFixed(2)) + "٪ • میانگین اختلاف رنگ: " + faNum(result.mean.toFixed(2)) + "٪ • بوم مشترک مقایسه: " +
+          faNum(result.W) + "×" + faNum(result.H) + (sameSize ? " • ابعاد هر دو عکس یکی است." : " • ابعاد دو عکس فرق داشت و هر دو روی بوم مشترک هم‌اندازه شدند."),
+        "Difference: " + result.percent.toFixed(2) + "% • Mean color difference: " + result.mean.toFixed(2) + "% • Common canvas: " +
+          result.W + "×" + result.H + (sameSize ? " • Both photos have the same dimensions." : " • Dimensions differed, so both were resized onto the common canvas."));
+    }
+    runBtn.addEventListener("click", () => runCompare(true));
+    diffBtn.addEventListener("click", () => {
+      showDiff = !showDiff;
+      diffCanvas.hidden = !showDiff;
+      divider.style.display = showDiff ? "none" : "";
+      status.set(showDiff ? "نقشهٔ اختلاف روشن است؛ پیکسل‌های صورتی یعنی جای تغییر 🔴" : "نقشهٔ اختلاف خاموش شد؛ اسلایدر قبل و بعد برگشت.",
+        showDiff ? "Difference map is on; pink pixels mark the changes 🔴" : "Difference map off; back to the before/after slider.");
+    });
+    copyBtn.addEventListener("click", () => {
+      if (!result) return;
+      copyText(T("درصد اختلاف دو عکس: " + result.percent.toFixed(2) + "٪", "Photo difference: " + result.percent.toFixed(2) + "%"));
+    });
+    swapBtn.addEventListener("click", () => {
+      [A, B] = [B, A];
+      paintPhotos();
+      if (A && B) runCompare(false);
+      status.set("عکس اول و دوم جابه‌جا شدند ⇄", "First and second photos swapped ⇄");
+    });
+    $("#fmCmpClearBtn").addEventListener("click", () => {
+      if (A) URL.revokeObjectURL(A.url);
+      if (B) URL.revokeObjectURL(B.url);
+      A = B = result = null; showDiff = false;
+      diffCanvas.hidden = true; divider.style.display = "";
+      imgA.removeAttribute("src"); imgB.removeAttribute("src");
+      infoA.textContent = ""; infoB.textContent = "";
+      stage.hidden = true;
+      zoomEl.value = 100; slider.value = 50;
+      applySlider(); applyZoom(); paintResult(); syncButtons();
+      status.set("هر دو عکس پاک شدند 🧹", "Both photos cleared 🧹");
+    });
+    applySlider(); applyZoom(); paintVals();
+    repainters.push(() => { status.paint(); paintVals(); paintResult(); });
+    window.FMCmp = { result: () => result, run: () => runCompare(false) };
+  })();
+
+  /* ================= 3. Icon & favicon maker ================= */
+  (function () {
+    const textEl = $("#fmIconText"); if (!textEl) return;
+    const sourceEl = $("#fmIconSource"), fileEl = $("#fmIconFile"), infoEl = $("#fmIconInfo");
+    const textRow = $("#fmIconTextRow"), fileRow = $("#fmIconFileRow");
+    const bgEl = $("#fmIconBg"), fgEl = $("#fmIconFg");
+    const radiusEl = $("#fmIconRadius"), radiusVal = $("#fmIconRadiusVal");
+    const padEl = $("#fmIconPad"), padVal = $("#fmIconPadVal");
+    const makeBtn = $("#fmIconMakeBtn"), colorBtn = $("#fmIconColorBtn");
+    const zipBtn = $("#fmIconZipBtn"), icoBtn = $("#fmIconIcoBtn"), pngBtn = $("#fmIconPngBtn"), manifestBtn = $("#fmIconManifestBtn");
+    const status = makeStatus($("#fmIconStatus"));
+    const SIZES = [16, 32, 48, 64, 128, 192, 256, 512];
+    let photo = null, built = null;   // built: {pngs:Map size->bytes, ico, manifest}
+    const saved = loadSettings("fm-icon-settings");
+    if (typeof saved.text === "string" && saved.text) textEl.value = saved.text.slice(0, 4);
+    if (/^#[0-9a-f]{6}$/i.test(saved.bg || "")) bgEl.value = saved.bg;
+    if (/^#[0-9a-f]{6}$/i.test(saved.fg || "")) fgEl.value = saved.fg;
+    if (saved.radius >= 0 && saved.radius <= 50) radiusEl.value = saved.radius;
+    if (saved.pad >= 0 && saved.pad <= 40) padEl.value = saved.pad;
+    if (saved.source === "image" || saved.source === "text") sourceEl.value = saved.source;
+    function persist() {
+      saveSettings("fm-icon-settings", {
+        text: textEl.value, bg: bgEl.value, fg: fgEl.value,
+        radius: Number(radiusEl.value), pad: Number(padEl.value), source: sourceEl.value
+      });
+    }
+    function paintVals() {
+      radiusVal.textContent = faNum(radiusEl.value) + "%";
+      padVal.textContent = faNum(padEl.value) + "%";
+    }
+    function paintSource() {
+      const isImage = sourceEl.value === "image";
+      textRow.hidden = isImage;
+      fileRow.hidden = !isImage;
+      colorBtn.disabled = !(isImage && photo);
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function renderIcon(size, opts) {
+      opts = opts || {};
+      const radiusPct = opts.radius != null ? opts.radius : Number(radiusEl.value);
+      const padPct = opts.pad != null ? opts.pad : Number(padEl.value);
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      roundRect(ctx, 0, 0, size, size, size * radiusPct / 100);
+      ctx.fillStyle = bgEl.value;
+      ctx.fill();
+      ctx.save();
+      roundRect(ctx, 0, 0, size, size, size * radiusPct / 100);
+      ctx.clip();
+      if (sourceEl.value === "image" && photo) {
+        const pad = size * padPct / 100;
+        const box = size - pad * 2;
+        const s = Math.min(box / photo.w, box / photo.h);
+        const dw = photo.w * s, dh = photo.h * s;
+        ctx.drawImage(photo.img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+      } else {
+        const text = (textEl.value || "FM").trim() || "FM";
+        ctx.fillStyle = fgEl.value;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        let fontSize = size * 0.62;
+        ctx.font = "800 " + fontSize + "px IRANYekan, Tahoma, sans-serif";
+        const w = ctx.measureText(text).width;
+        if (w > size * 0.78) {
+          fontSize = fontSize * (size * 0.78) / w;
+          ctx.font = "800 " + fontSize + "px IRANYekan, Tahoma, sans-serif";
+        }
+        ctx.fillText(text, size / 2, size / 2 + fontSize * 0.04);
+      }
+      ctx.restore();
+      return c;
+    }
+    function paintPreview() {
+      const big = renderIcon(256);
+      const prev = $("#fmIconPreview");
+      prev.getContext("2d").clearRect(0, 0, 256, 256);
+      prev.getContext("2d").drawImage(big, 0, 0);
+      [[64, "#fmIconPrev64"], [32, "#fmIconPrev32"], [16, "#fmIconPrev16"]].forEach(([size, sel]) => {
+        const c = $(sel), ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(renderIcon(size), 0, 0);
+      });
+    }
+    function invalidate() {
+      built = null;
+      zipBtn.disabled = icoBtn.disabled = pngBtn.disabled = manifestBtn.disabled = true;
+    }
+    function changed() { persist(); paintVals(); paintSource(); paintPreview(); invalidate(); }
+    [textEl, bgEl, fgEl, radiusEl, padEl].forEach(el => el.addEventListener("input", changed));
+    sourceEl.addEventListener("change", changed);
+    fileEl.addEventListener("change", async () => {
+      const file = fileEl.files && fileEl.files[0];
+      fileEl.value = "";
+      if (!file) return;
+      try {
+        const loaded = await loadImageFile(file);
+        if (photo) URL.revokeObjectURL(photo.url);
+        photo = loaded;
+        infoEl.textContent = photo.name + " • " + faNum(photo.w) + "×" + faNum(photo.h) + " • " + fmtSize(photo.size);
+        changed();
+        status.set("عکس آیکن آمد؛ پیش‌نمایش را ببین و «ساختن آیکن‌ها» را بزن 🎨", "Icon photo loaded; check the preview and tap Make the icons 🎨");
+      } catch (err) { status.set(err[0], err[1]); }
+    });
+    colorBtn.addEventListener("click", () => {
+      if (!photo) return;
+      const c = document.createElement("canvas");
+      const s = Math.min(1, 64 / Math.max(photo.w, photo.h));
+      c.width = Math.max(1, Math.round(photo.w * s)); c.height = Math.max(1, Math.round(photo.h * s));
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(photo.img, 0, 0, c.width, c.height);
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      const buckets = new Map();
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        const key = (d[i] >> 5) + "," + (d[i + 1] >> 5) + "," + (d[i + 2] >> 5);
+        const cur = buckets.get(key) || { n: 0, r: 0, g: 0, b: 0 };
+        cur.n++; cur.r += d[i]; cur.g += d[i + 1]; cur.b += d[i + 2];
+        buckets.set(key, cur);
+      }
+      let best = null;
+      for (const v of buckets.values()) if (!best || v.n > best.n) best = v;
+      if (!best) return;
+      const hex = "#" + [best.r, best.g, best.b].map(v => Math.round(v / best.n).toString(16).padStart(2, "0")).join("");
+      bgEl.value = hex;
+      changed();
+      status.set("رنگ غالب عکس " + hex + " شد و پس‌زمینهٔ آیکن همان رنگ شد 🎨", "Dominant photo color is " + hex + " and the icon background now uses it 🎨");
+    });
+    function buildIco(pngMap) {
+      const entries = [16, 32, 48].map(size => ({ size, bytes: pngMap.get(size) }));
+      const headerSize = 6 + entries.length * 16;
+      let offset = headerSize;
+      const total = headerSize + entries.reduce((a, e) => a + e.bytes.length, 0);
+      const out = new Uint8Array(total);
+      const dv = new DataView(out.buffer);
+      dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, entries.length, true);
+      entries.forEach((e, i) => {
+        const p = 6 + i * 16;
+        out[p] = e.size >= 256 ? 0 : e.size;
+        out[p + 1] = e.size >= 256 ? 0 : e.size;
+        out[p + 2] = 0; out[p + 3] = 0;
+        dv.setUint16(p + 4, 1, true); dv.setUint16(p + 6, 32, true);
+        dv.setUint32(p + 8, e.bytes.length, true);
+        dv.setUint32(p + 12, offset, true);
+        out.set(e.bytes, offset);
+        offset += e.bytes.length;
+      });
+      return out;
+    }
+    function manifestText() {
+      const name = sourceEl.value === "text" && textEl.value.trim() ? textEl.value.trim() : "FM Icon";
+      return JSON.stringify({
+        name, short_name: name,
+        icons: [
+          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ],
+        theme_color: bgEl.value, background_color: bgEl.value, display: "standalone"
+      }, null, 2);
+    }
+    makeBtn.addEventListener("click", async () => {
+      if (sourceEl.value === "image" && !photo) {
+        status.set("اول عکس آیکن را انتخاب کن، یا منبع را روی حرف و متن بگذار 😅", "Pick an icon photo first, or switch the source to letter/text 😅");
+        return;
+      }
+      makeBtn.disabled = true;
+      persist();
+      status.set("در حال ساختن آیکن‌ها… ⏳", "Making the icons… ⏳");
+      try {
+        const pngs = new Map();
+        for (const size of SIZES) pngs.set(size, await canvasBytes(renderIcon(size), "image/png"));
+        const maskable = await canvasBytes(renderIcon(512, { radius: 0, pad: Math.max(12, Number(padEl.value)) }), "image/png");
+        built = { pngs, maskable, ico: buildIco(pngs), manifest: manifestText() };
+        zipBtn.disabled = icoBtn.disabled = pngBtn.disabled = manifestBtn.disabled = false;
+        status.set("✅ آیکن‌ها ساخته شدند؛ ZIP همه یا هرکدام را تکی دانلود کن 🎨", "✅ Icons are ready; download the ZIP of all of them or any single file 🎨");
+      } catch (e) {
+        status.set("ساختن آیکن‌ها نشد؛ دوباره امتحان کن 😅", "Making the icons failed; try again 😅");
+      }
+      makeBtn.disabled = false;
+    });
+    zipBtn.addEventListener("click", () => {
+      if (!built || typeof window.FMZipStore !== "function") return;
+      const files = SIZES.map(size => ({ name: "icon-" + size + ".png", bytes: built.pngs.get(size) }));
+      files.push({ name: "icon-maskable-512.png", bytes: built.maskable });
+      files.push({ name: "favicon.ico", bytes: built.ico });
+      files.push({ name: "manifest.json", bytes: new TextEncoder().encode(built.manifest) });
+      const blob = window.FMZipStore(files);
+      download(blob, "fm-icons.zip");
+      status.set("ZIP آیکن‌ها با " + faNum(files.length) + " فایل دانلود شد (" + fmtSize(blob.size) + ") 💾",
+        "Icon ZIP with " + files.length + " files downloaded (" + fmtSize(blob.size) + ") 💾");
+    });
+    icoBtn.addEventListener("click", () => {
+      if (!built) return;
+      download(new Blob([built.ico], { type: "image/x-icon" }), "favicon.ico");
+      status.set("فاوآیکن ICO دانلود شد 💾", "ICO favicon downloaded 💾");
+    });
+    pngBtn.addEventListener("click", () => {
+      if (!built) return;
+      download(new Blob([built.pngs.get(512)], { type: "image/png" }), "icon-512.png");
+      status.set("آیکن PNG ۵۱۲ دانلود شد 💾", "512 PNG icon downloaded 💾");
+    });
+    manifestBtn.addEventListener("click", () => {
+      if (!built) return;
+      download(new Blob([built.manifest], { type: "application/json" }), "manifest.json");
+      status.set("فایل manifest.json دانلود شد 💾", "manifest.json downloaded 💾");
+    });
+    $("#fmIconCopyBtn").addEventListener("click", () => {
+      copyText('<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">\n<link rel="apple-touch-icon" href="icon-192.png">\n<link rel="manifest" href="manifest.json">');
+    });
+    $("#fmIconClearBtn").addEventListener("click", () => {
+      if (photo) URL.revokeObjectURL(photo.url);
+      photo = null;
+      infoEl.textContent = "";
+      textEl.value = "";
+      changed();
+      status.set("عکس و متن آیکن پاک شدند؛ متن تازه بنویس یا عکس انتخاب کن 🧹", "Icon photo and text cleared; type new text or pick a photo 🧹");
+    });
+    paintVals(); paintSource(); paintPreview();
+    repainters.push(() => { status.paint(); paintVals(); });
+    window.FMIcon = { built: () => built, sizes: SIZES.slice() };
+  })();
+})();
 </script>
 </body>
 

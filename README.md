@@ -1,8 +1,8 @@
-# 🔐 FM Panel Offline v6.5 — Miadfm Offline Tools
+# 🔐 FM Panel Offline v6.6 — Miadfm Offline Tools
 
-**55 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**58 offline tools in a single HTML file.** Security, calculator, Persian text, image & media tools — no install, no dependencies, no tracking. Download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 6.5 — Bilingual English / Persian**
+**Version 6.6 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -11,6 +11,12 @@
 | Mobile — dark | Mobile — light |
 | --- | --- |
 | <img src="screenshots/mobile-dark.png" alt="FM Panel Offline on mobile, dark theme" width="300" /> | <img src="screenshots/mobile-light.png" alt="FM Panel Offline on mobile, light theme" width="300" /> |
+
+## What's new in v6.6
+- 📄 **New: document scanner** — upload a photo of a page, drag the four corners with mouse or touch, and the panel straightens the perspective for real; color, grayscale and black-and-white modes with adjustable contrast, multiple pages, one multi-page A4 PDF or single-page PNG download. Fully offline, no OCR
+- 🔍 **New: compare two photos** — before/after slider, pixel-difference map, exact difference percentage and average color difference, adjustable sensitivity, synchronized zoom and pan; different sizes are matched on a shared canvas and the tool says so
+- 🎨 **New: icon & favicon maker** — from a short text (Persian works too) or a photo, with background/text colors and rounded corners; PNG in 16–512, maskable icon, ICO and manifest.json in one ZIP, plus copyable favicon HTML code
+- 🧮 Now **58 offline tools** in five sections; the exact approved jewel PWA icon (royal purple, gold lock) is unchanged
 
 ## What's new in v6.5
 - 🌍 **New: world clock** — live time in Tehran, Dubai, Istanbul, London, Paris, New York, Los Angeles, Tokyo and Sydney, each with its date, day/night marker and the exact difference from Tehran (daylight saving included). Search and add any city from your browser's time zones; your picks are saved and ride along in the full-panel backup. Fully offline
@@ -58,7 +64,7 @@
 - **🔐 Security** — Hashing (text & file in one card, hash comparison), Encryption (ciphers & encoding, the personal *Miad Cipher*, FM Obfuscator, real AES-GCM text & file encryption), Password & ID (password generator, UUID generator), Config (spoof config converter for VLESS/Trojan/VMESS, config list organizer with dedupe, ordered remarks and base64 subscription export)
 - **🧮 Calculator** — Converters (unit, file size, number base, number to Persian words), Time & date (Unix time, hours/minutes/seconds, **world clock** with live city times and difference from Tehran, date difference & age, Jalali ↔️ Gregorian), Health & percent (percentages, BMI with healthy weight range), Cooking (cups/spoons ↔️ grams for 20 ingredients, recipe scaling by servings)
 - **📝 Text** — Text editor (fix wrong-keyboard text, Persian cleanup with half-spaces and Arabic ي/ك, Persian to Finglish, toolbox, sort & reverse, compare two texts), Notes (notes & checklist with autosave and notes-only backup), Fun (Persian/English typing speed test, random picker)
-- **🖼️ Image** — Photo editing (resize/convert with target-size compression, quality presets, before/after sizes & comparison, advanced editor), Color (color tools, palette & eyedropper from a photo), QR (generate, scan, Wi-Fi & contact-card QR), Photo privacy (metadata cleaner, hide text in an image, image ↔️ Base64)
+- **🖼️ Image** — Photo editing (resize/convert with target-size compression, quality presets, before/after sizes & comparison, advanced editor, **compare two photos** with difference map), Scan & icon (**document scanner** with draggable corners and multi-page PDF, **icon & favicon maker** with PNG/ICO/manifest ZIP), Color (color tools, palette & eyedropper from a photo), QR (generate, scan, Wi-Fi & contact-card QR), Photo privacy (metadata cleaner, hide text in an image, image ↔️ Base64)
 - **🎬 Media** — PDF (merge, split, rotate, delete pages, images to PDF, extract text, PDF to images), Video & audio (video-to-audio WAV/MP3, video frame extractor with frame-rate detection), Subtitles & lyrics (SRT/LRC timing shift and conversion), Files & ZIP (ZIP maker & opener), voice recorder and text to speech (with automatic Finglish fallback when no Persian voice exists) in Video & audio, Emoji (emoji picker and photo-to-emoji with same-size, same-format download)
 
 ## Highlights
@@ -85,11 +91,17 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 
 ---
 
-# 🔐 FM Panel Offline v6.5 — ابزارهای آفلاین Miadfm
+# 🔐 FM Panel Offline v6.6 — ابزارهای آفلاین Miadfm
 
-**55 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**58 ابزار آفلاین در یک فایل HTML تکی.** ابزارهای امنیت، محاسبه، متن فارسی، تصویر و مدیا؛ بدون نصب، بدون وابستگی و بدون ردیابی. فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 6.5 — دوزبانه انگلیسی / فارسی**
+**نسخه 6.6 — دوزبانه انگلیسی / فارسی**
+
+## تازه‌های نسخه 6.6
+- 📄 **تازه: اسکنر سند از عکس** — عکس صفحه رو آپلود کن، چهار گوشه رو با موس یا انگشت جابه‌جا کن و پنل پرسپکتیو رو واقعی صاف می‌کنه؛ حالت رنگی و خاکستری و سیاه‌وسفید با کنتراست قابل تنظیم، چند صفحه، خروجی PDF چندصفحه‌ای A4 یا PNG تکی. کاملاً آفلاین و بدون OCR
+- 🔍 **تازه: مقایسه دو عکس** — اسلایدر قبل و بعد، نقشه اختلاف پیکسلی، درصد دقیق اختلاف و میانگین اختلاف رنگ، حساسیت قابل تنظیم و زوم و جابه‌جایی هم‌زمان؛ ابعاد متفاوت روی بوم مشترک هم‌اندازه می‌شن و ابزار شفاف می‌گه
+- 🎨 **تازه: سازنده آیکن و فاوآیکن** — از متن کوتاه (فارسی هم می‌شه) یا عکس، با رنگ پس‌زمینه و متن و گوشه گرد؛ PNG از 16 تا 512 و آیکن maskable و ICO و manifest.json توی یه ZIP و کد HTML فاوآیکن آماده کپی
+- 🧮 حالا **58 ابزار آفلاین** در پنج بخش؛ آیکون جواهری دقیق نمونه تأییدشده (بنفش سلطنتی با قفل طلایی) دست نخورده
 
 ## تازه‌های نسخه 6.5
 - 🌍 **تازه: ساعت جهانی** — ساعت زنده تهران، دبی، استانبول، لندن، پاریس، نیویورک، لس‌آنجلس، توکیو و سیدنی با تاریخ هر شهر، نشان روز و شب و اختلاف دقیق با تهران (با احتساب ساعت تابستانی). هر شهری رو از منطقه‌های زمانی مرورگرت جستجو و اضافه کن؛ انتخاب‌هات ذخیره می‌شن و داخل پشتیبان کامل پنل هم میان. کاملاً آفلاین
@@ -137,7 +149,7 @@ Open https://miadfm.github.io/FM-panel/ and tap **«نصب برنامه / Instal
 - **🔐 امنیت** — هش (متن و فایل در یک کادر، مقایسه دو هش)، رمزنگاری (مجموعه رمزنگاری و کدگذاری، **رمز میعاد**، مخدوش‌گر FM و رمزنگاری واقعی متن و فایل با AES-GCM)، رمز و شناسه (تولیدکننده رمز عبور و مولد UUID)، کانفیگ (مبدل کانفیگ اسپوف برای VLESS و Trojan و VMESS و مرتب‌ساز لیست کانفیگ با حذف تکراری و ریمارک مرتب و خروجی ساب base64)
 - **🧮 محاسبه** — مبدل‌ها (واحد، حجم فایل، مبنای عدد و عدد به حروف فارسی)، زمان و تاریخ (یونیکس، ساعت و دقیقه و ثانیه، **ساعت جهانی** با ساعت زنده شهرها و اختلاف با تهران، اختلاف تاریخ و سن و شمسی ↔️ میلادی)، سلامت و درصد (درصد و BMI با محدوده وزن سالم)، آشپزی (پیمانه و قاشق ↔️ گرم برای ۲۰ ماده و مقیاس دستور با تعداد نفر)
 - **📝 متن** — ویرایش متن (درست‌کردن کیبورد اشتباه، اصلاح نیم‌فاصله و ی/ک عربی، فارسی به فینگلیش، جعبه‌ابزار، مرتب و برعکس و مقایسه دو متن)، یادداشت (یادداشت و چک‌لیست با ذخیره خودکار و پشتیبان جدا)، سرگرمی متن (تست سرعت تایپ فارسی و انگلیسی و قرعه‌کشی)
-- **🖼️ تصویر** — ویرایش عکس (تغییر اندازه و تبدیل با فشرده‌سازی حجم هدف و کیفیت‌های آماده و حجم قبل و بعد و مقایسه، و ویرایشگر پیشرفته)، رنگ (ابزار رنگ و پالت و قطره‌چکان از روی عکس)، QR (ساخت، اسکن و وای‌فای و کارت تماس)، حریم خصوصی عکس (پاک‌کن متادیتا، مخفی‌کردن متن در عکس و تصویر ↔️ Base64)
+- **🖼️ تصویر** — ویرایش عکس (تغییر اندازه و تبدیل با فشرده‌سازی حجم هدف و کیفیت‌های آماده و حجم قبل و بعد و مقایسه، ویرایشگر پیشرفته و **مقایسه دو عکس** با نقشه اختلاف)، اسکن و آیکن (**اسکنر سند** با گوشه‌های قابل جابه‌جایی و PDF چندصفحه‌ای و **سازنده آیکن و فاوآیکن** با ZIP شامل PNG و ICO و manifest)، رنگ (ابزار رنگ و پالت و قطره‌چکان از روی عکس)، QR (ساخت، اسکن و وای‌فای و کارت تماس)، حریم خصوصی عکس (پاک‌کن متادیتا، مخفی‌کردن متن در عکس و تصویر ↔️ Base64)
 - **🎬 مدیا** — PDF (ترکیب، جدا کردن، چرخش و حذف صفحه، عکس به PDF، استخراج متن و PDF به عکس)، ویدیو و صدا (مبدل ویدیو به صدا با WAV و MP3 و استخراج فریم با تشخیص نرخ فریم)، زیرنویس و لیریک (جابه‌جایی زمان و تبدیل SRT و LRC)، فایل و زیپ (زیپ‌ساز و بازکننده زیپ) و ضبط صدا و تبدیل متن به گفتار (با فینگلیش خودکار وقتی صدای فارسی نیست) در ویدیو و صدا و ایموجی (ایموجی‌پیکر و تبدیل عکس به ایموجی با دانلود هم‌ابعاد و هم‌فرمت)
 
 ## ویژگی‌ها
